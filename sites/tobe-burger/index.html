@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ТӨБЕ Burger — бургер, собранный на совесть</title>
+    <meta name="theme-color" content="#f3e7d3" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Manrope:wght@400;500;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">ТӨБЕ<span>burger</span></a>
+      <nav class="dots" id="dots"></nav>
+      <div class="nav-r">
+        <button class="snd" id="snd" type="button" aria-pressed="false"><i></i><span data-i18n="nav.sound"></span></button>
+        <div data-lang-switch></div>
+        <a class="btn btn-ink" href="#build" data-i18n="nav.order"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <div class="story">
+        <div class="blocks">
+          <section class="blk" data-k="0" data-bg="#f3e7d3">
+            <p class="over" data-i18n="s0.over"></p>
+            <h1 class="hl split" data-i18n-html="s0.t"></h1>
+            <p class="lead" data-i18n="s0.p"></p>
+            <a class="btn btn-ink btn-big" href="#build" data-i18n="s0.cta"></a>
+          </section>
+          <section class="blk dark" data-k="1" data-bg="#1f1d1b">
+            <p class="over" data-i18n="s1.over"></p>
+            <h2 class="hl split" data-i18n-html="s1.t"></h2>
+            <p class="lead" data-i18n="s1.p"></p>
+          </section>
+          <section class="blk" data-k="2" data-bg="#c9d6bd">
+            <p class="over" data-i18n="s2.over"></p>
+            <h2 class="hl split" data-i18n-html="s2.t"></h2>
+            <p class="lead" data-i18n="s2.p"></p>
+          </section>
+          <section class="blk" data-k="3" data-bg="#efb39a">
+            <p class="over" data-i18n="s3.over"></p>
+            <h2 class="hl split" data-i18n-html="s3.t"></h2>
+            <p class="lead" data-i18n="s3.p"></p>
+          </section>
+          <section class="blk" data-k="4" data-bg="#eadbc2">
+            <p class="over" data-i18n="s4.over"></p>
+            <h2 class="hl split" data-i18n-html="s4.t"></h2>
+            <p class="lead" data-i18n="s4.p"></p>
+          </section>
+          <section class="blk build" id="build" data-k="5" data-bg="#f3e7d3">
+            <p class="over" data-i18n="b.over"></p>
+            <h2 class="hl split" data-i18n-html="b.t"></h2>
+            <div class="opts" id="opts"></div>
+            <div class="deliv">
+              <label><span data-i18n="b.district"></span><select id="fDist"></select></label>
+              <label><span data-i18n="b.name"></span><input id="fName" autocomplete="name" /></label>
+            </div>
+            <div class="total"><span data-i18n="b.total"></span><b id="total">0 ₸</b></div>
+            <button class="btn btn-ink btn-big" id="send" type="button" data-i18n="b.send"></button>
+          </section>
+        </div>
+        <div class="stage-col">
+          <div class="stage">
+            <canvas id="c"></canvas>
+            <div class="notes" id="notes"></div>
+            <p class="hint" data-i18n="hint"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="foot"><span data-i18n="foot"></span></footer>
+    <div class="cursor" aria-hidden="true"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
