@@ -1,0 +1,2173 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Бренд-витрина — обзор</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#0d0e13;color:#eceef5;font-family:'Segoe UI',Arial,sans-serif}
+header{padding:40px 5vw 8px}h1{margin:0;font-size:clamp(28px,4vw,48px)}header p{opacity:.65;max-width:70ch}
+.tabs{display:flex;gap:8px;padding:12px 5vw;position:sticky;top:0;background:#0d0e13ee;backdrop-filter:blur(8px);z-index:5;flex-wrap:wrap}
+.tabs button{background:#1b1d27;color:#eceef5;border:1px solid #2b2f3d;border-radius:999px;padding:10px 20px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#ff3b47;border-color:#ff3b47;color:#fff}
+.brand{padding:36px 5vw;border-top:1px solid #1f2230}.head{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.head img{width:64px;height:64px;border-radius:50%}h2{margin:0;font-size:28px}.sub{opacity:.65}
+.sw{display:flex;gap:6px;margin:10px 0 14px}.sw i{width:26px;height:26px;border-radius:50%;border:1px solid #fff3}
+ul.what{margin:0 0 18px;padding-left:20px;opacity:.85}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.f{background:#161822;border:1px solid #23263a;border-radius:16px;overflow:hidden;color:inherit;text-decoration:none;display:block}
+.f .im{aspect-ratio:4/3;background:#fff;display:grid;place-items:center}.f .im.dk{background:#101119}.f img{max-width:100%;max-height:100%;object-fit:contain}.f .im.bb{font-size:44px;background:#222638}
+.f span{display:block;padding:10px 14px;font-size:14px}
+</style></head><body>
+<header><h1>Бренд-витрина «Арт-техно»</h1><p>Шесть вымышленных брендов, у каждого три уровня: Старт, Бизнес, Премиум. Нажмите уровень — увидите, что в него входит. Это обзор для проверки, сайт читает <code>manifest.json</code>.</p></header>
+<div class="tabs" id="tabs"></div><main id="app"></main>
+<script>
+const M={
+  "version": 1,
+  "updated": "2026-12-02",
+  "note": "Вымышленные бренды студии. Пути относительно этого файла. Уровни cumulative: каждый следующий включает предыдущие файлы.",
+  "levels": {
+    "start": {
+      "title": {
+        "ru": "Старт",
+        "kk": "Бастау",
+        "en": "Start"
+      },
+      "what": {
+        "ru": [
+          "Знак и логотип в SVG",
+          "Вариант для тёмного фона",
+          "Аватарка для Instagram",
+          "Палитра и шрифты"
+        ],
+        "kk": [
+          "SVG форматындағы белгі және логотип",
+          "Қараңғы фонға нұсқа",
+          "Instagram аватары",
+          "Түстер мен қаріптер"
+        ],
+        "en": [
+          "Mark and logo in SVG",
+          "Dark-background version",
+          "Instagram avatar",
+          "Palette and fonts"
+        ]
+      }
+    },
+    "business": {
+      "title": {
+        "ru": "Бизнес",
+        "kk": "Бизнес",
+        "en": "Business"
+      },
+      "what": {
+        "ru": [
+          "Всё из уровня «Старт»",
+          "Фирменный паттерн",
+          "3 шаблона постов для Instagram",
+          "Мокапы: вывеска и профиль"
+        ],
+        "kk": [
+          "«Бастау» деңгейіндегінің бәрі",
+          "Фирмалық паттерн",
+          "Instagram үшін 3 пост үлгісі",
+          "Мокаптар: маңдайша және профиль"
+        ],
+        "en": [
+          "Everything from Start",
+          "Brand pattern",
+          "3 Instagram post templates",
+          "Mockups: signboard and profile"
+        ]
+      }
+    },
+    "premium": {
+      "title": {
+        "ru": "Премиум",
+        "kk": "Премиум",
+        "en": "Premium"
+      },
+      "what": {
+        "ru": [
+          "Всё из уровня «Бизнес»",
+          "Анимированный логотип (SVG/CSS)",
+          "Монохромные версии и тёмный паттерн",
+          "Визитка и брендбук со всеми правилами"
+        ],
+        "kk": [
+          "«Бизнес» деңгейіндегінің бәрі",
+          "Анимациялы логотип (SVG/CSS)",
+          "Монохромды нұсқалар және қараңғы паттерн",
+          "Визитка және барлық ережесі бар брендбук"
+        ],
+        "en": [
+          "Everything from Business",
+          "Animated logo (SVG/CSS)",
+          "Mono versions and dark pattern",
+          "Business card and full brand book"
+        ]
+      }
+    }
+  },
+  "brands": [
+    {
+      "id": "qara-bean",
+      "name": "QARA BEAN",
+      "niche": {
+        "ru": "Кофейня",
+        "kk": "Кофейня",
+        "en": "Coffee shop"
+      },
+      "tagline": {
+        "ru": "Свежая обжарка каждый день",
+        "kk": "Күн сайын жаңа қуырылған кофе",
+        "en": "Roasted fresh, every day"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "qara-bean/logo.svg",
+        "avatar": "qara-bean/avatar.svg",
+        "sign": "qara-bean/mockup-sign.svg",
+        "anim": "qara-bean/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#2A1A12",
+        "paper": "#F4E9DA",
+        "accent": "#C9722E",
+        "extra": [
+          "#5E7A5A",
+          "#E3C9A6"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#2A1A12",
+          "name": "Эспрессо"
+        },
+        "paper": {
+          "hex": "#F4E9DA",
+          "name": "Крем"
+        },
+        "a": {
+          "hex": "#C9722E",
+          "name": "Карамель"
+        },
+        "b": {
+          "hex": "#5E7A5A",
+          "name": "Кардамон"
+        },
+        "c": {
+          "hex": "#E3C9A6",
+          "name": "Молочная пенка"
+        }
+      },
+      "fonts": {
+        "display": "Cormorant Garamond",
+        "text": "Manrope",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "qara-bean/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "qara-bean/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "qara-bean/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "qara-bean/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "qara-bean/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "qara-bean/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "qara-bean/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "qara-bean/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "qara-bean/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "qara-bean/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "qara-bean/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "qara-bean/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "qara-bean/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "qara-bean/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "qara-bean/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "qara-bean/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "qara-bean/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "qara-bean/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "qara-bean/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "qara-bean/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "qara-bean/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "qara-bean/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "qara-bean/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "qara-bean/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "qara-bean/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "qara-bean/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "qara-bean/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "qara-bean/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "qara-bean/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "qara-bean/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "aq-tis",
+      "name": "AQ TIS",
+      "niche": {
+        "ru": "Стоматология",
+        "kk": "Стоматология",
+        "en": "Dental clinic"
+      },
+      "tagline": {
+        "ru": "Лечим без страха",
+        "kk": "Қорқынышсыз емдейміз",
+        "en": "Care without fear"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "aq-tis/logo.svg",
+        "avatar": "aq-tis/avatar.svg",
+        "sign": "aq-tis/mockup-sign.svg",
+        "anim": "aq-tis/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#0A2A33",
+        "paper": "#F2FAF8",
+        "accent": "#0F5E6B",
+        "extra": [
+          "#F4B860",
+          "#CBEBE3"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#0A2A33",
+          "name": "Глубокий синий"
+        },
+        "paper": {
+          "hex": "#F2FAF8",
+          "name": "Лёд"
+        },
+        "a": {
+          "hex": "#0F5E6B",
+          "name": "Бирюза"
+        },
+        "b": {
+          "hex": "#F4B860",
+          "name": "Солнце"
+        },
+        "c": {
+          "hex": "#CBEBE3",
+          "name": "Мята"
+        }
+      },
+      "fonts": {
+        "display": "Onest",
+        "text": "Onest",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "aq-tis/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "aq-tis/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "aq-tis/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "aq-tis/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "aq-tis/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "aq-tis/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "aq-tis/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "aq-tis/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "aq-tis/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "aq-tis/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "aq-tis/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "aq-tis/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "aq-tis/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "aq-tis/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "aq-tis/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "aq-tis/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "aq-tis/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "aq-tis/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "aq-tis/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "aq-tis/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "aq-tis/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "aq-tis/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "aq-tis/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "aq-tis/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "aq-tis/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "aq-tis/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "aq-tis/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "aq-tis/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "aq-tis/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "aq-tis/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bolat-garage",
+      "name": "BOLAT",
+      "niche": {
+        "ru": "Автосервис",
+        "kk": "Автосервис",
+        "en": "Auto service"
+      },
+      "tagline": {
+        "ru": "Чиним честно",
+        "kk": "Адал жөндейміз",
+        "en": "Honest repairs"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "bolat-garage/logo.svg",
+        "avatar": "bolat-garage/avatar.svg",
+        "sign": "bolat-garage/mockup-sign.svg",
+        "anim": "bolat-garage/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#1B1F24",
+        "paper": "#F3F1EC",
+        "accent": "#FF6A13",
+        "extra": [
+          "#8A94A0",
+          "#343B44"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#1B1F24",
+          "name": "Графит"
+        },
+        "paper": {
+          "hex": "#F3F1EC",
+          "name": "Мел"
+        },
+        "a": {
+          "hex": "#FF6A13",
+          "name": "Сигнальный оранжевый"
+        },
+        "b": {
+          "hex": "#8A94A0",
+          "name": "Сталь"
+        },
+        "c": {
+          "hex": "#343B44",
+          "name": "Асфальт"
+        }
+      },
+      "fonts": {
+        "display": "Oswald",
+        "text": "Roboto",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "bolat-garage/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bolat-garage/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bolat-garage/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "bolat-garage/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bolat-garage/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bolat-garage/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "bolat-garage/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "bolat-garage/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "bolat-garage/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "bolat-garage/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "bolat-garage/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "bolat-garage/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "bolat-garage/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bolat-garage/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bolat-garage/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "bolat-garage/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "bolat-garage/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "bolat-garage/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "bolat-garage/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "bolat-garage/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "bolat-garage/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "bolat-garage/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "bolat-garage/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "bolat-garage/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "bolat-garage/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "tulpar-fit",
+      "name": "TULPAR",
+      "niche": {
+        "ru": "Фитнес-клуб",
+        "kk": "Фитнес-клуб",
+        "en": "Fitness club"
+      },
+      "tagline": {
+        "ru": "Расправь крылья",
+        "kk": "Қанатыңды жай",
+        "en": "Spread your wings"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "tulpar-fit/logo.svg",
+        "avatar": "tulpar-fit/avatar.svg",
+        "sign": "tulpar-fit/mockup-sign.svg",
+        "anim": "tulpar-fit/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#0D0D12",
+        "paper": "#F5F5F0",
+        "accent": "#C8FF2E",
+        "extra": [
+          "#FF3D81",
+          "#2A2A33"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#0D0D12",
+          "name": "Ночной чёрный"
+        },
+        "paper": {
+          "hex": "#F5F5F0",
+          "name": "Белый шум"
+        },
+        "a": {
+          "hex": "#C8FF2E",
+          "name": "Вольт"
+        },
+        "b": {
+          "hex": "#FF3D81",
+          "name": "Розовый неон"
+        },
+        "c": {
+          "hex": "#2A2A33",
+          "name": "Графит"
+        }
+      },
+      "fonts": {
+        "display": "Unbounded",
+        "text": "Inter",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "tulpar-fit/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "tulpar-fit/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "tulpar-fit/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "tulpar-fit/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "tulpar-fit/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "tulpar-fit/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "tulpar-fit/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "tulpar-fit/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "tulpar-fit/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "tulpar-fit/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "tulpar-fit/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "tulpar-fit/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "tulpar-fit/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "tulpar-fit/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "tulpar-fit/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "tulpar-fit/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "tulpar-fit/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "tulpar-fit/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "tulpar-fit/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "tulpar-fit/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "shanyraq",
+      "name": "SHANYRAQ",
+      "niche": {
+        "ru": "Ресторан",
+        "kk": "Мейрамхана",
+        "en": "Restaurant"
+      },
+      "tagline": {
+        "ru": "Казахская кухня, как дома",
+        "kk": "Үйдегідей дәм",
+        "en": "Kazakh kitchen, like home"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "shanyraq/logo.svg",
+        "avatar": "shanyraq/avatar.svg",
+        "sign": "shanyraq/mockup-sign.svg",
+        "anim": "shanyraq/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#231815",
+        "paper": "#F8EFE0",
+        "accent": "#8E2B1F",
+        "extra": [
+          "#D9A441",
+          "#6B6B3A"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#231815",
+          "name": "Тёмный уголь"
+        },
+        "paper": {
+          "hex": "#F8EFE0",
+          "name": "Сливки"
+        },
+        "a": {
+          "hex": "#8E2B1F",
+          "name": "Жар печи"
+        },
+        "b": {
+          "hex": "#D9A441",
+          "name": "Золото"
+        },
+        "c": {
+          "hex": "#6B6B3A",
+          "name": "Оливка"
+        }
+      },
+      "fonts": {
+        "display": "Montserrat Alternates",
+        "text": "Montserrat",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "shanyraq/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "shanyraq/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "shanyraq/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "shanyraq/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "shanyraq/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "shanyraq/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "shanyraq/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "shanyraq/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "shanyraq/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "shanyraq/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "shanyraq/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "shanyraq/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "shanyraq/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "shanyraq/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "shanyraq/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "shanyraq/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "shanyraq/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "shanyraq/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "shanyraq/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "shanyraq/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "shanyraq/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "shanyraq/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "shanyraq/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "shanyraq/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "shanyraq/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "shanyraq/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "shanyraq/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "shanyraq/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "shanyraq/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "shanyraq/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bilim-academy",
+      "name": "BILIM",
+      "niche": {
+        "ru": "Школа и курсы",
+        "kk": "Мектеп және курстар",
+        "en": "School & courses"
+      },
+      "tagline": {
+        "ru": "Знания, которые работают",
+        "kk": "Жұмыс істейтін білім",
+        "en": "Knowledge that works"
+      },
+      "fictional": true,
+      "preview": {
+        "logo": "bilim-academy/logo.svg",
+        "avatar": "bilim-academy/avatar.svg",
+        "sign": "bilim-academy/mockup-sign.svg",
+        "anim": "bilim-academy/logo-anim.svg"
+      },
+      "colors": {
+        "ink": "#1D2559",
+        "paper": "#F6F8FF",
+        "accent": "#2B3A8F",
+        "extra": [
+          "#FFC933",
+          "#5CC8FF"
+        ]
+      },
+      "palette": {
+        "ink": {
+          "hex": "#1D2559",
+          "name": "Тёмный индиго"
+        },
+        "paper": {
+          "hex": "#F6F8FF",
+          "name": "Бумага"
+        },
+        "a": {
+          "hex": "#2B3A8F",
+          "name": "Индиго"
+        },
+        "b": {
+          "hex": "#FFC933",
+          "name": "Солнечный"
+        },
+        "c": {
+          "hex": "#5CC8FF",
+          "name": "Небесный"
+        }
+      },
+      "fonts": {
+        "display": "Nunito",
+        "text": "Manrope",
+        "kazakh": true
+      },
+      "levels": {
+        "start": {
+          "files": [
+            {
+              "path": "bilim-academy/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bilim-academy/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bilim-academy/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            }
+          ]
+        },
+        "business": {
+          "files": [
+            {
+              "path": "bilim-academy/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bilim-academy/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bilim-academy/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "bilim-academy/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "bilim-academy/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "bilim-academy/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "bilim-academy/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "bilim-academy/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "bilim-academy/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            }
+          ]
+        },
+        "premium": {
+          "files": [
+            {
+              "path": "bilim-academy/logo.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип",
+                "kk": "Логотип",
+                "en": "Logo"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-dark.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Логотип для тёмного фона",
+                "kk": "Қараңғы фонға логотип",
+                "en": "Logo for dark background"
+              }
+            },
+            {
+              "path": "bilim-academy/avatar.svg",
+              "kind": "avatar",
+              "title": {
+                "ru": "Аватарка Instagram",
+                "kk": "Instagram аватары",
+                "en": "Instagram avatar"
+              }
+            },
+            {
+              "path": "bilim-academy/palette.svg",
+              "kind": "palette",
+              "title": {
+                "ru": "Палитра и шрифты",
+                "kk": "Түстер мен қаріптер",
+                "en": "Palette and fonts"
+              }
+            },
+            {
+              "path": "bilim-academy/pattern.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Фирменный паттерн",
+                "kk": "Фирмалық паттерн",
+                "en": "Brand pattern"
+              }
+            },
+            {
+              "path": "bilim-academy/post-1.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 1",
+                "kk": "Пост үлгісі 1",
+                "en": "Post template 1"
+              }
+            },
+            {
+              "path": "bilim-academy/post-2.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 2",
+                "kk": "Пост үлгісі 2",
+                "en": "Post template 2"
+              }
+            },
+            {
+              "path": "bilim-academy/post-3.svg",
+              "kind": "post",
+              "title": {
+                "ru": "Шаблон поста 3",
+                "kk": "Пост үлгісі 3",
+                "en": "Post template 3"
+              }
+            },
+            {
+              "path": "bilim-academy/mockup-sign.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап вывески",
+                "kk": "Маңдайша мокапы",
+                "en": "Signboard mockup"
+              }
+            },
+            {
+              "path": "bilim-academy/mockup-profile.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап профиля Instagram",
+                "kk": "Instagram профилінің мокапы",
+                "en": "Instagram profile mockup"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-anim.svg",
+              "kind": "animation",
+              "title": {
+                "ru": "Анимированный логотип",
+                "kk": "Анимациялы логотип",
+                "en": "Animated logo"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-mono.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, тёмный",
+                "kk": "Монохром, қою",
+                "en": "Mono, dark"
+              }
+            },
+            {
+              "path": "bilim-academy/logo-mono-light.svg",
+              "kind": "logo",
+              "title": {
+                "ru": "Монохром, светлый",
+                "kk": "Монохром, ашық",
+                "en": "Mono, light"
+              }
+            },
+            {
+              "path": "bilim-academy/pattern-dark.svg",
+              "kind": "pattern",
+              "title": {
+                "ru": "Паттерн на тёмном",
+                "kk": "Қараңғы паттерн",
+                "en": "Pattern on dark"
+              }
+            },
+            {
+              "path": "bilim-academy/mockup-card.svg",
+              "kind": "mockup",
+              "title": {
+                "ru": "Мокап визитки",
+                "kk": "Визитка мокапы",
+                "en": "Business card mockup"
+              }
+            },
+            {
+              "path": "bilim-academy/brandbook.html",
+              "kind": "brandbook",
+              "title": {
+                "ru": "Брендбук",
+                "kk": "Брендбук",
+                "en": "Brand book"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+};let lv='start';
+const tabs=document.getElementById('tabs'),app=document.getElementById('app');
+function draw(){
+ tabs.innerHTML=Object.entries(M.levels).map(([k,v])=>'<button aria-pressed="'+(k===lv)+'" data-k="'+k+'">'+v.title.ru+'</button>').join('');
+ tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>{lv=b.dataset.k;draw()});
+ app.innerHTML=M.brands.map(b=>{
+  const L=b.levels[lv];
+  return '<section class="brand"><div class="head"><img src="'+b.preview.avatar+'" alt=""><div><h2>'+b.name+'</h2><div class="sub">'+b.niche.ru+' · '+b.tagline.ru+'</div></div></div>'
+   +'<div class="sw">'+[b.colors.ink,b.colors.paper,b.colors.accent,...b.colors.extra].map(c=>'<i style="background:'+c+'" title="'+c+'"></i>').join('')+'</div>'
+   +'<ul class="what">'+M.levels[lv].what.ru.map(w=>'<li>'+w+'</li>').join('')+'</ul>'
+   +'<div class="files">'+L.files.map(f=>{
+     const dark=/dark|anim/.test(f.path)&&!/mockup/.test(f.path);
+     const isHtml=f.path.endsWith('.html');
+     return '<a class="f" target="_blank" href="'+f.path+'"><div class="im'+(isHtml?' bb':'')+(dark&&!isHtml?' dk':'')+'">'+(isHtml?'📖':'<img loading="lazy" src="'+f.path+'" alt="">')+'</div><span>'+f.title.ru+'</span></a>';
+   }).join('')+'</div></section>';
+ }).join('');
+}
+draw();
+</script></body></html>

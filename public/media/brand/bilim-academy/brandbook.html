@@ -1,0 +1,62 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BILIM — брендбук</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1D2559;--paper:#F6F8FF;--a:#2B3A8F;--b:#FFC933;--c:#5CC8FF;--aD:#7C8CFF}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Manrope','Segoe UI',Arial,sans-serif;line-height:1.5}
+h1,h2,.disp{font-family:'Nunito','Segoe UI',Arial,sans-serif;font-weight:700;margin:0}
+header{padding:56px 6vw 24px}header small{letter-spacing:.25em;opacity:.6;font-weight:600}
+.hero{margin:20px 6vw;padding:5vw;border-radius:28px;background:#fff;display:grid;place-items:center;min-height:300px}
+.hero img{width:min(720px,100%)}
+section{padding:56px 6vw}section>h2{font-size:clamp(30px,4vw,52px);margin-bottom:8px}section>p.lead{max-width:62ch;opacity:.75;margin:0 0 28px}
+.grid{display:grid;gap:18px}.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{border-radius:22px;padding:28px;display:grid;place-items:center;min-height:200px;overflow:hidden}.card img{max-width:100%;max-height:260px}
+.cap{font-size:13px;opacity:.6;margin-top:10px}
+.clear{position:relative;padding:44px;border:2px dashed var(--a);border-radius:12px;background:#fff;display:inline-block}.clear img{display:block;width:300px}
+.clear::after{content:'охранное поле = ½ знака';position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:12px;color:var(--a)}
+.sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}.sw{border-radius:20px;padding:20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(0,0,0,.08)}.sw span{font-size:13px;opacity:.85}
+.spec{background:#fff;border-radius:22px;padding:32px}.spec .big{font-size:clamp(40px,6vw,84px);line-height:1.05}.spec .kz{color:var(--a);font-size:clamp(20px,2.6vw,34px)}
+.av{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.av img{width:160px;height:160px}.av .round{border-radius:50%}.av .sq{border-radius:28px}
+.pat{height:320px;border-radius:22px;background-size:cover;background-position:center}
+.apps img{width:100%;border-radius:18px;display:block}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.three img{width:100%;border-radius:12px;display:block}
+.voice{display:grid;gap:12px}.voice div{background:#fff;padding:18px 22px;border-radius:16px}.voice b{color:var(--a)}
+footer{padding:40px 6vw 64px;opacity:.55;font-size:13px}
+</style></head><body>
+<header><small>БРЕНДБУК · ВЫМЫШЛЕННЫЙ БРЕНД · ШКОЛА И КУРСЫ</small><h1 style="font-size:clamp(36px,6vw,80px)">BILIM</h1></header>
+<div class="hero"><img src="logo-anim.svg" alt="BILIM анимированный логотип"></div>
+
+<section><h2>Логотип</h2><p class="lead">Знак и надпись живут вместе. Надпись нарисована линиями, поэтому выглядит одинаково везде и не зависит от установленных шрифтов.</p>
+<div class="grid g2">
+<div class="card" style="background:#fff"><img src="logo.svg" alt=""><div class="cap">На светлом фоне</div></div>
+<div class="card" style="background:var(--ink)"><img src="logo-dark.svg" alt=""><div class="cap" style="color:#fff">На тёмном фоне</div></div>
+<div class="card" style="background:var(--c)"><img src="logo-mono.svg" alt=""><div class="cap">Монохром, тёмный</div></div>
+<div class="card" style="background:var(--a)"><img src="logo-mono-light.svg" alt=""><div class="cap" style="color:#ffffff">Монохром, светлый</div></div>
+</div>
+<h3 style="margin:36px 0 14px">Охранное поле и минимальный размер</h3><div class="clear"><img src="logo.svg" alt=""></div>
+<p class="lead" style="margin-top:20px">Минимальная ширина логотипа — 120 px на экране или 30 мм в печати. Дальше используйте только знак (от 24 px).</p></section>
+
+<section><h2>Цвета</h2><p class="lead">Пять цветов. Основу задают «Тёмный индиго» и «Бумага», акцент — «Индиго».</p><div class="sws"><div class="sw" style="background:#1D2559;color:#ffffff"><b>Тёмный индиго</b><span>#1D2559<br>RGB 29 37 89</span></div><div class="sw" style="background:#F6F8FF;color:#14110f"><b>Бумага</b><span>#F6F8FF<br>RGB 246 248 255</span></div><div class="sw" style="background:#2B3A8F;color:#ffffff"><b>Индиго</b><span>#2B3A8F<br>RGB 43 58 143</span></div><div class="sw" style="background:#FFC933;color:#14110f"><b>Солнечный</b><span>#FFC933<br>RGB 255 201 51</span></div><div class="sw" style="background:#5CC8FF;color:#14110f"><b>Небесный</b><span>#5CC8FF<br>RGB 92 200 255</span></div></div></section>
+
+<section><h2>Шрифты</h2><p class="lead">Оба шрифта бесплатные (Google Fonts) и содержат казахские буквы Ә Ғ Қ Ң Ө Ұ Ү Һ І.</p>
+<div class="spec"><div class="disp big">Nunito</div><div class="disp kz">Әә Ғғ Ққ Ңң Өө Ұұ Үү Һһ Іі</div>
+<p style="font-size:20px;margin:18px 0 0"><b>Manrope</b> — основной текст. Знания, которые работают. Жұмыс істейтін білім. Knowledge that works.</p></div></section>
+
+<section><h2>Аватарка</h2><p class="lead">Знак по центру в безопасной зоне: Instagram обрезает аватарку кругом.</p>
+<div class="av"><img class="sq" src="avatar.svg" alt=""><img class="round" src="avatar.svg" alt=""></div></section>
+
+<section><h2>Паттерн</h2><p class="lead">Собран из знака. Подходит для фона постов, упаковки, стен и сторис.</p>
+<div class="grid g2"><div class="pat" style="background-image:url(pattern.svg)"></div><div class="pat" style="background-image:url(pattern-dark.svg)"></div></div></section>
+
+<section class="apps"><h2>Шаблоны постов</h2><p class="lead">Три шаблона: анонс, акцентная карточка, цитата или совет. Меняется текст — стиль остаётся.</p>
+<div class="three"><img src="post-1.svg" alt=""><img src="post-2.svg" alt=""><img src="post-3.svg" alt=""></div></section>
+
+<section class="apps"><h2>Применение</h2><div class="grid g2"><div><img src="mockup-sign.svg" alt=""><div class="cap">Вывеска</div></div><div><img src="mockup-card.svg" alt=""><div class="cap">Визитка</div></div></div>
+<div style="max-width:420px;margin-top:18px"><img src="mockup-profile.svg" alt=""><div class="cap">Профиль в Instagram</div></div></section>
+
+<section><h2>Голос бренда</h2><div class="voice">
+<div><b>Девиз:</b> Знания, которые работают · Жұмыс істейтін білім · Knowledge that works</div>
+<div><b>Говорим:</b> коротко, по делу, на «вы», без капслока и лишних восклицаний.</div>
+<div><b>Не делаем:</b> не обещаем того, чего не можем показать, и не выдумываем отзывы и цифры.</div></div></section>
+<footer>BILIM — вымышленный бренд, пример айдентики студии Ануара. Совпадения с реальными компаниями случайны. Казахские тексты нужно проверить носителю.</footer>
+</body></html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>__BRAND__ — прототип</title>
+    <meta name="theme-color" content="#0d0f14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">__BRAND__</a>
+      <nav class="links">
+        <a href="#srv" data-i18n="nav.srv"></a>
+        <a href="#why" data-i18n="nav.why"></a>
+        <a href="#book" data-i18n="nav.book"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <a class="btn btn-acc" id="navWa" target="_blank" rel="noopener" data-i18n="nav.cta"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <canvas id="gem" aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1 data-i18n-html="hero.title"></h1>
+          <p class="sub" data-i18n="hero.sub"></p>
+          <div class="ctas">
+            <a class="btn btn-acc btn-big" id="heroWa" target="_blank" rel="noopener" data-i18n="hero.cta1"></a>
+            <a class="btn btn-ghost btn-big" href="#srv" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="srv" id="srv">
+        <h2 class="rv" data-i18n="srv.title"></h2>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="why" id="why">
+        <h2 class="rv" data-i18n="why.title"></h2>
+        <div class="pills" id="pills"></div>
+      </section>
+
+      <section class="book" id="book">
+        <div class="book-card rv">
+          <h2 data-i18n="book.title"></h2>
+          <p data-i18n="book.p"></p>
+          <form id="form">
+            <label><span data-i18n="book.name"></span><input id="fName" type="text" autocomplete="name" /></label>
+            <label><span data-i18n="book.what"></span><select id="fWhat"></select></label>
+            <button class="btn btn-acc btn-big wide" type="submit" data-i18n="book.send"></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="visit">
+        <div class="rv">
+          <h2 data-i18n="visit.title"></h2>
+          <p class="addr" data-i18n="visit.addr"></p>
+          <p data-i18n="visit.note"></p>
+          <div class="ctas">
+            <a class="btn btn-acc" id="visitWa" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn btn-ghost" id="gis" target="_blank" rel="noopener" data-i18n="visit.gis"></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a id="igLink" target="_blank" rel="noopener"></a>
+      <span data-i18n="foot"></span>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

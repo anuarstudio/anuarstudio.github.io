@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Tseh Bakery & Coffee — прототип</title>
+    <meta name="theme-color" content="#f4e8d6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><b>TSEH</b><span>bakery &amp; coffee</span></a>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <a class="btn btn-dark js-order" href="#" data-i18n="nav.order"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero: пирог режется скроллом -->
+      <section class="hero" id="hero">
+        <div class="hero-sticky">
+          <canvas id="pie" aria-hidden="true"></canvas>
+          <h1 class="big b1" data-i18n="hero.w1"></h1>
+          <h1 class="big b2" data-i18n="hero.w2"></h1>
+          <div class="hero-info">
+            <p data-i18n="hero.sub"></p>
+            <div class="ctas">
+              <a class="btn btn-crust js-order" href="#" data-i18n="hero.cta1"></a>
+              <a class="btn btn-line" href="#menu" data-i18n="hero.cta2"></a>
+            </div>
+          </div>
+          <ul class="facts" aria-hidden="true">
+            <li class="f1" data-i18n="facts.f1"></li>
+            <li class="f2" data-i18n="facts.f2"></li>
+            <li class="f3" data-i18n="facts.f3"></li>
+            <li class="f4" data-i18n="facts.f4"></li>
+          </ul>
+          <p class="hint" data-i18n="hero.hint"></p>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+      <!-- Сеты -->
+      <section class="sets" id="sets">
+        <div class="sets-card rv">
+          <p class="tag" data-i18n="sets.tag"></p>
+          <h2 data-i18n-html="sets.title"></h2>
+          <p data-i18n="sets.p"></p>
+          <p class="small" data-i18n="sets.p2"></p>
+          <a class="btn btn-crust js-order" href="#" data-i18n="sets.cta"></a>
+        </div>
+        <div class="sets-stack rv" aria-hidden="true">
+          <i></i><i></i><i></i>
+          <b>9 950 ₸</b>
+        </div>
+      </section>
+
+      <!-- Меню -->
+      <section class="menu" id="menu">
+        <h2 class="rv" data-i18n="menu.title"></h2>
+        <div class="cards" id="cards"></div>
+        <a class="btn btn-dark rv js-menu" href="#" data-i18n="menu.cta"></a>
+      </section>
+
+      <!-- Как заказать -->
+      <section class="how">
+        <h2 class="rv" data-i18n="how.title"></h2>
+        <ol id="how"></ol>
+      </section>
+
+      <!-- Филиалы -->
+      <section class="branches" id="branches">
+        <div class="rv">
+          <p class="tag" data-i18n="br.tag"></p>
+          <h2 data-i18n-html="br.title"></h2>
+          <p data-i18n="br.p"></p>
+          <div class="ctas">
+            <a class="btn btn-crust" target="_blank" rel="noopener" href="https://2gis.kz/astana/search/Tseh%20bakery" data-i18n="br.gis"></a>
+            <a class="btn btn-line js-menu" href="#" data-i18n="br.taplink"></a>
+          </div>
+        </div>
+        <div class="clock rv" aria-hidden="true"><span>08:00</span><i></i><span>21:00</span></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="https://instagram.com/tseh_bakery_and_coffee" target="_blank" rel="noopener">@tseh_bakery_and_coffee</a>
+      <span data-i18n="foot"></span>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

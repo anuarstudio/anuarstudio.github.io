@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Nur Cleaning — прототип</title>
+    <meta name="theme-color" content="#f3fbfa" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><i></i>NUR <span>CLEANING</span></a>
+      <div class="nav-r">
+        <span class="pill247">24/7</span>
+        <div data-lang-switch></div>
+        <a class="btn btn-ink js-wa" href="#" data-i18n="nav.cta"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <canvas id="bubbles" aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <p class="eyebrow" data-i18n="hero.eyebrow"></p>
+          <h1 data-i18n-html="hero.title"></h1>
+          <p class="sub" data-i18n="hero.sub"></p>
+          <div class="ctas">
+            <a class="btn btn-mint" href="#calc" data-i18n="hero.cta1"></a>
+            <a class="btn btn-line" href="#ba" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+        <canvas id="dirt" aria-hidden="true"></canvas>
+        <p class="wipe-hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="stats">
+        <div class="rv"><b data-count="6">0</b><span data-i18n="stats.s1"></span></div>
+        <div class="rv"><b data-count="23" data-suf="K">0</b><span data-i18n="stats.s2"></span></div>
+        <div class="rv"><b>24/7</b><span data-i18n="stats.s3"></span></div>
+      </section>
+
+      <section class="services">
+        <h2 class="rv" data-i18n="srv.title"></h2>
+        <div class="srv" id="srv"></div>
+      </section>
+
+      <section class="ba" id="ba">
+        <div class="ba-text rv">
+          <h2 data-i18n="ba.title"></h2>
+          <p data-i18n="ba.p"></p>
+        </div>
+        <div class="ba-box rv" id="baBox">
+          <div class="ba-pane after"><div class="sofa"><i class="back"></i><i class="seat"></i><i class="arm l"></i><i class="arm r"></i></div></div>
+          <div class="ba-pane before" id="baBefore">
+            <div class="sofa dirty"><i class="back"></i><i class="seat"></i><i class="arm l"></i><i class="arm r"></i><s class="st s1"></s><s class="st s2"></s><s class="st s3"></s><s class="st s4"></s></div>
+          </div>
+          <div class="ba-handle" id="baHandle"><span>⟷</span></div>
+          <em class="lab l" data-i18n="ba.before"></em><em class="lab r" data-i18n="ba.after"></em>
+        </div>
+      </section>
+
+      <section class="process">
+        <h2 class="rv" data-i18n="proc.title"></h2>
+        <ol id="proc"></ol>
+      </section>
+
+      <section class="calc" id="calc">
+        <div class="calc-card rv">
+          <h2 data-i18n="calc.title"></h2>
+          <p data-i18n="calc.p"></p>
+          <form id="calcForm">
+            <fieldset>
+              <legend data-i18n="calc.type"></legend>
+              <div class="seg" id="segType"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="calc.rooms"></legend>
+              <div class="seg" id="segRooms"></div>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="calc.extra"></legend>
+              <div class="chips" id="chips"></div>
+            </fieldset>
+            <label class="date"><span data-i18n="calc.date"></span><input type="date" id="cDate" /></label>
+            <button class="btn btn-mint btn-big" type="submit" data-i18n="calc.send"></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="https://wa.me/77077517008" target="_blank" rel="noopener">WhatsApp: +7 707 751 70 08</a>
+      <a href="https://instagram.com/nur_cleaning_astana" target="_blank" rel="noopener">@nur_cleaning_astana</a>
+      <span data-i18n="foot"></span>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

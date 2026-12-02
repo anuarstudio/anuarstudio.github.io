@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Лаборатория: реалистичный перекрёсток</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font: 13px/1.4 system-ui, sans-serif; }
+      canvas { display: block; width: 100vw; height: 100vh; }
+      .ui { position: fixed; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+      .ui button { border: 1px solid rgba(255,255,255,.25); background: rgba(10,12,16,.85); color: #fff; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+      .ui button.on { background: #f2efe8; color: #111; }
+      #stats { position: fixed; right: 12px; top: 12px; z-index: 2; background: rgba(10,12,16,.85); color: #cfe; padding: 8px 10px; border-radius: 8px; font: 12px/1.5 ui-monospace, monospace; white-space: pre; }
+    </style>
+  </head>
+  <body>
+    <div class="ui">
+      <button data-t="day" class="on">День</button>
+      <button data-t="night">Ночь</button>
+      <button data-v="hero">Вид: обзор</button>
+      <button data-v="street">Вид: улица</button>
+      <button data-v="shop">Вид: витрина</button>
+    </div>
+    <div id="stats"></div>
+    <canvas id="c"></canvas>
+    <script type="module" src="./realism.js"></script>
+  </body>
+</html>

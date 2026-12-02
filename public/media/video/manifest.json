@@ -1,0 +1,509 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "reel-coffee-start",
+      "title": {
+        "ru": "Кофейня — Старт",
+        "kk": "Кофехана — Старт",
+        "en": "Coffee shop — Start"
+      },
+      "category": "reel",
+      "level": "start",
+      "file": "media/video/reel-coffee-start.mp4",
+      "cover": "media/video/reel-coffee-start.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3375637,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/40047468/",
+          "https://www.pexels.com/video/34164108/",
+          "https://www.pexels.com/video/13736673/",
+          "https://www.pexels.com/video/13736675/",
+          "https://www.pexels.com/video/34164568/",
+          "https://www.pexels.com/video/34164107/"
+        ]
+      }
+    },
+    {
+      "id": "reel-coffee-business",
+      "title": {
+        "ru": "Кофейня — Бизнес",
+        "kk": "Кофехана — Бизнес",
+        "en": "Coffee shop — Business"
+      },
+      "category": "reel",
+      "level": "business",
+      "file": "media/video/reel-coffee-business.mp4",
+      "cover": "media/video/reel-coffee-business.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3321132,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/40047468/",
+          "https://www.pexels.com/video/34164108/",
+          "https://www.pexels.com/video/13736673/",
+          "https://www.pexels.com/video/13736675/",
+          "https://www.pexels.com/video/34164568/",
+          "https://www.pexels.com/video/34164107/"
+        ]
+      }
+    },
+    {
+      "id": "reel-coffee-premium",
+      "title": {
+        "ru": "Кофейня — Премиум",
+        "kk": "Кофехана — Премиум",
+        "en": "Coffee shop — Premium"
+      },
+      "category": "reel",
+      "level": "premium",
+      "file": "media/video/reel-coffee-premium.mp4",
+      "cover": "media/video/reel-coffee-premium.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4872537,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/40047468/",
+          "https://www.pexels.com/video/34164108/",
+          "https://www.pexels.com/video/13736673/",
+          "https://www.pexels.com/video/13736675/",
+          "https://www.pexels.com/video/34164568/",
+          "https://www.pexels.com/video/34164107/"
+        ]
+      }
+    },
+    {
+      "id": "reel-fitness-start",
+      "title": {
+        "ru": "Фитнес-клуб — Старт",
+        "kk": "Фитнес-клуб — Старт",
+        "en": "Fitness club — Start"
+      },
+      "category": "reel",
+      "level": "start",
+      "file": "media/video/reel-fitness-start.mp4",
+      "cover": "media/video/reel-fitness-start.jpg",
+      "duration": 19.18,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4263857,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/35585588/",
+          "https://www.pexels.com/video/35075300/",
+          "https://www.pexels.com/video/34802606/",
+          "https://www.pexels.com/video/35585658/",
+          "https://www.pexels.com/video/35585700/",
+          "https://www.pexels.com/video/35585591/"
+        ]
+      }
+    },
+    {
+      "id": "reel-fitness-business",
+      "title": {
+        "ru": "Фитнес-клуб — Бизнес",
+        "kk": "Фитнес-клуб — Бизнес",
+        "en": "Fitness club — Business"
+      },
+      "category": "reel",
+      "level": "business",
+      "file": "media/video/reel-fitness-business.mp4",
+      "cover": "media/video/reel-fitness-business.jpg",
+      "duration": 19.18,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4499397,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/35585588/",
+          "https://www.pexels.com/video/35075300/",
+          "https://www.pexels.com/video/34802606/",
+          "https://www.pexels.com/video/35585658/",
+          "https://www.pexels.com/video/35585700/",
+          "https://www.pexels.com/video/35585591/"
+        ]
+      }
+    },
+    {
+      "id": "reel-fitness-premium",
+      "title": {
+        "ru": "Фитнес-клуб — Премиум",
+        "kk": "Фитнес-клуб — Премиум",
+        "en": "Fitness club — Premium"
+      },
+      "category": "reel",
+      "level": "premium",
+      "file": "media/video/reel-fitness-premium.mp4",
+      "cover": "media/video/reel-fitness-premium.jpg",
+      "duration": 19.18,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 5482433,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/35585588/",
+          "https://www.pexels.com/video/35075300/",
+          "https://www.pexels.com/video/34802606/",
+          "https://www.pexels.com/video/35585658/",
+          "https://www.pexels.com/video/35585700/",
+          "https://www.pexels.com/video/35585591/"
+        ]
+      }
+    },
+    {
+      "id": "reel-clinic-start",
+      "title": {
+        "ru": "Стоматология — Старт",
+        "kk": "Стоматология — Старт",
+        "en": "Dental clinic — Start"
+      },
+      "category": "reel",
+      "level": "start",
+      "file": "media/video/reel-clinic-start.mp4",
+      "cover": "media/video/reel-clinic-start.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3592642,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/33375895/",
+          "https://www.pexels.com/video/32810119/",
+          "https://www.pexels.com/video/7803489/",
+          "https://www.pexels.com/video/33590003/",
+          "https://www.pexels.com/video/7803463/",
+          "https://www.pexels.com/video/7803671/"
+        ]
+      }
+    },
+    {
+      "id": "reel-clinic-business",
+      "title": {
+        "ru": "Стоматология — Бизнес",
+        "kk": "Стоматология — Бизнес",
+        "en": "Dental clinic — Business"
+      },
+      "category": "reel",
+      "level": "business",
+      "file": "media/video/reel-clinic-business.mp4",
+      "cover": "media/video/reel-clinic-business.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3562021,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/33375895/",
+          "https://www.pexels.com/video/32810119/",
+          "https://www.pexels.com/video/7803489/",
+          "https://www.pexels.com/video/33590003/",
+          "https://www.pexels.com/video/7803463/",
+          "https://www.pexels.com/video/7803671/"
+        ]
+      }
+    },
+    {
+      "id": "reel-clinic-premium",
+      "title": {
+        "ru": "Стоматология — Премиум",
+        "kk": "Стоматология — Премиум",
+        "en": "Dental clinic — Premium"
+      },
+      "category": "reel",
+      "level": "premium",
+      "file": "media/video/reel-clinic-premium.mp4",
+      "cover": "media/video/reel-clinic-premium.jpg",
+      "duration": 20.42,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 5350435,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/33375895/",
+          "https://www.pexels.com/video/32810119/",
+          "https://www.pexels.com/video/7803489/",
+          "https://www.pexels.com/video/33590003/",
+          "https://www.pexels.com/video/7803463/",
+          "https://www.pexels.com/video/7803671/"
+        ]
+      }
+    },
+    {
+      "id": "reel-auto-start",
+      "title": {
+        "ru": "Детейлинг — Старт",
+        "kk": "Детейлинг — Старт",
+        "en": "Car detailing — Start"
+      },
+      "category": "reel",
+      "level": "start",
+      "file": "media/video/reel-auto-start.mp4",
+      "cover": "media/video/reel-auto-start.jpg",
+      "duration": 21.27,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4907765,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/32010535/",
+          "https://www.pexels.com/video/32010530/",
+          "https://www.pexels.com/video/32010552/",
+          "https://www.pexels.com/video/32010542/",
+          "https://www.pexels.com/video/32010536/",
+          "https://www.pexels.com/video/32010555/"
+        ]
+      }
+    },
+    {
+      "id": "reel-auto-business",
+      "title": {
+        "ru": "Детейлинг — Бизнес",
+        "kk": "Детейлинг — Бизнес",
+        "en": "Car detailing — Business"
+      },
+      "category": "reel",
+      "level": "business",
+      "file": "media/video/reel-auto-business.mp4",
+      "cover": "media/video/reel-auto-business.jpg",
+      "duration": 21.27,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4927590,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/32010535/",
+          "https://www.pexels.com/video/32010530/",
+          "https://www.pexels.com/video/32010552/",
+          "https://www.pexels.com/video/32010542/",
+          "https://www.pexels.com/video/32010536/",
+          "https://www.pexels.com/video/32010555/"
+        ]
+      }
+    },
+    {
+      "id": "reel-auto-premium",
+      "title": {
+        "ru": "Детейлинг — Премиум",
+        "kk": "Детейлинг — Премиум",
+        "en": "Car detailing — Premium"
+      },
+      "category": "reel",
+      "level": "premium",
+      "file": "media/video/reel-auto-premium.mp4",
+      "cover": "media/video/reel-auto-premium.jpg",
+      "duration": 21.27,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 5885907,
+      "license": {
+        "ru": "Стоковое видео Pexels (Pexels License: бесплатно, коммерческое использование). Музыка и звуки сгенерированы автором (CC0). Бренд в ролике вымышленный, ролик — образец.",
+        "en": "Pexels stock footage (Pexels License: free, commercial use). Music and SFX are synthesized by the author (CC0). The brand in the video is fictional; this is a sample.",
+        "sources": [
+          "https://www.pexels.com/video/32010535/",
+          "https://www.pexels.com/video/32010530/",
+          "https://www.pexels.com/video/32010552/",
+          "https://www.pexels.com/video/32010542/",
+          "https://www.pexels.com/video/32010536/",
+          "https://www.pexels.com/video/32010555/"
+        ]
+      }
+    },
+    {
+      "id": "motion-services",
+      "title": {
+        "ru": "Сервисы студии — моушн",
+        "kk": "Студия қызметтері — моушн",
+        "en": "Studio services — motion"
+      },
+      "category": "motion",
+      "level": "premium",
+      "file": "media/video/motion-services.mp4",
+      "cover": "media/video/motion-services.jpg",
+      "duration": 12.01,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 2370683,
+      "license": {
+        "ru": "Графика и анимация сделаны автором с нуля (Remotion/React). Музыка и звуки сгенерированы автором (CC0). Сторонних материалов нет.",
+        "en": "Graphics and animation created from scratch by the author (Remotion/React). Music and SFX synthesized by the author (CC0). No third-party assets.",
+        "sources": []
+      }
+    },
+    {
+      "id": "motion-brand",
+      "title": {
+        "ru": "Ваш бренд в движении — моушн",
+        "kk": "Брендіңіз қозғалыста — моушн",
+        "en": "Your brand in motion — motion"
+      },
+      "category": "motion",
+      "level": "premium",
+      "file": "media/video/motion-brand.mp4",
+      "cover": "media/video/motion-brand.jpg",
+      "duration": 10.01,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3527206,
+      "license": {
+        "ru": "Графика и анимация сделаны автором с нуля (Remotion/React). Музыка и звуки сгенерированы автором (CC0). Сторонних материалов нет.",
+        "en": "Graphics and animation created from scratch by the author (Remotion/React). Music and SFX synthesized by the author (CC0). No third-party assets.",
+        "sources": []
+      }
+    },
+    {
+      "id": "2d-logo-anuar",
+      "title": {
+        "ru": "Анимированный логотип anuar",
+        "kk": "anuar анимациялық логотипі",
+        "en": "Animated logo: anuar"
+      },
+      "category": "2d",
+      "level": "business",
+      "file": "media/video/2d-logo-anuar.mp4",
+      "cover": "media/video/2d-logo-anuar.jpg",
+      "duration": 6.02,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 546983,
+      "license": {
+        "ru": "Графика и анимация сделаны автором с нуля (Remotion/React). Музыка и звуки сгенерированы автором (CC0). Сторонних материалов нет.",
+        "en": "Graphics and animation created from scratch by the author (Remotion/React). Music and SFX synthesized by the author (CC0). No third-party assets.",
+        "sources": []
+      }
+    },
+    {
+      "id": "2d-infographic",
+      "title": {
+        "ru": "Инфографика: как мы работаем",
+        "kk": "Инфографика: біз қалай жұмыс істейміз",
+        "en": "Infographic: how we work"
+      },
+      "category": "2d",
+      "level": "business",
+      "file": "media/video/2d-infographic.mp4",
+      "cover": "media/video/2d-infographic.jpg",
+      "duration": 10.01,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 860973,
+      "license": {
+        "ru": "Графика и анимация сделаны автором с нуля (Remotion/React). Музыка и звуки сгенерированы автором (CC0). Сторонних материалов нет.",
+        "en": "Graphics and animation created from scratch by the author (Remotion/React). Music and SFX synthesized by the author (CC0). No third-party assets.",
+        "sources": []
+      }
+    },
+    {
+      "id": "2d-explainer",
+      "title": {
+        "ru": "Персонаж-эксплейнер",
+        "kk": "Кейіпкер-эксплейнер",
+        "en": "Character explainer"
+      },
+      "category": "2d",
+      "level": "business",
+      "file": "media/video/2d-explainer.mp4",
+      "cover": "media/video/2d-explainer.jpg",
+      "duration": 9.0,
+      "width": 1280,
+      "height": 720,
+      "size_bytes": 888023,
+      "license": {
+        "ru": "Графика и анимация сделаны автором с нуля (Remotion/React). Музыка и звуки сгенерированы автором (CC0). Сторонних материалов нет.",
+        "en": "Graphics and animation created from scratch by the author (Remotion/React). Music and SFX synthesized by the author (CC0). No third-party assets.",
+        "sources": []
+      }
+    },
+    {
+      "id": "nocap-r26",
+      "title": {
+        "ru": "NoCapTeam — ролик r26",
+        "kk": "NoCapTeam — r26 ролигі",
+        "en": "NoCapTeam — reel r26"
+      },
+      "category": "nocap",
+      "level": null,
+      "file": "media/video/nocap-r26.mp4",
+      "cover": "media/video/nocap-r26.jpg",
+      "duration": 29.8,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 4016068,
+      "license": {
+        "ru": "Собственная работа Ануара / NoCapTeam (озвучка и графика команды). Исходники не изменены.",
+        "en": "Own work by Anuar / NoCapTeam (team voice-over and graphics). Source files unchanged.",
+        "sources": []
+      }
+    },
+    {
+      "id": "nocap-r25",
+      "title": {
+        "ru": "NoCapTeam — разбор Shorts",
+        "kk": "NoCapTeam — Shorts талдауы",
+        "en": "NoCapTeam — Shorts breakdown"
+      },
+      "category": "nocap",
+      "level": null,
+      "file": "media/video/nocap-r25.mp4",
+      "cover": "media/video/nocap-r25.jpg",
+      "duration": 28.7,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 2994222,
+      "license": {
+        "ru": "Собственная работа Ануара / NoCapTeam (озвучка и графика команды). Исходники не изменены.",
+        "en": "Own work by Anuar / NoCapTeam (team voice-over and graphics). Source files unchanged.",
+        "sources": []
+      }
+    },
+    {
+      "id": "nocap-promo",
+      "title": {
+        "ru": "NoCapTeam — промо",
+        "kk": "NoCapTeam — промо",
+        "en": "NoCapTeam — promo"
+      },
+      "category": "nocap",
+      "level": null,
+      "file": "media/video/nocap-promo.mp4",
+      "cover": "media/video/nocap-promo.jpg",
+      "duration": 39.3,
+      "width": 720,
+      "height": 1280,
+      "size_bytes": 3145508,
+      "license": {
+        "ru": "Собственная работа Ануара / NoCapTeam (озвучка и графика команды). Исходники не изменены.",
+        "en": "Own work by Anuar / NoCapTeam (team voice-over and graphics). Source files unchanged.",
+        "sources": []
+      }
+    }
+  ]
+}

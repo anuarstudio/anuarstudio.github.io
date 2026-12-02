@@ -1,0 +1,23 @@
+import { defineConfig } from 'vite';
+import { fileURLToPath } from 'node:url';
+import { readdirSync, existsSync } from 'node:fs';
+
+const r = (p) => fileURLToPath(new URL(p, import.meta.url));
+
+// Каждая папка sites/<имя>/ с index.html подключается к сборке сама — руками сюда ничего не добавлять.
+const sites = Object.fromEntries(
+  readdirSync(r('./sites'), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('_') && existsSync(r(`./sites/${d.name}/index.html`)))
+    .map((d) => [d.name, r(`./sites/${d.name}/index.html`)]),
+);
+
+export default defineConfig({
+  // Относительные пути: сайт работает и на user.github.io, и на user.github.io/repo/
+  base: './',
+  build: {
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      input: { main: r('./index.html'), ...sites },
+    },
+  },
+});
