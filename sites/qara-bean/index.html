@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>QARA BEAN — свежая обжарка каждый день</title>
+    <meta name="theme-color" content="#120b07" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <img src="../../media/brand/qara-bean/logo-dark.svg" alt="QARA BEAN" />
+      <div class="ld-bar"><i id="ldBar"></i></div>
+    </div>
+
+    <header class="nav">
+      <a class="logo" href="#top"><img src="../../media/brand/qara-bean/logo-mono-light.svg" alt="QARA BEAN" /></a>
+      <nav class="links">
+        <a href="#roast" data-i18n="nav.roast"></a>
+        <a href="#menu" data-i18n="nav.menu"></a>
+        <a href="#visit" data-i18n="nav.visit"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <a class="btn btn-acc" href="#order" data-i18n="nav.order"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. Эспрессо: кадры по скроллу -->
+      <section class="scene" id="hero" data-seq="espresso" data-frames="64">
+        <div class="pin">
+          <canvas class="seq" data-fit="wide"></canvas>
+          <div class="shade"></div>
+          <div class="beats">
+            <div class="beat b0">
+              <p class="over" data-i18n="hero.over"></p>
+              <h1 class="giant">QARA<br /><em>BEAN</em></h1>
+            </div>
+            <div class="beat b1"><h2 class="big" data-i18n-html="hero.b1"></h2></div>
+            <div class="beat b2"><h2 class="big" data-i18n-html="hero.b2"></h2></div>
+          </div>
+          <div class="cue"><span data-i18n="hero.cue"></span><i></i></div>
+          <div class="meter"><b id="secs">00</b><span data-i18n="hero.sec"></span></div>
+        </div>
+      </section>
+
+      <!-- 2. Обжарка -->
+      <section class="scene split" id="roast" data-seq="roast" data-frames="48">
+        <div class="pin">
+          <div class="txt">
+            <p class="chap">01 — <span data-i18n="roast.k"></span></p>
+            <h2 class="big" data-i18n-html="roast.t"></h2>
+            <p class="lead" data-i18n="roast.p"></p>
+            <div class="temp"><b id="temp">20</b>°C<span data-i18n="roast.temp"></span></div>
+          </div>
+          <div class="frame"><canvas class="seq"></canvas></div>
+        </div>
+      </section>
+
+      <!-- 3. Чашка -->
+      <section class="scene" id="cup" data-seq="machine" data-frames="48">
+        <div class="pin">
+          <canvas class="seq"></canvas>
+          <div class="shade soft"></div>
+          <div class="beats">
+            <div class="beat c0"><p class="chap">02 — <span data-i18n="cup.k"></span></p><h2 class="big" data-i18n-html="cup.t"></h2></div>
+            <div class="beat c1"><h2 class="big" data-i18n-html="cup.t2"></h2><a class="btn btn-acc btn-big" href="#order" data-i18n="cup.cta"></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="marquee" aria-hidden="true"><div class="mq"><span>Қара · Black · Чёрный · Қара · Black · Чёрный · </span><span>Қара · Black · Чёрный · Қара · Black · Чёрный · </span></div></section>
+
+      <!-- 4. Меню -->
+      <section class="menu" id="menu">
+        <div class="menu-head">
+          <p class="chap dark">03 — <span data-i18n="menu.k"></span></p>
+          <h2 class="big dark" data-i18n-html="menu.t"></h2>
+        </div>
+        <ol class="mlist" id="mlist"></ol>
+        <img class="mfloat" id="mfloat" alt="" />
+      </section>
+
+      <!-- 5. Заказ -->
+      <section class="order" id="order">
+        <div class="ocard">
+          <h2 class="big" data-i18n="order.t"></h2>
+          <p class="lead" data-i18n="order.p"></p>
+          <form id="form">
+            <label class="wide"><span data-i18n="order.drink"></span><select id="fDrink"></select></label>
+            <fieldset class="sizes"><legend data-i18n="order.size"></legend><div id="fSize"></div></fieldset>
+            <label><span data-i18n="order.time"></span><select id="fTime"></select></label>
+            <label><span data-i18n="order.name"></span><input id="fName" autocomplete="name" /></label>
+            <button class="btn btn-acc btn-big wide" type="submit" data-i18n="order.send"></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 6. Где мы -->
+      <section class="visit" id="visit">
+        <div class="vgrid">
+          <div>
+            <p class="chap dark">04 — <span data-i18n="visit.k"></span></p>
+            <h2 class="big dark" data-i18n-html="visit.t"></h2>
+          </div>
+          <dl class="hours">
+            <div><dt data-i18n="visit.wd"></dt><dd>07:30 — 22:00</dd></div>
+            <div><dt data-i18n="visit.we"></dt><dd>09:00 — 23:00</dd></div>
+            <div><dt data-i18n="visit.addr.k"></dt><dd data-i18n="visit.addr.v"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <img src="../../media/brand/qara-bean/logo-mono.svg" alt="QARA BEAN" />
+      <span data-i18n="foot"></span>
+      <span class="credit">Video: Pexels</span>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

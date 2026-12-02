@@ -28,3 +28,6 @@
 Шрифты: Inter Tight, Cormorant Garamond, JetBrains Mono — Google Fonts, SIL Open Font License 1.1.
 
 Ролики и логотипы в `media/` — собственные работы (лицензии стоковых исходников, если есть, лежат рядом с файлами в `media/`).
+
+## QARA BEAN (sites/qara-bean, media/qara)
+Видео Pexels (Pexels License — бесплатно, коммерческое использование): pexels.com/video/6280333, /7019759, /6769788. Нарезаны в кадры для анимации скролла. Бренд QARA BEAN вымышленный.
