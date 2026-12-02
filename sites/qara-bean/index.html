@@ -61,13 +61,27 @@
         </div>
       </section>
 
+      <!-- 2.5 Происхождение: горизонтальная прокрутка -->
+      <section class="origins" id="origins">
+        <div class="opin">
+          <div class="otrack" id="otrack">
+            <div class="ointro">
+              <p class="chap">02 — <span data-i18n="orig.k"></span></p>
+              <h2 class="big split" data-i18n-html="orig.t"></h2>
+              <p class="lead" data-i18n="orig.p"></p>
+            </div>
+          </div>
+          <div class="oprog"><i id="oprog"></i></div>
+        </div>
+      </section>
+
       <!-- 3. Чашка -->
       <section class="scene" id="cup" data-seq="machine" data-frames="48">
         <div class="pin">
           <canvas class="seq"></canvas>
           <div class="shade soft"></div>
           <div class="beats">
-            <div class="beat c0"><p class="chap">02 — <span data-i18n="cup.k"></span></p><h2 class="big" data-i18n-html="cup.t"></h2></div>
+            <div class="beat c0"><p class="chap">03 —<span data-i18n="cup.k"></span></p><h2 class="big" data-i18n-html="cup.t"></h2></div>
             <div class="beat c1"><h2 class="big" data-i18n-html="cup.t2"></h2><a class="btn btn-acc btn-big" href="#order" data-i18n="cup.cta"></a></div>
           </div>
         </div>
@@ -75,11 +89,20 @@
 
       <section class="marquee" aria-hidden="true"><div class="mq"><span>Қара · Black · Чёрный · Қара · Black · Чёрный · </span><span>Қара · Black · Чёрный · Қара · Black · Чёрный · </span></div></section>
 
+      <!-- 3.5 Подбор кофе -->
+      <section class="quiz" id="quiz">
+        <div class="qwrap">
+          <p class="chap" data-i18n="quiz.k"></p>
+          <h2 class="big split" data-i18n-html="quiz.t"></h2>
+          <div class="qbox" id="qbox"></div>
+        </div>
+      </section>
+
       <!-- 4. Меню -->
       <section class="menu" id="menu">
         <div class="menu-head">
-          <p class="chap dark">03 — <span data-i18n="menu.k"></span></p>
-          <h2 class="big dark" data-i18n-html="menu.t"></h2>
+          <p class="chap dark">04 — <span data-i18n="menu.k"></span></p>
+          <h2 class="big dark split" data-i18n-html="menu.t"></h2>
         </div>
         <ol class="mlist" id="mlist"></ol>
         <img class="mfloat" id="mfloat" alt="" />
@@ -104,8 +127,8 @@
       <section class="visit" id="visit">
         <div class="vgrid">
           <div>
-            <p class="chap dark">04 — <span data-i18n="visit.k"></span></p>
-            <h2 class="big dark" data-i18n-html="visit.t"></h2>
+            <p class="chap dark">05 — <span data-i18n="visit.k"></span></p>
+            <h2 class="big dark split" data-i18n-html="visit.t"></h2>
           </div>
           <dl class="hours">
             <div><dt data-i18n="visit.wd"></dt><dd>07:30 — 22:00</dd></div>
@@ -114,7 +137,10 @@
           </dl>
         </div>
       </section>
+      <section class="wordmark" aria-hidden="true"><div class="wm" id="wm">QARA BEAN</div></section>
     </main>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor" aria-hidden="true"><span id="curLabel"></span></div>
 
     <footer class="foot">
       <img src="../../media/brand/qara-bean/logo-mono.svg" alt="QARA BEAN" />

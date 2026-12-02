@@ -31,3 +31,4 @@
 
 ## QARA BEAN (sites/qara-bean, media/qara)
 Видео Pexels (Pexels License — бесплатно, коммерческое использование): pexels.com/video/6280333, /7019759, /6769788. Нарезаны в кадры для анимации скролла. Бренд QARA BEAN вымышленный.
+Фото Pexels (Pexels License): pexels.com/photo/2036874, /7125438, /7125599, /16682442, /11385490, /6747870, /4869290.

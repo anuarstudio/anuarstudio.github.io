@@ -71,6 +71,72 @@ const T = {
     foot: 'QARA BEAN · coffee shop website concept',
   },
 };
+// ---------- происхождение и подбор кофе ----------
+const ORIG = {
+  ru: [
+    ['Эфиопия', 'Иргачеффе', '1 900–2 200 м', ['жасмин', 'бергамот', 'персик'], 'ethiopia'],
+    ['Колумбия', 'Уила', '1 600–1 800 м', ['карамель', 'красное яблоко', 'какао'], 'colombia'],
+    ['Кения', 'Ньери', '1 700–1 900 м', ['чёрная смородина', 'грейпфрут', 'тростниковый сахар'], 'kenya'],
+  ],
+  kz: [
+    ['Эфиопия', 'Иргачеффе', '1 900–2 200 м', ['жасмин', 'бергамот', 'шабдалы'], 'ethiopia'],
+    ['Колумбия', 'Уила', '1 600–1 800 м', ['карамель', 'қызыл алма', 'какао'], 'colombia'],
+    ['Кения', 'Ньери', '1 700–1 900 м', ['қара қарақат', 'грейпфрут', 'қамыс қант'], 'kenya'],
+  ],
+  en: [
+    ['Ethiopia', 'Yirgacheffe', '1,900–2,200 m', ['jasmine', 'bergamot', 'peach'], 'ethiopia'],
+    ['Colombia', 'Huila', '1,600–1,800 m', ['caramel', 'red apple', 'cocoa'], 'colombia'],
+    ['Kenya', 'Nyeri', '1,700–1,900 m', ['blackcurrant', 'grapefruit', 'cane sugar'], 'kenya'],
+  ],
+};
+const EXTRA = {
+  ru: {
+    orig: { k: 'Происхождение', t: 'Три страны.<br/><em>Одна чашка.</em>', p: 'Листайте дальше — мы покажем, откуда приезжает каждое зерно.', alt: 'Высота', notes: 'Ноты' },
+    quiz: {
+      k: 'Подбор',
+      t: 'Не знаете, что взять?<br/><em>Три вопроса.</em>',
+      q: [
+        ['Какой кофе сегодня?', ['Горячий', 'Холодный']],
+        ['С молоком?', ['Да, с молоком', 'Нет, чистый']],
+        ['Насколько крепкий?', ['Мягкий', 'Покрепче']],
+      ],
+      res: 'Ваш напиток',
+      take: 'Заказать этот',
+      again: 'Пройти заново',
+    },
+  },
+  kz: {
+    orig: { k: 'Шығу тегі', t: 'Үш ел.<br/><em>Бір кесе.</em>', p: 'Әрі қарай айналдырыңыз — әр дән қайдан келетінін көрсетеміз.', alt: 'Биіктік', notes: 'Дәм ноталары' },
+    quiz: {
+      k: 'Таңдау',
+      t: 'Не алуды білмейсіз бе?<br/><em>Үш сұрақ.</em>',
+      q: [
+        ['Бүгін қандай кофе?', ['Ыстық', 'Салқын']],
+        ['Сүтпен бе?', ['Иә, сүтпен', 'Жоқ, таза']],
+        ['Қаншалықты қою?', ['Жұмсақ', 'Қоюырақ']],
+      ],
+      res: 'Сіздің сусыныңыз',
+      take: 'Осыны тапсырыс беру',
+      again: 'Қайта бастау',
+    },
+  },
+  en: {
+    orig: { k: 'Origins', t: 'Three countries.<br/><em>One cup.</em>', p: 'Keep scrolling — we will show where every bean comes from.', alt: 'Altitude', notes: 'Notes' },
+    quiz: {
+      k: 'Match',
+      t: 'Not sure what to get?<br/><em>Three questions.</em>',
+      q: [
+        ['What kind of coffee today?', ['Hot', 'Iced']],
+        ['With milk?', ['Yes, with milk', 'No, black']],
+        ['How strong?', ['Smooth', 'Stronger']],
+      ],
+      res: 'Your drink',
+      take: 'Order this one',
+      again: 'Start over',
+    },
+  },
+};
+Object.keys(EXTRA).forEach((l) => Object.assign(T[l], EXTRA[l]));
 const SIZES = ['250 ml', '350 ml', '450 ml'];
 
 const i18n = createI18n(T);
@@ -247,8 +313,118 @@ $('#form').addEventListener('submit', (e) => {
   window.open(wa(CONTACT.whatsapp, msg + ' (демо-сайт)'), '_blank', 'noopener');
 });
 
-i18n.on(renderMenu);
+// ---------- происхождение: карточки ----------
+const PH = (n) => `${MEDIA}photos/${n}-${mobile ? 800 : 1400}.webp`;
+function renderOrigins(l) {
+  const tr = $('#otrack');
+  tr.querySelectorAll('.ocard-o').forEach((c) => c.remove());
+  ORIG[l].forEach(([c, reg, alt, notes, ph], i) => {
+    const a = document.createElement('article');
+    a.className = 'ocard-o';
+    a.innerHTML = `<div class="oimg"><img src="${PH(ph)}" alt="${c}" loading="lazy" /></div>
+      <div class="otxt"><span class="onum">0${i + 1}</span><h3>${c}</h3><p class="oreg">${reg}</p>
+      <dl><dt>${T[l].orig.alt}</dt><dd>${alt}</dd><dt>${T[l].orig.notes}</dt><dd>${notes.map((n) => `<span>${n}</span>`).join('')}</dd></dl></div>`;
+    tr.appendChild(a);
+  });
+}
+let originsST = null;
+function setupOrigins() {
+  originsST?.kill();
+  const tr = $('#otrack');
+  const dist = () => tr.scrollWidth - innerWidth;
+  $('#origins').style.height = `${dist() + innerHeight}px`;
+  originsST = ScrollTrigger.create({
+    trigger: '#origins',
+    start: 'top top',
+    end: 'bottom bottom',
+    scrub: true,
+    onUpdate: (st) => {
+      tr.style.transform = `translate3d(${-st.progress * dist()}px,0,0)`;
+      $('#oprog').style.transform = `scaleX(${st.progress})`;
+      // лёгкий параллакс фото внутри карточек
+      tr.querySelectorAll('.oimg img').forEach((im, i) => (im.style.transform = `translateX(${(st.progress * 3 - i) * -40}px) scale(1.15)`));
+    },
+  });
+}
+
+// ---------- подбор кофе ----------
+let qa = [];
+function renderQuiz(l) {
+  const q = T[l].quiz;
+  const box = $('#qbox');
+  if (qa.length === 3 || (qa[0] === 1 && qa.length >= 1)) {
+    // холодный — сразу колд брю
+    const idx = qa[0] === 1 ? 4 : qa[1] === 1 ? 0 : qa[2] === 1 ? 1 : 3;
+    const ph = ['beans', 'latte', 'cappuccino', 'cappuccino', 'iced'][idx];
+    const [n, d] = MENU[l][idx];
+    box.innerHTML = `<div class="qres"><img src="${PH(ph)}" alt="${n}" /><div><p class="chap">${q.res}</p><h3>${n}</h3><p class="lead">${d}</p>
+      <div class="qbtns"><button class="btn btn-acc btn-big" data-take="${idx}">${q.take}</button><button class="btn btn-ghost" data-again>${q.again}</button></div></div></div>`;
+  } else {
+    const [qq, opts] = q.q[qa.length];
+    box.innerHTML = `<div class="qstep"><span class="qn">${qa.length + 1} / 3</span><h3>${qq}</h3><div class="qopts">${opts.map((o, i) => `<button class="qopt" data-a="${i}">${o}</button>`).join('')}</div></div>`;
+  }
+  gsap.from(box.firstElementChild, { y: 30, opacity: 0, duration: 0.6, ease: 'expo.out' });
+}
+$('#qbox').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.a !== undefined) qa.push(+b.dataset.a);
+  if (b.dataset.again !== undefined) qa = [];
+  if (b.dataset.take !== undefined) {
+    $('#fDrink').value = b.dataset.take;
+    lenis.scrollTo('#order', { duration: 1.6 });
+    return;
+  }
+  renderQuiz(i18n.lang);
+});
+
+// ---------- заголовки: строки выезжают из-под маски ----------
+function splitHeads() {
+  document.querySelectorAll('.split').forEach((h) => {
+    h.innerHTML = h.innerHTML
+      .split(/<br\s*\/?>/i)
+      .map((part) => `<span class="ln"><span>${part}</span></span>`)
+      .join('');
+    gsap.fromTo(h.querySelectorAll('.ln > span'), { yPercent: 110 }, { yPercent: 0, duration: 1.1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 85%' } });
+  });
+}
+
+i18n.on((l) => {
+  renderMenu(l);
+  renderOrigins(l);
+  renderQuiz(l);
+  requestAnimationFrame(() => {
+    splitHeads();
+    setupOrigins();
+    ScrollTrigger.refresh();
+  });
+});
 i18n.apply();
+
+// шторка-круг: обжарка раскрывается из центра поверх эспрессо
+gsap.fromTo('#roast .pin', { clipPath: 'circle(8% at 50% 60%)' }, { clipPath: 'circle(150% at 50% 60%)', ease: 'none', scrollTrigger: { trigger: '#roast', start: 'top bottom', end: 'top top', scrub: true } });
+// финальная надпись: буквы поднимаются
+const wm = $('#wm');
+wm.innerHTML = [...wm.textContent].map((c) => `<span>${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+gsap.fromTo('#wm span', { yPercent: 100 }, { yPercent: 0, stagger: 0.04, ease: 'expo.out', duration: 1.2, scrollTrigger: { trigger: '.wordmark', start: 'top 80%' } });
+
+// ---------- курсор (только мышь) ----------
+if (!mobile) {
+  const cur = $('.cursor');
+  const lab = $('#curLabel');
+  const xTo = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' });
+  const yTo = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+  addEventListener('pointermove', (e) => {
+    xTo(e.clientX);
+    yTo(e.clientY);
+  });
+  document.addEventListener('pointerover', (e) => {
+    const t = e.target.closest('a, button, .mlist li, select, input, label');
+    cur.classList.toggle('big', !!t);
+    lab.textContent = e.target.closest('.scene') && !t ? (i18n.lang === 'en' ? 'scroll' : i18n.lang === 'kz' ? 'айналдыр' : 'листай') : '';
+    cur.classList.toggle('label', !!lab.textContent);
+  });
+} else document.querySelector('.cursor').remove();
 document.querySelectorAll('a[href^="#"]').forEach((a) =>
   a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');
