@@ -9,10 +9,9 @@
     <meta name="theme-color" content="#121212" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div id="defs"></div>
     <header class="nav">
       <a class="logo" href="#top">JEL</a>
       <nav class="links"><a href="#shop" data-i18n="nav.shop"></a><a href="#info" data-i18n="nav.info"></a><a href="#contacts" data-i18n="nav.contacts"></a></nav>
@@ -20,20 +19,20 @@
     </header>
     <main id="top">
       <section class="hero">
+        <div class="hero-img"><img src="../../media/jel/look-2.webp" alt="" fetchpriority="high" /></div>
         <div class="hero-txt">
           <p class="kick" data-i18n="hero.k"></p>
           <h1 data-i18n-html="hero.h"></h1>
           <p class="lead" data-i18n="hero.t"></p>
-          <div class="row"><a class="btn" href="#shop" data-i18n="hero.cta"></a></div>
+          <div class="row"><a class="btn light" href="#shop" data-i18n="hero.cta"></a></div>
         </div>
-        <div class="rail"><i class="pole"></i><div class="rail-hangs" id="heroHangs"></div></div>
-        <p class="hint" data-i18n="hero.hint"></p>
       </section>
       <section id="shop" class="shop">
         <div class="head"><h2 data-i18n="shop.h"></h2><div class="tabs" id="tabs"></div></div>
         <div class="grid" id="grid"></div>
       </section>
       <section class="look" aria-label="Lookbook">
+        <h2 data-i18n="look.h"></h2>
         <div class="lookbook">
           <img src="../../media/jel/look-1.webp" alt="Образ JEL: худи Ayaz и карго Tau" loading="lazy" width="900" height="1206" />
           <img src="../../media/jel/look-2.webp" alt="Образ JEL: олимпийка Dauyl и джоггеры Jel" loading="lazy" width="900" height="1206" />
@@ -48,7 +47,8 @@
         </ul>
       </section>
       <section id="contacts" class="contacts">
-        <h2 class="big">JEL</h2>
+        <img class="ct-img" src="../../media/jel/look-3.webp" alt="" loading="lazy" />
+        <h2 data-i18n="ct.h"></h2>
         <p class="lead" data-i18n="ct.t"></p>
         <div class="row"><a class="btn js-wa" target="_blank" rel="noopener" href="#" data-i18n="ct.wa"></a><a class="btn ghost" target="_blank" rel="noopener" href="https://2gis.kz/astana">2ГИС</a></div>
       </section>

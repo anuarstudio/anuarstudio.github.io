@@ -9,7 +9,7 @@ import { createI18n } from '../../shared/i18n.js';
 import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
-import { DEFS, garmentSVG, isTop } from '../jel-wear/garments.js';
+import { garmentSVG, isTop } from '../jel-wear/garments.js';
 import { C, KIND, P, SIZES, fmt } from './catalog.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,30 +21,33 @@ const T = {
   ru: {
     meta: { title: 'JEL — стритвир из Астаны' },
     nav: { shop: 'Каталог', info: 'Доставка', contacts: 'Контакты' },
-    hero: { k: 'Drop 01 · Астана', h: 'Одежда<br>с <em>ветром</em> степи', t: 'Тяжёлый хлопок, свободный крой, XS–XXL.', cta: 'Смотреть каталог', hint: '↔ проведи курсором по вещам' },
+    hero: { k: 'Drop 01 · Астана', h: 'Одежда<br>с <em>ветром</em> степи', t: 'Тяжёлый хлопок, свободный крой, XS–XXL.', cta: 'Смотреть каталог', },
+    look: { h: 'Лукбук' },
     shop: { h: 'Каталог', all: 'Всё', tops: 'Верх', bottoms: 'Низ', size: 'Размер', order: 'Заказать', pick: 'Выбери размер' },
     info: { p1: 'Примерка у курьера', p1t: 'Не подошло — курьер заберёт.', p2: 'Доставка по Астане', p2t: 'В день заказа, если до 16:00.', p3: 'Обмен 14 дней', p3t: 'Размер или цвет — без вопросов.' },
-    ct: { t: 'Вопрос по размеру — пиши, подскажем.', wa: 'Написать в WhatsApp' },
+    ct: { h: 'Не знаешь размер?', t: 'Пиши — подскажем по росту и весу, привезём с примеркой.', wa: 'Написать в WhatsApp' },
     msg: (n, c, s) => `Здравствуйте! Хочу заказать: ${n}, цвет ${c}, размер ${s}.`,
     hi: 'Здравствуйте! Вопрос по одежде JEL.',
   },
   kz: {
     meta: { title: 'JEL — Астанадан стритвир' },
     nav: { shop: 'Каталог', info: 'Жеткізу', contacts: 'Байланыс' },
-    hero: { k: 'Drop 01 · Астана', h: '<em>Дала желі</em><br>бар киім', t: 'Қалың мақта, еркін пішім, XS–XXL.', cta: 'Каталогты көру', hint: '↔ киімдердің үстінен курсормен өт' },
+    hero: { k: 'Drop 01 · Астана', h: '<em>Дала желі</em><br>бар киім', t: 'Қалың мақта, еркін пішім, XS–XXL.', cta: 'Каталогты көру', },
+    look: { h: 'Лукбук' },
     shop: { h: 'Каталог', all: 'Бәрі', tops: 'Үсті', bottoms: 'Асты', size: 'Өлшем', order: 'Тапсырыс', pick: 'Өлшемді таңда' },
     info: { p1: 'Курьерде киіп көру', p1t: 'Сәйкес келмесе — курьер алып кетеді.', p2: 'Астана бойынша жеткізу', p2t: 'Тапсырыс 16:00-ге дейін болса, сол күні.', p3: '14 күн айырбас', p3t: 'Өлшем не түс — сұрақсыз.' },
-    ct: { t: 'Өлшем бойынша сұрақ болса — жаз, айтамыз.', wa: 'WhatsApp-қа жазу' },
+    ct: { h: 'Өлшеміңді білмейсің бе?', t: 'Жаз — бой мен салмаққа қарай айтамыз, киіп көрумен әкелеміз.', wa: 'WhatsApp-қа жазу' },
     msg: (n, c, s) => `Сәлеметсіз бе! Тапсырыс: ${n}, түсі ${c}, өлшемі ${s}.`,
     hi: 'Сәлеметсіз бе! JEL киімі туралы сұрақ.',
   },
   en: {
     meta: { title: 'JEL — streetwear from Astana' },
     nav: { shop: 'Shop', info: 'Delivery', contacts: 'Contacts' },
-    hero: { k: 'Drop 01 · Astana', h: 'Clothes with<br>the <em>steppe wind</em>', t: 'Heavy cotton, relaxed fit, XS–XXL.', cta: 'Shop the drop', hint: '↔ brush the clothes with your cursor' },
+    hero: { k: 'Drop 01 · Astana', h: 'Clothes with<br>the <em>steppe wind</em>', t: 'Heavy cotton, relaxed fit, XS–XXL.', cta: 'Shop the drop', },
+    look: { h: 'Lookbook' },
     shop: { h: 'Shop', all: 'All', tops: 'Tops', bottoms: 'Bottoms', size: 'Size', order: 'Order', pick: 'Pick a size' },
     info: { p1: 'Try on at the door', p1t: 'Doesn’t fit — the courier takes it back.', p2: 'Delivery in Astana', p2t: 'Same day for orders before 4 pm.', p3: '14-day exchange', p3t: 'Size or colour — no questions.' },
-    ct: { t: 'Size question? Text us, we’ll help.', wa: 'Message on WhatsApp' },
+    ct: { h: 'Not sure about the size?', t: 'Text us — we’ll suggest by height and weight and bring it with a try-on.', wa: 'Message on WhatsApp' },
     msg: (n, c, s) => `Hi! I’d like to order: ${n}, colour ${c}, size ${s}.`,
     hi: 'Hi! A question about JEL clothes.',
   },
@@ -54,7 +57,6 @@ const tt = () => T[i18n.lang];
 const li = () => LI[i18n.lang];
 protoBanner(i18n, 'JEL');
 levelBar(i18n, 'jel', 'business');
-$('#defs').innerHTML = DEFS;
 const col = (p, i) => C[p.cols[i][0]][0];
 const nameOf = (p) => `${KIND[p.type][li()]} «${p.name}»`;
 
@@ -89,11 +91,6 @@ gsap.ticker.add((time, delta) => {
   }
 });
 
-// ---------- первый экран ----------
-$('#heroHangs').innerHTML = ['ayaz', 'dala', 'dauyl', 'tau']
-  .map((id) => P.find((p) => p.id === id))
-  .map((p, i) => `<div class="hang">${garmentSVG(p.type, col(p, i % 2), p.cols[i % 2][1])}</div>`)
-  .join('');
 
 // ---------- каталог ----------
 const state = Object.fromEntries(P.map((p) => [p.id, { ci: 0, size: null }]));
@@ -104,7 +101,7 @@ function card(p) {
   const ready = !!s.size;
   const href = ready ? wa(CONTACT.whatsapp, t.msg(nameOf(p), C[p.cols[s.ci][0]][1 + li()], s.size)) : '#';
   return `<article class="item" data-id="${p.id}">
-    <div class="pic"><div class="hang">${garmentSVG(p.type, col(p, s.ci), p.cols[s.ci][1])}</div></div>
+    <div class="pic"><div class="hang">${garmentSVG(p.type, col(p, s.ci), p.cols[s.ci][1])}</div><img class="model" src="../../media/jel/m-${p.id}.webp" alt="" loading="lazy" onerror="this.hidden=true" /></div>
     <div class="info-row"><h3>${nameOf(p)}</h3><b>${fmt(p.p)}</b></div>
     <div class="dots">${p.cols.map(([k], i) => `<button type="button" data-ci="${i}" class="${i === s.ci ? 'on' : ''}" style="--c:${C[k][0]}" aria-label="${C[k][1 + li()]}"></button>`).join('')}</div>
     <div class="sizes">${SIZES.map((z) => `<button type="button" data-s="${z}" class="${z === s.size ? 'on' : ''}">${z}</button>`).join('')}</div>
@@ -161,8 +158,11 @@ $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
 }));
 addEventListener('scroll', () => $('.nav').classList.toggle('solid', scrollY > 30), { passive: true });
 gsap.from('.hero-txt > *', { y: 40, opacity: 0, duration: 1, stagger: 0.08, ease: 'expo.out' });
-gsap.from('.rail-hangs', { y: -innerHeight * 0.6, duration: 1.3, ease: 'bounce.out', delay: 0.1 });
-$$('.head, .info li, .contacts > *').forEach((el) =>
+gsap.fromTo('.hero-img img', { scale: 1.15 }, { scale: 1, duration: 2.4, ease: 'expo.out' });
+gsap.to('.hero-img', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+gsap.fromTo('.ct-img', { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.contacts', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+$$('.lookbook img').forEach((im, i) => gsap.from(im, { clipPath: 'inset(100% 0 0 0)', duration: 1.3, delay: i * 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.lookbook', start: 'top 80%', once: true } }));
+$$('.head, .look h2, .info li, .contacts > :not(.ct-img)').forEach((el) =>
   gsap.from(el, { y: 50, opacity: 0, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } }),
 );
 
