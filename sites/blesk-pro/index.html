@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Блеск Pro — детейлинг (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта детейлинга: полировка при скролле, конфигуратор бронеплёнки по деталям кузова, симулятор тонировки и запись в WhatsApp." />
+    <meta property="og:title" content="Блеск Pro — детейлинг (уровень «Премиум»)" />
+    <meta property="og:description" content="Полировка при скролле, бронеплёнка по деталям, тонировка. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/blesk-pro.webp" />
+    <meta name="theme-color" content="#0a0f0a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;0,900;1,900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">БЛЕСК<i></i><small>PRO</small></a>
+      <nav class="links"><a href="#ppf" data-i18n="nav.ppf"></a><a href="#tint" data-i18n="nav.tint"></a><a href="#book" data-i18n="nav.book"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn" href="#ppf" data-i18n="nav.cta"></a></div>
+    </header>
+    <main id="top">
+      <section class="gloss" id="gloss">
+        <div class="g-in">
+          <div class="g-txt">
+            <p class="kick" data-i18n="hero.k"></p>
+            <h1 id="gWord"></h1>
+            <div class="meter"><span data-i18n="hero.m"></span><b id="gV">32%</b></div>
+          </div>
+          <svg class="car" id="car" viewBox="0 0 800 300" aria-hidden="true">
+            <defs>
+              <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" id="p0" stop-color="#ff7a3d" /><stop offset=".55" id="p1" stop-color="#c8360b" /><stop offset="1" stop-color="#4a1203" /></linearGradient>
+              <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".5" stop-color="#fff" stop-opacity=".85" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+              <pattern id="swirl" width="46" height="46" patternUnits="userSpaceOnUse"><circle cx="23" cy="23" r="10" fill="none" stroke="#fff" stroke-width=".8" /><circle cx="23" cy="23" r="18" fill="none" stroke="#fff" stroke-width=".6" /><path d="M2 40 Q20 30 44 36" stroke="#fff" stroke-width=".6" fill="none" /></pattern>
+              <path id="bodyPath" d="M40 200 C40 170 70 160 120 150 L250 120 C300 70 380 60 470 62 C540 64 590 90 630 128 L720 146 C760 154 772 176 770 206 L766 226 L40 226 Z" />
+              <clipPath id="bodyClip"><use href="#bodyPath" /></clipPath>
+            </defs>
+            <ellipse cx="400" cy="262" rx="360" ry="16" fill="#000" opacity=".5" />
+            <use href="#bodyPath" fill="url(#paint)" />
+            <g clip-path="url(#bodyClip)">
+              <rect id="swirlR" x="0" y="0" width="800" height="300" fill="url(#swirl)" opacity=".55" />
+              <rect id="dull" x="0" y="0" width="800" height="300" fill="#6b6b6b" opacity=".45" style="mix-blend-mode: saturation" />
+              <rect id="sweepR" x="-300" y="0" width="260" height="300" fill="url(#sweep)" transform="skewX(-20)" opacity=".7" />
+              <path d="M60 196 L760 196" stroke="#000" stroke-opacity=".25" stroke-width="3" />
+            </g>
+            <path d="M270 128 C310 86 380 76 455 78 L455 128 Z" fill="#0d1a22" />
+            <path d="M470 78 C530 80 575 100 605 128 L470 128 Z" fill="#0d1a22" />
+            <path d="M285 122 C320 92 370 84 420 84" stroke="#9fe9ff" stroke-opacity=".35" stroke-width="5" fill="none" />
+            <path d="M712 160 L752 166 L750 178 L716 176 Z" fill="#fff6c9" />
+            <path d="M44 176 L80 170 L82 184 L46 188 Z" fill="#ff2d2d" />
+            <g class="wheel"><circle cx="190" cy="226" r="46" fill="#111" /><circle cx="190" cy="226" r="30" fill="#2b2f33" stroke="#9aa3ab" stroke-width="3" /><circle cx="190" cy="226" r="7" fill="#9aa3ab" /></g>
+            <g class="wheel"><circle cx="630" cy="226" r="46" fill="#111" /><circle cx="630" cy="226" r="30" fill="#2b2f33" stroke="#9aa3ab" stroke-width="3" /><circle cx="630" cy="226" r="7" fill="#9aa3ab" /></g>
+            <g id="polisher"><circle r="34" fill="#20e3ff" opacity=".25" /><circle r="26" fill="#f3f5f2" /><circle r="26" fill="none" stroke="#ff5a1f" stroke-width="6" stroke-dasharray="10 8" class="spin" /><rect x="-8" y="-80" width="16" height="56" rx="6" fill="#222" /></g>
+          </svg>
+        </div>
+        <div class="paints" id="paints"></div>
+        <p class="hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="sec" id="ppf">
+        <p class="kick" data-i18n="ppf.k"></p>
+        <h2 data-i18n-html="ppf.h"></h2>
+        <div class="ppf">
+          <div class="topv">
+            <div class="presets" id="presets"></div>
+            <svg id="carTop" viewBox="0 0 260 520" aria-label="car panels"></svg>
+            <p class="tip" id="tip"></p>
+          </div>
+          <div class="pinfo" id="pInfo"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="tint">
+        <p class="kick" data-i18n="tint.k"></p>
+        <h2 data-i18n-html="tint.h"></h2>
+        <div class="tint">
+          <div class="views">
+            <div class="view out"><img src="../../media/blesk/tint.webp" alt="" /><i id="tOut"></i><span data-i18n="tint.out"></span></div>
+            <div class="view in"><img src="../../media/blesk/studio.webp" alt="" /><i id="tIn"></i><span data-i18n="tint.in"></span></div>
+          </div>
+          <div class="tctl">
+            <p class="lbl"><span data-i18n="tint.vlt"></span> <b id="vltV"></b></p>
+            <input type="range" id="vlt" min="5" max="70" step="5" value="35" />
+            <div class="tfacts" id="tFacts"></div>
+            <label class="chk"><input type="checkbox" id="tOn" /> <span data-i18n="tint.add"></span></label>
+            <p class="note" data-i18n="tint.note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="book">
+        <p class="kick" data-i18n="book.k"></p>
+        <h2 data-i18n-html="book.h"></h2>
+        <div class="bk">
+          <div class="bsum" id="bSum"></div>
+          <div class="bform">
+            <p class="lbl" data-i18n="book.cls"></p><div class="seg" id="bCls"></div>
+            <p class="lbl" data-i18n="book.extra"></p><div class="chips" id="bEx"></div>
+            <p class="lbl" data-i18n="book.day"></p><div class="chips days" id="bDay"></div>
+            <p class="lbl" data-i18n="book.time"></p><div class="slots" id="bTime"></div>
+            <div class="two-in">
+              <div><label class="lbl" for="bCar" data-i18n="book.car"></label><input id="bCar" class="inp" maxlength="40" data-i18n-ph="book.carPh" /></div>
+              <div><label class="lbl" for="bName" data-i18n="book.name"></label><input id="bName" class="inp" maxlength="40" data-i18n-ph="book.namePh" /></div>
+            </div>
+            <button type="button" class="btn big full" id="bSend" data-i18n="book.send"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

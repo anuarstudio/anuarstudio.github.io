@@ -267,6 +267,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'blesk',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/blesk-pro/',
+    shot: 'media/works/blesk-pro.webp',
+    brand: 'Блеск',
+    color: '#ff5a1f',
+    public: true,
+    niche: { ru: 'Детейлинг', kz: 'Детейлинг', en: 'Car detailing' },
+    desc: {
+      ru: 'При скролле машинка полирует кузов: паутинка исчезает, глянец растёт. Бронеплёнка по деталям кузова, симулятор тонировки, запись в WhatsApp.',
+      kz: 'Скроллмен машинка кузовты жылтыратады: өрмек жоғалады, жылтыр өседі. Кузов бөлшектері бойынша бронепленка, тонировка симуляторы, WhatsApp-қа жазылу.',
+      en: 'Scroll and the polisher works the paint: swirls vanish, gloss climbs. Panel-by-panel paint film, a tint simulator and WhatsApp booking.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },

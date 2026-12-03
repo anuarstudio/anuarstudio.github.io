@@ -7,9 +7,10 @@ export const FAMILIES = {
   utro: { start: 'utro-start', business: 'utro-business', premium: 'utro-lab' },
   sila: { start: 'sila-start', business: 'sila-business', premium: 'sila-pro' },
   ulybka: { start: 'ulybka-start', business: 'ulybka-business', premium: 'ulybka-pro' },
+  blesk: { start: 'blesk-start', business: 'blesk-business', premium: 'blesk-pro' },
 };
 // Название бренда для примеров на главной
-export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила', ulybka: 'Улыбка' };
+export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила', ulybka: 'Улыбка', blesk: 'Блеск' };
 const NAMES = {
   ru: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Уровень сайта' },
   kz: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Сайт деңгейі' },
