@@ -1,4 +1,4 @@
-// Главная портфолио: первый экран, работы, уровни сайтов, как работаю, контакт.
+// Главная портфолио: первый экран, работы, уровни сайтов, монтаж, как работаю, контакт.
 import '../../shared/base.css';
 import './style.css';
 import { gsap } from 'gsap';
@@ -17,7 +17,7 @@ const showAll = new URLSearchParams(location.search).has('all');
 const T = {
   ru: {
     meta: { title: 'Ануар — сайты, которые продают' },
-    nav: { works: 'Работы', tiers: 'Уровни', how: 'Как работаю', city: '3D-город' },
+    nav: { works: 'Работы', tiers: 'Уровни', edit: 'Монтаж', how: 'Как работаю', city: '3D-город' },
     hero: {
       k: 'Ануар · 18 лет · Астана',
       h: 'Сайты, которые <em>продают</em>',
@@ -42,6 +42,22 @@ const T = {
         premium: ['Сайт, который продаёт сам', ['Меню или каталог с корзиной', 'Допы, размеры, акции, расчёт цены', 'Заказ приходит готовым списком', 'Фото-продукт, фирменный стиль, бот']],
       },
     },
+    edit: {
+      h: 'Монтаж <em>рилсов</em>',
+      sub: 'Один и тот же материал в трёх уровнях монтажа. Выберите нишу и сравните.',
+      niche: { coffee: 'Кофейня', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг' },
+      list: {
+        start: ['Склейка и музыка', ['Нарезка в ритм музыки', 'Простые субтитры', 'Музыка без проблем с правами']],
+        business: ['Ролик в цветах бренда', ['Хук в первые 2 секунды', 'Переходы и цветокор', 'Кинетические субтитры, плашки бренда', 'Финальный экран с призывом']],
+        premium: ['Моушн, 3D и звук', ['Всё из «Бизнеса»', 'Моушн-графика и частицы', '3D-объект под нишу', 'Саунд-дизайн: свуши, удары, райзеры']],
+      },
+      base: 'за ролик, цена по длине',
+      extra: '+200–500 ₸ за моушн и 3D',
+      note: 'Бренды в роликах вымышленные — это образцы на стоковых кадрах Pexels. Ваш ролик соберу из ваших съёмок.',
+      own: 'Мои ролики · NoCapTeam',
+      cta: 'Хочу такой ролик',
+      sound: 'Звук',
+    },
     how: {
       h: 'Как работаю',
       s1: 'Пишете в WhatsApp', s1t: 'Ниша и пара слов о бизнесе — этого хватит.',
@@ -51,11 +67,11 @@ const T = {
       srv: { reel: ['Рилс', 'за ролик, цена зависит от длины'], video: ['Видео и реклама', 'ролик до 3 минут'], anim: ['2D-анимация', 'анимированный логотип или короткий ролик'], brand: ['Логотип и бренд', 'логотип, цвета, аватарка'], bot: ['Бот для заявок', 'Telegram или WhatsApp'] },
     },
     contact: { h: 'Давайте<br>сделаем', sub: 'Расскажите о бизнесе — соберу прототип бесплатно и без обязательств.', cta: 'Написать в WhatsApp' },
-    wa: { hi: 'Здравствуйте, Ануар! Хочу сайт.', tier: 'Здравствуйте, Ануар! Интересует сайт уровня ', niche: 'Здравствуйте, Ануар! Покажите прототип для ниши: ' },
+    wa: { hi: 'Здравствуйте, Ануар! Хочу сайт.', tier: 'Здравствуйте, Ануар! Интересует сайт уровня ', niche: 'Здравствуйте, Ануар! Покажите прототип для ниши: ', reel: 'Здравствуйте, Ануар! Хочу рилс уровня ' },
   },
   kz: {
     meta: { title: 'Ануар — сататын сайттар' },
-    nav: { works: 'Жұмыстар', tiers: 'Деңгейлер', how: 'Қалай жұмыс істеймін', city: '3D-қала' },
+    nav: { works: 'Жұмыстар', tiers: 'Деңгейлер', edit: 'Монтаж', how: 'Қалай жұмыс істеймін', city: '3D-қала' },
     hero: {
       k: 'Ануар · 18 жас · Астана',
       h: '<em>Сататын</em> сайттар',
@@ -80,6 +96,22 @@ const T = {
         premium: ['Өзі сататын сайт', ['Себеті бар мәзір не каталог', 'Қосымшалар, өлшемдер, акциялар, баға есебі', 'Тапсырыс дайын тізіммен келеді', 'Фото-өнім, фирмалық стиль, бот']],
       },
     },
+    edit: {
+      h: 'Рилс <em>монтажы</em>',
+      sub: 'Бір материал — монтаждың үш деңгейінде. Саланы таңдап, салыстырыңыз.',
+      niche: { coffee: 'Кофехана', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг' },
+      list: {
+        start: ['Желімдеу және музыка', ['Музыка ырғағымен кесу', 'Қарапайым субтитрлер', 'Авторлық құқығы таза музыка']],
+        business: ['Бренд түстеріндегі ролик', ['Алғашқы 2 секундта хук', 'Ауысулар және түс түзету', 'Кинетикалық субтитрлер, бренд плашкалары', 'Шақыруы бар соңғы экран']],
+        premium: ['Моушн, 3D және дыбыс', ['«Бизнестегі» бәрі', 'Моушн-графика және бөлшектер', 'Салаға арналған 3D-нысан', 'Саунд-дизайн: свуштар, соққылар']],
+      },
+      base: 'бір ролик, бағасы ұзақтығына қарай',
+      extra: 'моушн мен 3D үшін +200–500 ₸',
+      note: 'Роликтердегі брендтер ойдан шығарылған — бұл Pexels стоктық кадрларындағы үлгілер. Сіздің роликті өз түсірілімдеріңізден жинаймын.',
+      own: 'Менің роликтерім · NoCapTeam',
+      cta: 'Маған осындай ролик',
+      sound: 'Дыбыс',
+    },
     how: {
       h: 'Қалай жұмыс істеймін',
       s1: 'WhatsApp-қа жазасыз', s1t: 'Салаңыз бен бизнес туралы бірер сөз жеткілікті.',
@@ -89,11 +121,11 @@ const T = {
       srv: { reel: ['Рилс', 'бір ролик, бағасы ұзақтығына байланысты'], video: ['Видео және жарнама', '3 минутқа дейінгі ролик'], anim: ['2D-анимация', 'анимациялық логотип не қысқа ролик'], brand: ['Логотип және бренд', 'логотип, түстер, аватарка'], bot: ['Өтінім боты', 'Telegram не WhatsApp'] },
     },
     contact: { h: 'Бірге<br>жасайық', sub: 'Бизнесіңіз туралы айтыңыз — прототипті тегін әрі міндетсіз жинаймын.', cta: 'WhatsApp-қа жазу' },
-    wa: { hi: 'Сәлеметсіз бе, Ануар! Сайт керек.', tier: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі сайт қызықтырады: ', niche: 'Сәлеметсіз бе, Ануар! Мына салаға прототипті көрсетіңізші: ' },
+    wa: { hi: 'Сәлеметсіз бе, Ануар! Сайт керек.', tier: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі сайт қызықтырады: ', niche: 'Сәлеметсіз бе, Ануар! Мына салаға прототипті көрсетіңізші: ', reel: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі рилс керек: ' },
   },
   en: {
     meta: { title: 'Anuar — websites that sell' },
-    nav: { works: 'Work', tiers: 'Levels', how: 'How I work', city: '3D city' },
+    nav: { works: 'Work', tiers: 'Levels', edit: 'Editing', how: 'How I work', city: '3D city' },
     hero: {
       k: 'Anuar · 18 · Astana',
       h: 'Websites that <em>sell</em>',
@@ -118,6 +150,22 @@ const T = {
         premium: ['A site that sells by itself', ['Menu or catalogue with a cart', 'Add-ons, sizes, deals, live price', 'Orders arrive as a ready list', 'Product photos, brand identity, bot']],
       },
     },
+    edit: {
+      h: 'Reel <em>editing</em>',
+      sub: 'The same footage at three levels of editing. Pick a niche and compare.',
+      niche: { coffee: 'Coffee shop', fitness: 'Gym', clinic: 'Dental clinic', auto: 'Car detailing' },
+      list: {
+        start: ['Cuts and music', ['Cut to the beat', 'Simple captions', 'Copyright-safe music']],
+        business: ['A reel in your brand colours', ['A hook in the first 2 seconds', 'Transitions and colour grading', 'Kinetic captions, brand labels', 'End screen with a call to action']],
+        premium: ['Motion, 3D and sound', ['Everything in Business', 'Motion graphics and particles', 'A 3D object for your niche', 'Sound design: whooshes, hits, risers']],
+      },
+      base: 'per reel, price depends on length',
+      extra: '+200–500 ₸ for motion and 3D',
+      note: 'The brands in these reels are fictional — samples made from Pexels stock footage. Yours will be cut from your own shots.',
+      own: 'My own reels · NoCapTeam',
+      cta: 'I want a reel like this',
+      sound: 'Sound',
+    },
     how: {
       h: 'How I work',
       s1: 'You message me', s1t: 'Your niche and a few words about the business — that’s enough.',
@@ -127,7 +175,7 @@ const T = {
       srv: { reel: ['Reel', 'per video, price depends on length'], video: ['Video & ads', 'a video up to 3 minutes'], anim: ['2D animation', 'animated logo or a short clip'], brand: ['Logo & branding', 'logo, colours, avatar'], bot: ['Lead bot', 'Telegram or WhatsApp'] },
     },
     contact: { h: 'Let’s<br>build it', sub: 'Tell me about your business — I’ll build a prototype for free, no strings attached.', cta: 'Message on WhatsApp' },
-    wa: { hi: 'Hi Anuar! I need a website.', tier: 'Hi Anuar! I’m interested in a website, level: ', niche: 'Hi Anuar! Could you show the prototype for: ' },
+    wa: { hi: 'Hi Anuar! I need a website.', tier: 'Hi Anuar! I’m interested in a website, level: ', niche: 'Hi Anuar! Could you show the prototype for: ', reel: 'Hi Anuar! I want a reel, level: ' },
   },
 };
 const i18n = createI18n(T);
@@ -203,13 +251,91 @@ function renderTiers() {
   }).join('');
 }
 
+// ===== монтаж: рилсы по уровням (видео — public/media/video, см. manifest.json) =====
+const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const REEL_NICHES = ['coffee', 'fitness', 'clinic', 'auto'];
+const OWN = [
+  ['nocap-r26', { ru: 'Ролик r26', kz: 'r26 ролигі', en: 'Reel r26' }],
+  ['nocap-r25', { ru: 'Разбор Shorts', kz: 'Shorts талдауы', en: 'Shorts breakdown' }],
+  ['nocap-promo', { ru: 'Промо канала', kz: 'Арна промосы', en: 'Channel promo' }],
+];
+const VDIR = './media/video/';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let reelNiche = 'coffee';
+const SND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const vid = (id, label) => `<figure class="vid" data-id="${id}"><video src="${VDIR}${id}.mp4" poster="${VDIR}${id}.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" aria-label="${label}" aria-pressed="false">${SND}</button></figure>`;
+const reelPrice = (k) => {
+  const [a, b] = SERVICE_PRICES.reel;
+  return k === 'premium' ? `${money(a + 200)}–${money(b + 500)} ₸` : `${money(a)}–${money(b)} ₸`;
+};
+const vio = new IntersectionObserver((es) => es.forEach((e) => {
+  const v = e.target;
+  if (e.isIntersecting && !reduced) v.play().catch(() => {});
+  else if (!e.isIntersecting) v.pause();
+}), { threshold: 0.6 });
+function watch(root) { root.querySelectorAll('video').forEach((v) => vio.observe(v)); }
+function renderEdit() {
+  const t = tt();
+  const e = t.edit;
+  $('#nicheChips').innerHTML = REEL_NICHES.map((k) => `<button type="button" data-n="${k}" class="${k === reelNiche ? 'on' : ''}">${e.niche[k]}</button>`).join('');
+  $('#reelGrid').innerHTML = TIERS.map((k, i) => {
+    const [lead, items] = e.list[k];
+    return `<article class="reel reel-${k}">
+      ${vid(`reel-${reelNiche}-${k}`, e.sound)}
+      <div class="reel-meta">
+        <span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p>
+        <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <p class="price">${reelPrice(k)}</p>
+        <p class="price-note">${e.base}${k === 'premium' ? ` · ${e.extra}` : ''}</p>
+        <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.reel + t.tier[k])}">${e.cta}</a>
+      </div>
+    </article>`;
+  }).join('');
+  $('#ownRow').innerHTML = OWN.map(([id, n]) => `<div class="own-item">${vid(id, e.sound)}<span>${n[L()]}</span></div>`).join('');
+  watch($('#edit'));
+}
+$('#nicheChips').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button');
+  if (!b || b.dataset.n === reelNiche) return;
+  reelNiche = b.dataset.n;
+  $$('#nicheChips button').forEach((x) => x.classList.toggle('on', x === b));
+  $$('#reelGrid .vid').forEach((f, i) => {
+    const id = `reel-${reelNiche}-${TIERS[i]}`;
+    const v = f.querySelector('video');
+    const live = !v.paused;
+    f.dataset.id = id;
+    v.poster = VDIR + id + '.jpg';
+    v.src = VDIR + id + '.mp4';
+    if (live) v.play().catch(() => {});
+  });
+});
+// тап по ролику — звук только у него (с reduced-motion — ещё и запуск)
+$('#edit').addEventListener('click', (ev) => {
+  const f = ev.target.closest('.vid');
+  if (!f) return;
+  const v = f.querySelector('video');
+  const on = v.muted || v.paused;
+  $$('#edit .vid').forEach((x) => {
+    const xv = x.querySelector('video');
+    xv.muted = true;
+    x.classList.remove('loud');
+    x.querySelector('.snd').setAttribute('aria-pressed', 'false');
+    if (reduced && x !== f) xv.pause();
+  });
+  if (on) {
+    v.muted = false;
+    f.classList.add('loud');
+    f.querySelector('.snd').setAttribute('aria-pressed', 'true');
+    v.play().catch(() => {});
+  } else if (reduced) v.pause();
+});
+
 function renderMisc() {
   const t = tt();
   const niches = [...new Set(REAL.map((p) => p.niche[L()]))];
   const line = niches.map((n) => `<span>${n}</span><i>✦</i>`).join('');
   $('#niches').innerHTML = line + line;
   $('#ringTxt').textContent = t.hero.ring.repeat(2);
-  const money = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ');
   const sp = (p) => (Array.isArray(p) ? `${money(p[0])}–${money(p[1])} ₸` : priceTxt(p));
   $('#also').innerHTML = Object.entries(t.how.srv).map(([k, [n, note]], i) => `<a href="./city.html" style="--i:${i}"><span>${n} →</span><b>${sp(SERVICE_PRICES[k])}</b><small>${note}</small></a>`).join('');
   $$('.js-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, t.wa.hi)));
@@ -312,7 +438,7 @@ const art = { me: $('.me'), f: $$('.float'), ring: $('.ring') };
 })(performance.now());
 
 function reveal() {
-  $$('.sec-head > *, .card, .tier, .steps li, .also, .contact > *').forEach((el) => {
+  $$('.sec-head > *, .card, .tier, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
     gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
   gsap.from('.h1', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.1 });
@@ -329,6 +455,7 @@ function refresh() {
 i18n.on(() => {
   renderWorks();
   renderTiers();
+  renderEdit();
   renderMisc();
   requestAnimationFrame(refresh);
 });
