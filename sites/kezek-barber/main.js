@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { createI18n } from '../../shared/i18n.js';
 import { protoBanner } from '../../shared/proto.js';
+import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -65,6 +66,7 @@ const T = {
 const i18n = createI18n(T);
 const t = i18n.t;
 protoBanner(i18n, 'KEZEK');
+levelBar(i18n, 'kezek', 'start');
 
 const money = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₸';
 const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k] ?? '');

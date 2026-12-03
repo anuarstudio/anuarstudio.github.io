@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>KEZEK Club — барбершоп (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта барбершопа: машинка стрижёт при скролле, конструктор стрижки с ценой, кресла онлайн, клубная подписка, запись в WhatsApp." />
+    <meta property="og:title" content="KEZEK Club — барбершоп (уровень «Премиум»)" />
+    <meta property="og:description" content="Конструктор стрижки, кресла онлайн, клубная подписка. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/kezek-club.webp" />
+    <meta name="theme-color" content="#0b0a09" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">KEZEK <small>CLUB</small></a>
+      <nav class="links">
+        <a href="#build" data-i18n="nav.build"></a>
+        <a href="#chairs" data-i18n="nav.chairs"></a>
+        <a href="#club" data-i18n="nav.club"></a>
+      </nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn gold" href="#build" data-i18n="nav.book"></a></div>
+    </header>
+
+    <main id="top">
+      <!-- сцена: машинка стрижёт при скролле -->
+      <section class="stage" id="stage">
+        <div class="stage-in">
+          <div class="st-txt">
+            <p class="over" data-i18n="hero.over"></p>
+            <h1 class="hl"><span class="w" id="w0" data-i18n-html="hero.t0"></span><span class="w" id="w1" data-i18n-html="hero.t1"></span><span class="w" id="w2" data-i18n-html="hero.t2"></span></h1>
+            <p class="lead" data-i18n="hero.p"></p>
+            <div class="meter"><span data-i18n="hero.m"></span><b id="cutPct">0%</b></div>
+          </div>
+          <div class="head-box">
+            <svg class="head" id="heroHead" viewBox="0 0 400 440" aria-hidden="true"></svg>
+            <canvas id="clips" aria-hidden="true"></canvas>
+          </div>
+        </div>
+        <p class="scroll-hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+      <!-- конструктор -->
+      <section class="sec" id="build">
+        <div class="wrap">
+          <p class="over">01 — <span data-i18n="build.k"></span></p>
+          <h2 class="hl" data-i18n-html="build.t"></h2>
+          <div class="presets" id="presets"></div>
+          <div class="builder">
+            <div class="b-view">
+              <svg class="head" id="buildHead" viewBox="0 0 400 440" aria-hidden="true"></svg>
+              <div class="code" id="code"></div>
+            </div>
+            <div class="b-ctl">
+              <div class="ctl"><label class="lbl" data-i18n="build.fade"></label><div class="seg" id="cFade"></div></div>
+              <div class="ctl"><label class="lbl" for="cTop"><span data-i18n="build.top"></span> <b id="topV"></b></label><input type="range" id="cTop" min="1" max="10" step="1" value="4" /></div>
+              <div class="ctl"><label class="lbl" data-i18n="build.part"></label><div class="seg" id="cPart"></div></div>
+              <div class="ctl"><label class="lbl" data-i18n="build.beard"></label><div class="seg" id="cBeard"></div></div>
+              <div class="calc" id="calc"></div>
+              <button type="button" class="btn gold big full" id="toBook" data-i18n="build.go"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- кресла онлайн -->
+      <section class="sec dark2" id="chairs">
+        <div class="wrap">
+          <p class="over">02 — <span data-i18n="chairs.k"></span></p>
+          <h2 class="hl" data-i18n-html="chairs.t"></h2>
+          <p class="lead" data-i18n="chairs.p"></p>
+          <div class="chairs" id="chairList"></div>
+        </div>
+      </section>
+
+      <!-- запись -->
+      <section class="sec" id="book">
+        <div class="wrap book">
+          <div>
+            <p class="over">03 — <span data-i18n="book.k"></span></p>
+            <h2 class="hl" data-i18n-html="book.t"></h2>
+            <div class="ticket" id="ticket"></div>
+          </div>
+          <form class="card" id="form" autocomplete="off">
+            <label class="lbl" data-i18n="book.master"></label>
+            <div class="chips" id="fMaster"></div>
+            <label class="lbl" data-i18n="book.day"></label>
+            <div class="chips days" id="fDay"></div>
+            <label class="lbl" data-i18n="book.time"></label>
+            <div class="slots" id="fTime"></div>
+            <label class="lbl" data-i18n="book.extra"></label>
+            <div class="chips" id="fExtra"></div>
+            <label class="lbl" for="fName" data-i18n="book.name"></label>
+            <input id="fName" class="inp" maxlength="40" data-i18n-ph="book.namePh" />
+            <div class="sum" id="sum"></div>
+            <button class="btn gold big full" type="submit" data-i18n="book.send"></button>
+          </form>
+        </div>
+      </section>
+
+      <!-- клуб -->
+      <section class="sec dark2" id="club">
+        <div class="wrap">
+          <p class="over">04 — <span data-i18n="club.k"></span></p>
+          <h2 class="hl" data-i18n-html="club.t"></h2>
+          <div class="period" id="period"></div>
+          <div class="plans" id="plans"></div>
+        </div>
+      </section>
+
+      <section class="sec visit">
+        <div class="wrap two">
+          <h2 class="hl" data-i18n-html="visit.t"></h2>
+          <dl class="info">
+            <div><dt data-i18n="visit.hk"></dt><dd data-i18n="visit.h"></dd></div>
+            <div><dt data-i18n="visit.ak"></dt><dd data-i18n="visit.a"></dd></div>
+            <div><dt data-i18n="visit.pk"></dt><dd data-i18n="visit.p"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer class="foot"><span data-i18n="foot"></span></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

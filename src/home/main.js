@@ -7,6 +7,7 @@ import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
 import { wa, CONTACT, PRICES, SERVICE_PRICES } from '../../shared/config.js';
 import { PROJECTS } from '../../shared/projects.js';
+import { FAMILIES, BRANDS } from '../../shared/levels.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (s) => document.querySelector(s);
@@ -187,11 +188,7 @@ const BY = Object.fromEntries(REAL.map((p) => [p.id, p]));
 const open = (p) => p.public || showAll;
 const TIERS = ['start', 'business', 'premium'];
 // примеры уровней: один и тот же концепт-бизнес на трёх уровнях (переключатель уровней есть на самих сайтах)
-const EX = {
-  start: [['ТӨБЕ', 'sites/tobe-start/', 'tobe-start'], ['JEL', 'sites/jel-start/', 'jel-start']],
-  business: [['ТӨБЕ', 'sites/tobe-business/', 'tobe-business'], ['JEL', 'sites/jel-business/', 'jel-business']],
-  premium: [['ТӨБЕ', 'sites/tobe-burger/', 'tobe-burger'], ['JEL', 'sites/jel-wear/', 'jel-wear']],
-};
+const EX = Object.fromEntries(TIERS.map((k) => [k, Object.keys(FAMILIES).map((f) => [BRANDS[f], `sites/${FAMILIES[f][k]}/`, FAMILIES[f][k]])]));
 let tierFilter = 'all';
 
 function card(p, big = false) {

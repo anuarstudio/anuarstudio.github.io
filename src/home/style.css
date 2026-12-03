@@ -339,9 +339,10 @@ section { position: relative; padding: clamp(90px, 13vh, 150px) clamp(16px, 5vw,
 .tier li::before { content: ''; position: absolute; left: 2px; top: 8px; width: 12px; height: 6px; border-left: 2px solid var(--red); border-bottom: 2px solid var(--red); transform: rotate(-45deg); }
 .tier-business li::before { border-color: var(--blue); }
 .price { font: 700 30px var(--disp); letter-spacing: -0.03em; margin: auto 0 18px; }
-.exs { display: flex; gap: 8px; margin-bottom: 22px; }
+.exs { display: flex; gap: 8px; margin-bottom: 22px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; padding-bottom: 4px; }
 .ex {
-  flex: 1;
+  flex: 0 0 calc(50% - 4px);
+  scroll-snap-align: start;
   display: block;
   border-radius: 10px;
   overflow: hidden;
