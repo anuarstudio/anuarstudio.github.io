@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ARAI Atelier — салон красоты (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта салона красоты: портрет преображается при скролле, примерочная цвета волос, губ и ногтей, план «готова к выходу» и запись в WhatsApp." />
+    <meta property="og:title" content="ARAI Atelier — салон красоты (уровень «Премиум»)" />
+    <meta property="og:description" content="Примерочная образа и план к событию. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/arai-atelier.webp" />
+    <meta name="theme-color" content="#4a1d4f" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">ARAI <small>ATELIER</small></a>
+      <nav class="links"><a href="#try" data-i18n="nav.try"></a><a href="#event" data-i18n="nav.event"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn" href="#try" data-i18n="nav.cta"></a></div>
+    </header>
+    <main id="top">
+      <section class="glow-s" id="glow">
+        <div class="g-in">
+          <div class="g-txt">
+            <p class="kick" data-i18n="hero.k"></p>
+            <h1 id="gCap"></h1>
+            <ol class="steps" id="gSteps"></ol>
+          </div>
+          <div class="frame"><svg class="face" id="heroFace" aria-hidden="true"></svg><i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i></div>
+        </div>
+        <p class="hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="sec" id="try">
+        <p class="kick" data-i18n="try.k"></p>
+        <h2 data-i18n-html="try.h"></h2>
+        <div class="tryon">
+          <div class="mirror">
+            <svg class="face" id="tryFace" aria-hidden="true"></svg>
+            <svg class="hand" id="tryHand" aria-hidden="true"></svg>
+          </div>
+          <div class="tctl">
+            <p class="lbl" data-i18n="try.hair"></p><div class="sw" id="sHair"></div>
+            <p class="lbl" data-i18n="try.lips"></p><div class="sw" id="sLips"></div>
+            <p class="lbl" data-i18n="try.nails"></p><div class="sw" id="sNails"></div>
+            <p class="lbl" data-i18n="try.shape"></p><div class="seg" id="sShape"></div>
+            <p class="lbl" data-i18n="try.extra"></p><div class="chips" id="sExtra"></div>
+            <div class="look" id="look"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec plum" id="event">
+        <p class="kick" data-i18n="ev.k"></p>
+        <h2 data-i18n-html="ev.h"></h2>
+        <div class="event">
+          <div class="ectl">
+            <p class="lbl" data-i18n="ev.type"></p><div class="chips" id="eType"></div>
+            <p class="lbl" data-i18n="ev.day"></p><div class="chips days" id="eDay"></div>
+            <p class="lbl"><span data-i18n="ev.out"></span> <b id="eOutV"></b></p><input type="range" id="eOut" min="12" max="22" step="0.5" value="18" />
+            <label class="lbl" for="eName" data-i18n="ev.name"></label><input id="eName" class="inp" maxlength="40" data-i18n-ph="ev.namePh" />
+          </div>
+          <div class="etl" id="eTl"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

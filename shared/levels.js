@@ -11,9 +11,10 @@ export const FAMILIES = {
   gul: { start: 'gul-start', business: 'gul-business', premium: 'gul-atelier' },
   sheber: { start: 'sheber-start', business: 'sheber-business', premium: 'sheber-pro' },
   bilim: { start: 'bilim-start', business: 'bilim-business', premium: 'bilim-academy' },
+  arai: { start: 'arai-start', business: 'arai-business', premium: 'arai-atelier' },
 };
 // Название бренда для примеров на главной
-export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила', ulybka: 'Улыбка', blesk: 'Блеск', gul: 'GÜL', sheber: 'ШЕБЕР', bilim: 'BILIM' };
+export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила', ulybka: 'Улыбка', blesk: 'Блеск', gul: 'GÜL', sheber: 'ШЕБЕР', bilim: 'BILIM', arai: 'ARAI' };
 const NAMES = {
   ru: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Уровень сайта' },
   kz: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Сайт деңгейі' },

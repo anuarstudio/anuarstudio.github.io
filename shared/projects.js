@@ -339,6 +339,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'arai',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/arai-atelier/',
+    shot: 'media/works/arai-atelier.webp',
+    brand: 'ARAI',
+    color: '#ff5d73',
+    public: true,
+    niche: { ru: 'Салон красоты', kz: 'Сұлулық салоны', en: 'Beauty salon' },
+    desc: {
+      ru: 'При скролле портрет преображается. Примерочная цвета волос, губ и ногтей с ценой образа и план «готова к выходу» к событию.',
+      kz: 'Скроллмен портрет өзгереді. Шаш, ерін және тырнақ түсін киіп көру, образ бағасы және іс-шараға «шығуға дайын» жоспары.',
+      en: 'The portrait transforms as you scroll. A try-on for hair, lip and nail colour with a look price, plus a “ready to go” plan for your event.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },
