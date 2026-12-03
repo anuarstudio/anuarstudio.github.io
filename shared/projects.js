@@ -285,6 +285,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'gul',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/gul-atelier/',
+    shot: 'media/works/gul-atelier.webp',
+    brand: 'GÜL',
+    color: '#ff3d8b',
+    public: true,
+    niche: { ru: 'Цветы и подарки', kz: 'Гүлдер мен сыйлықтар', en: 'Flowers & gifts' },
+    desc: {
+      ru: 'При скролле распускается пион. Конструктор букета по стеблям с живой ценой, открытка от руки и доставка в нужный час через WhatsApp.',
+      kz: 'Скроллмен пион гүлдейді. Тірі бағасы бар сабақ бойынша шоқ конструкторы, қолмен жазылған ашықхат және WhatsApp арқылы керек сағатқа жеткізу.',
+      en: 'A peony blooms as you scroll. A stem-by-stem bouquet builder with live pricing, a hand-lettered card and on-time delivery via WhatsApp.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },

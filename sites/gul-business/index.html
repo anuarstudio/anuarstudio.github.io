@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>GÜL — цветы и подарки (уровень «Бизнес»)</title>
+    <meta name="description" content="Концепт сайта цветочной студии: каталог с фильтрами по поводу, цвету и цене, корзина с подарками, доставка ко времени, открытка, букет дня." />
+    <meta property="og:title" content="GÜL — цветы и подарки (уровень «Бизнес»)" />
+    <meta property="og:description" content="Каталог с фильтрами, корзина, доставка ко времени и открытка. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/gul-business.webp" />
+    <meta name="theme-color" content="#ff3d8b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">GÜL<i>✿</i></a>
+      <nav class="links"><a href="#day" data-i18n="nav.day"></a><a href="#cat" data-i18n="nav.cat"></a><a href="#sub" data-i18n="nav.sub"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><button type="button" class="cart-btn" id="cartBtn"><span data-i18n="nav.cart"></span><b id="cartN">0</b></button></div>
+    </header>
+    <main id="top">
+      <section class="hero day" id="day">
+        <div class="hero-txt">
+          <p class="kick" data-i18n="hero.k"></p>
+          <h1 data-i18n-html="hero.h"></h1>
+          <p class="lead" id="dayTxt"></p>
+          <div class="row"><button type="button" class="btn big" id="dayAdd"></button><a class="btn ghost big" href="#cat" data-i18n="hero.all"></a></div>
+          <p class="timer" id="timer"></p>
+        </div>
+        <div class="day-pic"><img id="dayImg" alt="" /><span class="tag">−15%</span></div>
+      </section>
+
+      <div class="perks" id="perks"></div>
+
+      <section class="sec" id="cat">
+        <h2 data-i18n-html="cat.h"></h2>
+        <div class="filters">
+          <div class="chips" id="fOcc"></div>
+          <div class="chips" id="fCol"></div>
+          <label class="price"><span data-i18n="cat.max"></span> <b id="maxV"></b><input type="range" id="fMax" min="12000" max="32000" step="1000" value="32000" /></label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section class="sec pink" id="sub">
+        <div class="two">
+          <div><h2 data-i18n-html="sub.h"></h2><p class="lead" data-i18n="sub.t"></p></div>
+          <div class="subs" id="subs"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="dr-bg" data-close></div>
+      <div class="dr-card">
+        <div class="dr-head"><h3 data-i18n="cart.h"></h3><button type="button" class="x" data-close aria-label="×">×</button></div>
+        <ul id="lines"></ul>
+        <p class="lbl" data-i18n="cart.add"></p><div class="chips" id="adds"></div>
+        <p class="lbl" data-i18n="cart.date"></p><div class="chips days" id="dDay"></div>
+        <p class="lbl" data-i18n="cart.win"></p><div class="slots" id="dWin"></div>
+        <label class="lbl" for="dTo" data-i18n="cart.to"></label><input id="dTo" class="inp" maxlength="40" data-i18n-ph="cart.toPh" />
+        <label class="lbl" for="dAddr" data-i18n="cart.addr"></label><input id="dAddr" class="inp" maxlength="80" data-i18n-ph="cart.addrPh" />
+        <label class="lbl" for="dCard"><span data-i18n="cart.card"></span> <small id="cardN">0/120</small></label><textarea id="dCard" class="inp" maxlength="120" rows="3" data-i18n-ph="cart.cardPh"></textarea>
+        <label class="chk"><input type="checkbox" id="dAnon" /> <span data-i18n="cart.anon"></span></label>
+        <div class="tot" id="tot"></div>
+        <button type="button" class="btn full" id="send" data-i18n="cart.send"></button>
+      </div>
+    </aside>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
