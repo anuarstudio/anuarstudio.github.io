@@ -45,6 +45,7 @@
       <section class="hero" data-bg="#d8291c">
         <h1 class="giant"><span>ТӨБЕ</span></h1>
         <div class="hero-l">
+          <p class="status" data-status><i></i><span></span></p>
           <p class="tag" data-i18n-html="hero.t"></p>
           <div class="cta-row">
             <a class="btn btn-big" href="#menu" data-i18n="hero.cta"></a>
@@ -94,6 +95,50 @@
           <p class="kicker" data-i18n="combo.k"></p>
           <h2 class="h2" data-i18n-html="combo.t"></h2>
           <div class="combos" id="combos"></div>
+          <div class="promos">
+            <article class="pm pm-lunch">
+              <span class="pm-st" id="lunchSt"></span>
+              <img src="../../media/tobe/menu/classic.webp" alt="" loading="lazy" class="pm-img" />
+              <p class="kicker" data-i18n="promo.lk"></p>
+              <h3 data-i18n-html="promo.lt"></h3>
+              <p data-i18n="promo.ld"></p>
+              <div class="row-c"><div class="pr">2 990 ₸<s>4 070 ₸</s></div><button class="add" type="button" id="lunchAdd" data-i18n="promo.ladd"></button></div>
+            </article>
+            <article class="pm pm-stamps">
+              <p class="kicker" data-i18n="promo.sk"></p>
+              <h3 data-i18n-html="promo.st"></h3>
+              <div class="stamps" id="stamps"></div>
+              <p id="stampsTxt"></p>
+            </article>
+            <article class="pm pm-code">
+              <p class="kicker" data-i18n="promo.ck"></p>
+              <h3 data-i18n-html="promo.ct"></h3>
+              <p data-i18n="promo.cd"></p>
+              <button class="code" type="button" id="codeBtn"><b>TOBE15</b><span data-i18n="promo.copy"></span></button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="order" id="order" data-bg="#151210">
+        <div class="wrap order-grid">
+          <div>
+            <p class="kicker" data-i18n="order.k"></p>
+            <h2 class="h2" data-i18n-html="order.t"></h2>
+            <ol class="steps">
+              <li><b>1</b><div><h4 data-i18n="order.s1"></h4><p data-i18n="order.s1d"></p></div></li>
+              <li><b>2</b><div><h4 data-i18n="order.s2"></h4><p data-i18n="order.s2d"></p></div></li>
+              <li><b>3</b><div><h4 data-i18n="order.s3"></h4><p data-i18n="order.s3d"></p></div></li>
+            </ol>
+            <button class="btn btn-ghost" id="chatReplay" type="button" data-i18n="order.replay"></button>
+          </div>
+          <div class="phone-wrap">
+            <div class="kitchen" id="kitchen"><span>🔔</span><div><b data-i18n="order.kt"></b><small id="kitchenTxt"></small></div></div>
+            <div class="phone">
+              <div class="ph-top"><span class="ph-av">Т</span><div><b>ТӨБЕ Burger</b><small data-i18n="order.bot"></small></div></div>
+              <div class="chat" id="chat"></div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -130,11 +175,90 @@
         </div>
       </section>
 
+      <section class="brand" id="brand" data-bg="#f2b21b">
+        <div class="wrap">
+          <div class="sec-head">
+            <div>
+              <p class="kicker" data-i18n="brand.k"></p>
+              <h2 class="h2" data-i18n-html="brand.t"></h2>
+            </div>
+            <p class="lead" data-i18n="brand.p"></p>
+          </div>
+          <div class="packs">
+            <figure class="pack">
+              <svg viewBox="0 0 300 360" aria-hidden="true">
+                <defs><linearGradient id="kraft" x1="0" x2="1"><stop offset="0" stop-color="#b9875a" /><stop offset=".55" stop-color="#d6a877" /><stop offset="1" stop-color="#b07d50" /></linearGradient></defs>
+                <ellipse cx="155" cy="338" rx="115" ry="11" fill="#151210" opacity=".2" />
+                <path d="M100 86 C100 22 200 22 200 86" fill="none" stroke="#a5703f" stroke-width="10" stroke-linecap="round" />
+                <path d="M58 84 L242 84 L252 334 L48 334 Z" fill="url(#kraft)" />
+                <path d="M242 84 L264 96 L270 328 L252 334 Z" fill="#9a6a3f" />
+                <path d="M58 84 L242 84 L243 100 L57 100 Z" fill="#151210" opacity=".1" />
+                <circle cx="150" cy="208" r="64" fill="#d8291c" />
+                <circle cx="150" cy="208" r="54" fill="none" stroke="#fff3e0" stroke-width="2" stroke-dasharray="3 6" opacity=".7" />
+                <text x="150" y="214" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="31" fill="#fff3e0" letter-spacing="-1.5">ТӨБЕ</text>
+                <text x="150" y="236" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="10" letter-spacing="4" fill="#fff3e0">BURGER</text>
+              </svg>
+              <figcaption data-i18n="brand.bag"></figcaption>
+            </figure>
+            <figure class="pack">
+              <svg viewBox="0 0 300 360" aria-hidden="true">
+                <ellipse cx="150" cy="340" rx="82" ry="10" fill="#151210" opacity=".2" />
+                <path d="M178 8 L160 80" stroke="#151210" stroke-width="11" stroke-linecap="round" />
+                <path d="M84 72 H216 L224 94 H76 Z" fill="#fff3e0" />
+                <rect x="70" y="90" width="160" height="15" rx="7" fill="#eadcc2" />
+                <path d="M78 104 L222 104 L205 334 L95 334 Z" fill="#d8291c" />
+                <path d="M190 104 L222 104 L205 334 L182 334 Z" fill="#151210" opacity=".14" />
+                <path d="M78 104 L98 104 L110 334 L95 334 Z" fill="#fff" opacity=".13" />
+                <text transform="translate(162 222) rotate(-90)" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="40" fill="#fff3e0" letter-spacing="-2">ТӨБЕ</text>
+                <g fill="#f2b21b"><ellipse cx="108" cy="140" rx="4" ry="2" transform="rotate(30 108 140)" /><ellipse cx="190" cy="300" rx="4" ry="2" transform="rotate(-20 190 300)" /><ellipse cx="112" cy="296" rx="4" ry="2" transform="rotate(60 112 296)" /><ellipse cx="196" cy="140" rx="4" ry="2" transform="rotate(-40 196 140)" /></g>
+              </svg>
+              <figcaption data-i18n="brand.cup"></figcaption>
+            </figure>
+            <figure class="pack">
+              <svg viewBox="0 0 300 360" aria-hidden="true">
+                <ellipse cx="150" cy="320" rx="128" ry="13" fill="#151210" opacity=".22" />
+                <path d="M34 196 L266 196 L250 312 L50 312 Z" fill="#151210" />
+                <path d="M34 196 L266 196 L264 210 L36 210 Z" fill="#000" opacity=".35" />
+                <path d="M36 194 L62 104 Q150 82 238 104 L264 194 Z" fill="#fff3e0" />
+                <path d="M62 104 Q150 82 238 104 L242 118 Q150 96 58 118 Z" fill="#d8291c" />
+                <path d="M200 112 L238 104 L264 194 L222 194 Z" fill="#151210" opacity=".07" />
+                <text x="150" y="168" text-anchor="middle" font-family="Unbounded" font-weight="900" font-size="38" fill="#d8291c" letter-spacing="-2">ТӨБЕ</text>
+                <text x="150" y="262" text-anchor="middle" font-family="Manrope" font-weight="800" font-size="12" letter-spacing="5" fill="#f2b21b">HOT · FRESH · 180 G</text>
+              </svg>
+              <figcaption data-i18n="brand.box"></figcaption>
+            </figure>
+            <figure class="pack pack-st">
+              <svg viewBox="0 0 300 300" aria-hidden="true">
+                <defs><path id="stc" d="M150 150 m-98 0 a98 98 0 1 1 196 0 a98 98 0 1 1 -196 0" /></defs>
+                <circle cx="150" cy="156" r="132" fill="#151210" opacity=".18" />
+                <circle cx="150" cy="150" r="132" fill="#d8291c" />
+                <g class="spin"><text font-family="Unbounded" font-weight="800" font-size="17" fill="#fff3e0" textLength="600" lengthAdjust="spacing"><textPath href="#stc">ТӨБЕ BURGER ✺ АСТАНА ✺ ТӨБЕ BURGER ✺ АСТАНА ✺</textPath></text></g>
+                <circle cx="150" cy="150" r="66" fill="#f2b21b" />
+                <path d="M110 146 Q110 112 150 112 Q190 112 190 146 Z" fill="#d98a2b" />
+                <rect x="106" y="150" width="88" height="10" rx="5" fill="#6b8f3a" />
+                <rect x="104" y="160" width="92" height="14" rx="7" fill="#5a2e1c" />
+                <path d="M110 178 H190 Q190 192 176 192 H124 Q110 192 110 178 Z" fill="#d98a2b" />
+                <g fill="#fff3e0"><ellipse cx="136" cy="126" rx="3" ry="1.6" /><ellipse cx="156" cy="120" rx="3" ry="1.6" /><ellipse cx="170" cy="132" rx="3" ry="1.6" /></g>
+              </svg>
+              <figcaption data-i18n="brand.sticker"></figcaption>
+            </figure>
+          </div>
+          <div class="swatches">
+            <div style="background:#d8291c;color:#fff3e0"><b>Төбе red</b><span>#D8291C</span></div>
+            <div style="background:#151210;color:#fff3e0"><b>Coal</b><span>#151210</span></div>
+            <div style="background:#fff3e0;color:#151210"><b>Milk</b><span>#FFF3E0</span></div>
+            <div style="background:#151210;color:#f2b21b"><b>Mustard</b><span>#F2B21B</span></div>
+            <div class="fonts"><b>Unbounded</b><span>Manrope</span></div>
+          </div>
+        </div>
+      </section>
+
       <section class="contacts" id="contacts" data-bg="#151210">
         <div class="wrap ct-grid">
           <div>
             <p class="kicker" data-i18n="ct.k"></p>
             <h2 class="h2" data-i18n-html="ct.t"></h2>
+            <p class="status" data-status><i></i><span></span></p>
             <dl class="ct-list">
               <dt data-i18n="ct.addrL"></dt><dd data-i18n="ct.addr"></dd>
               <dt data-i18n="ct.hoursL"></dt><dd data-i18n-html="ct.hours"></dd>
@@ -144,6 +268,7 @@
               <a class="btn btn-big" id="ctWa" href="#" target="_blank" rel="noopener" data-i18n="ct.wa"></a>
               <a class="btn btn-ghost btn-big" href="https://2gis.kz/astana" target="_blank" rel="noopener" data-i18n="ct.route"></a>
             </div>
+            <div class="aggr"><span data-i18n="ct.aggr"></span><i>Wolt</i><i>Glovo</i><i>Яндекс Еда</i><small data-i18n="ct.aggrN"></small></div>
           </div>
           <div class="map" aria-hidden="true">
             <svg viewBox="0 0 520 420">
@@ -166,8 +291,32 @@
       <div class="wrap foot-in">
         <a class="logo" href="#top">ТӨБЕ<small>burger</small></a>
         <span data-i18n="foot"></span>
+        <a class="case-link" href="../tobe-case/" data-i18n="footCase"></a>
       </div>
     </footer>
+
+    <!-- карточка блюда -->
+    <div class="sheet-bg" id="sheetBg"></div>
+    <aside class="sheet" id="sheet" aria-hidden="true">
+      <button class="x" id="shClose" type="button" aria-label="close">×</button>
+      <div class="sh-scroll" data-lenis-prevent>
+        <div class="sh-ph"><img id="shImg" alt="" /></div>
+        <div class="sh-body">
+          <h3 id="shName"></h3>
+          <p class="sh-w" id="shW"></p>
+          <p class="sh-d" id="shDesc"></p>
+          <div id="shMods"></div>
+          <div class="sh-up"><h4 data-i18n="sheet.with"></h4><div class="up-row" id="shUp"></div></div>
+        </div>
+      </div>
+      <div class="sh-foot">
+        <div class="qty"><button type="button" data-q="-1">−</button><span id="shQ">1</span><button type="button" data-q="1">+</button></div>
+        <button class="btn btn-red btn-big" id="shAdd" type="button"></button>
+      </div>
+    </aside>
+
+    <!-- плашка корзины на телефоне -->
+    <button class="bar" id="bar" type="button"><b class="bar-n" id="barN">0</b><span data-i18n="cart.bar"></span><b id="barSum"></b></button>
 
     <!-- корзина -->
     <div class="drawer-bg" id="drawerBg"></div>
@@ -177,13 +326,16 @@
         <button class="x" id="drClose" type="button" aria-label="close">×</button>
       </div>
       <div class="free" id="free"><span id="freeTxt"></span><i><b id="freeBar"></b></i></div>
+      <p class="eta" id="eta"></p>
       <div class="dr-items" id="drItems"></div>
       <div class="dr-form">
         <select id="fDist" aria-label="district"></select>
         <input id="fName" autocomplete="name" data-i18n-ph="cart.name" />
         <input id="fAddr" autocomplete="street-address" data-i18n-ph="cart.addr" />
+        <div class="promo-row"><input id="fPromo" data-i18n-ph="cart.promo" /><button type="button" id="promoBtn" data-i18n="cart.apply"></button></div>
       </div>
       <div class="dr-sum">
+        <div id="discRow" style="display:none"><span data-i18n="cart.disc"></span><b id="dDisc"></b></div>
         <div><span data-i18n="cart.deliv"></span><b id="dDeliv"></b></div>
         <div class="big"><span data-i18n="cart.total"></span><b id="dTotal"></b></div>
         <button class="btn btn-red btn-big" id="send" type="button" data-i18n="cart.send"></button>
