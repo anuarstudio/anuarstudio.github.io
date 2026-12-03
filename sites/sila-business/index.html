@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Сила — фитнес-клуб (уровень «Бизнес»)</title>
+    <meta name="description" content="Концепт сайта фитнес-клуба: расписание недели со свободными местами, запись на занятия, калькулятор абонемента и акции." />
+    <meta property="og:title" content="Сила — фитнес-клуб (уровень «Бизнес»)" />
+    <meta property="og:description" content="Расписание со свободными местами, запись и калькулятор абонемента. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/sila-business.webp" />
+    <meta name="theme-color" content="#0b0b10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">СИЛА<i></i></a>
+      <nav class="links"><a href="#sched" data-i18n="nav.sched"></a><a href="#pass" data-i18n="nav.pass"></a><a href="#team" data-i18n="nav.team"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><button type="button" class="btn my" id="myBtn"><span data-i18n="nav.my"></span> <b id="myN">0</b></button></div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <video src="../../media/sila/cable.mp4" autoplay muted loop playsinline poster="../../media/sila/hall.webp"></video>
+        <div class="hero-in">
+          <p class="kick" data-i18n="hero.k"></p>
+          <h1 data-i18n-html="hero.h"></h1>
+          <p class="lead" data-i18n="hero.t"></p>
+          <div class="row"><a class="btn big" href="#sched" data-i18n="hero.cta"></a><a class="btn ghost big" href="#pass" data-i18n="hero.cta2"></a></div>
+          <p class="next" id="next"></p>
+        </div>
+      </section>
+      <div class="deals" id="deals"></div>
+
+      <section class="sec" id="sched">
+        <h2 data-i18n-html="sched.h"></h2>
+        <div class="days" id="days"></div>
+        <div class="filters"><div class="chips" id="fDir"></div><div class="chips" id="fCoach"></div></div>
+        <div class="classes" id="classes"></div>
+      </section>
+
+      <section class="sec alt" id="pass">
+        <h2 data-i18n-html="pass.h"></h2>
+        <div class="calc">
+          <div class="cl">
+            <p class="lbl" data-i18n="pass.type"></p><div class="seg" id="cType"></div>
+            <p class="lbl" data-i18n="pass.term"></p><div class="seg" id="cTerm"></div>
+            <p class="lbl" data-i18n="pass.pt"></p><div class="seg" id="cPt"></div>
+            <p class="lbl" data-i18n="pass.extra"></p><div class="chips" id="cExtra"></div>
+          </div>
+          <div class="cr" id="cRes"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="team">
+        <h2 data-i18n-html="team.h"></h2>
+        <div class="team" id="teamList"></div>
+      </section>
+
+      <section class="sec alt">
+        <div class="two">
+          <h2 data-i18n-html="faq.h"></h2>
+          <div class="faq" id="faq"></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="dr-bg" data-close></div>
+      <div class="dr-card">
+        <div class="dr-head"><h3 data-i18n="my.h"></h3><button type="button" class="x" data-close aria-label="×">×</button></div>
+        <ul id="myList"></ul>
+        <label class="lbl" for="mName" data-i18n="my.name"></label>
+        <input id="mName" class="inp" maxlength="40" data-i18n-ph="my.namePh" />
+        <label class="chk"><input type="checkbox" id="mTrial" /> <span data-i18n="my.trial"></span></label>
+        <button type="button" class="btn full" id="mSend" data-i18n="my.send"></button>
+      </div>
+    </aside>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

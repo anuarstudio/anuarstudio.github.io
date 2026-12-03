@@ -5,9 +5,10 @@ export const FAMILIES = {
   jel: { start: 'jel-start', business: 'jel-business', premium: 'jel-wear' },
   kezek: { start: 'kezek-barber', business: 'kezek-business', premium: 'kezek-club' },
   utro: { start: 'utro-start', business: 'utro-business', premium: 'utro-lab' },
+  sila: { start: 'sila-start', business: 'sila-business', premium: 'sila-pro' },
 };
 // Название бренда для примеров на главной
-export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро' };
+export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила' };
 const NAMES = {
   ru: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Уровень сайта' },
   kz: { start: 'Старт', business: 'Бизнес', premium: 'Премиум', lbl: 'Сайт деңгейі' },

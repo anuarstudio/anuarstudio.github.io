@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Сила PRO — фитнес-клуб (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта фитнес-клуба: пульс при скролле, карта мышц с тренировкой дня, подбор программы на неделю и загруженность зала." />
+    <meta property="og:title" content="Сила PRO — фитнес-клуб (уровень «Премиум»)" />
+    <meta property="og:description" content="Карта мышц, программа под цель и запись в WhatsApp. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/sila-pro.webp" />
+    <meta name="theme-color" content="#0b0b10" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">СИЛА<i></i><small>PRO</small></a>
+      <nav class="links"><a href="#map" data-i18n="nav.map"></a><a href="#plan" data-i18n="nav.plan"></a><a href="#load" data-i18n="nav.load"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn js-trial" target="_blank" rel="noopener" href="#" data-i18n="nav.trial"></a></div>
+    </header>
+    <main id="top">
+      <section class="pulse" id="pulse">
+        <video src="../../media/sila/pull.mp4" autoplay muted loop playsinline poster="../../media/sila/hall.webp"></video>
+        <canvas id="ecg" aria-hidden="true"></canvas>
+        <div class="p-in">
+          <p class="bpm"><b id="bpm">62</b> <span>BPM</span></p>
+          <h1 class="word" id="word"></h1>
+          <p class="lead" data-i18n="hero.t"></p>
+        </div>
+        <p class="hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="sec" id="map">
+        <p class="kick" data-i18n="map.k"></p>
+        <h2 data-i18n-html="map.h"></h2>
+        <div class="map">
+          <div class="bodybox">
+            <div class="side" id="side"></div>
+            <svg class="body" id="body" aria-label="body map"></svg>
+            <p class="tip" data-i18n="map.tip"></p>
+          </div>
+          <div class="wod" id="wod"></div>
+        </div>
+      </section>
+
+      <section class="sec alt" id="plan">
+        <p class="kick" data-i18n="plan.k"></p>
+        <h2 data-i18n-html="plan.h"></h2>
+        <div class="quiz">
+          <div class="q-ctl" id="qCtl"></div>
+          <div class="q-res" id="qRes"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="load">
+        <p class="kick" data-i18n="load.k"></p>
+        <h2 data-i18n-html="load.h"></h2>
+        <div class="days" id="lDays"></div>
+        <div class="chart" id="chart"></div>
+        <p class="lead" id="lTip"></p>
+      </section>
+
+      <section class="sec alt">
+        <div class="two">
+          <h2 data-i18n-html="ct.h"></h2>
+          <dl class="info">
+            <div><dt data-i18n="ct.hk"></dt><dd data-i18n="ct.hv"></dd></div>
+            <div><dt data-i18n="ct.ak"></dt><dd data-i18n="ct.av"></dd></div>
+            <div><dt data-i18n="ct.pk"></dt><dd data-i18n="ct.pv"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

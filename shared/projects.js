@@ -231,6 +231,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'sila',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/sila-pro/',
+    shot: 'media/works/sila-pro.webp',
+    brand: 'Сила',
+    color: '#ff3b3b',
+    public: true,
+    niche: { ru: 'Фитнес-клуб', kz: 'Фитнес-клуб', en: 'Fitness club' },
+    desc: {
+      ru: 'При скролле растёт пульс и бьётся кардиограмма. Карта мышц собирает тренировку дня, программа на неделю под цель и время, загруженность зала по часам.',
+      kz: 'Скроллмен пульс өседі, кардиограмма соғады. Бұлшықет картасы күн жаттығуын жинайды, мақсат пен уақытқа сай апталық бағдарлама, залдың сағаттық жүктемесі.',
+      en: 'Scroll and the heart rate climbs on a live ECG. A muscle map builds a workout of the day, a weekly program fits your goal and time, plus busy hours.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },
