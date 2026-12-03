@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Утро — кофейня (уровень «Бизнес»)</title>
+    <meta name="description" content="Концепт сайта кофейни: меню с объёмом, молоком и сиропом, корзина, предзаказ ко времени и акции. Заказ в WhatsApp." />
+    <meta property="og:title" content="Утро — кофейня (уровень «Бизнес»)" />
+    <meta property="og:description" content="Меню с опциями, корзина, предзаказ ко времени, акции. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/utro-business.webp" />
+    <meta name="theme-color" content="#ff7a1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><i></i>Утро</a>
+      <nav class="links"><a href="#deals" data-i18n="nav.deals"></a><a href="#menu" data-i18n="nav.menu"></a><a href="#find" data-i18n="nav.find"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><button type="button" class="cart-btn" id="cartBtn"><span data-i18n="nav.cart"></span><b id="cartN">0</b></button></div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-txt">
+          <p class="kick" data-i18n="hero.k"></p>
+          <h1 data-i18n-html="hero.h"></h1>
+          <p class="lead" data-i18n="hero.t"></p>
+          <div class="row"><a class="btn" href="#menu" data-i18n="hero.cta"></a><span class="clock" id="clock"></span></div>
+        </div>
+        <div class="phone"><video src="../../media/utro/grind.mp4" autoplay muted loop playsinline poster="../../media/utro/pour.webp"></video><span class="badge" data-i18n="hero.badge"></span></div>
+      </section>
+
+      <section class="deals" id="deals">
+        <div class="deal d1"><b data-i18n="deal.a1"></b><p data-i18n="deal.a2"></p><span class="dl-st" id="mStatus"></span></div>
+        <div class="deal d2"><b data-i18n="deal.b1"></b><p data-i18n="deal.b2"></p><button type="button" class="btn sm" id="combo" data-i18n="deal.b3"></button></div>
+        <div class="deal d3"><b data-i18n="deal.c1"></b><p data-i18n="deal.c2"></p><div class="cups" id="cups"></div></div>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="mhead"><h2 data-i18n="menu.h"></h2><div class="tabs" id="tabs"></div></div>
+        <div class="grid" id="grid"></div>
+      </section>
+
+      <section class="find" id="find">
+        <h2 data-i18n-html="find.h"></h2>
+        <dl>
+          <div><dt data-i18n="find.hk"></dt><dd data-i18n="find.h1"></dd></div>
+          <div><dt data-i18n="find.ak"></dt><dd data-i18n="find.a"></dd></div>
+          <div><dt data-i18n="find.pk"></dt><dd data-i18n="find.p"></dd></div>
+          <div><dt data-i18n="find.wk"></dt><dd data-i18n="find.w"></dd></div>
+        </dl>
+      </section>
+    </main>
+
+    <div class="sheet" id="sheet" aria-hidden="true">
+      <div class="sh-bg" data-close></div>
+      <div class="sh-card" role="dialog" aria-modal="true">
+        <button type="button" class="x" data-close aria-label="×">×</button>
+        <img id="shImg" alt="" />
+        <div class="sh-body">
+          <h3 id="shName"></h3><p id="shDesc"></p>
+          <div id="shOpts"></div>
+          <div class="sh-foot"><div class="qty"><button type="button" data-qd="-1">−</button><span id="shQ">1</span><button type="button" data-qd="1">+</button></div><button type="button" class="btn" id="shAdd"></button></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="sh-bg" data-close></div>
+      <div class="dr-card">
+        <div class="dr-head"><h3 data-i18n="cart.h"></h3><button type="button" class="x" data-close aria-label="×">×</button></div>
+        <ul id="lines"></ul>
+        <label class="lbl" data-i18n="cart.when"></label>
+        <div class="chips" id="when"></div>
+        <label class="lbl" for="cName" data-i18n="cart.name"></label>
+        <input id="cName" class="inp" maxlength="40" data-i18n-ph="cart.namePh" />
+        <div class="tot" id="tot"></div>
+        <button type="button" class="btn full" id="send" data-i18n="cart.send"></button>
+      </div>
+    </aside>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

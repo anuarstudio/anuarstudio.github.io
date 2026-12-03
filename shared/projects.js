@@ -213,6 +213,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'utro',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/utro-lab/',
+    shot: 'media/works/utro-lab.webp',
+    brand: 'Утро',
+    color: '#ff7a1a',
+    public: true,
+    niche: { ru: 'Кофейня', kz: 'Кофехана', en: 'Coffee shop' },
+    desc: {
+      ru: 'При скролле над городом рассветает, а напиток наливается слоями. Конструктор кофе в живом стакане, предзаказ к нужной минуте в WhatsApp.',
+      kz: 'Скроллмен қала үстінде таң атады, сусын қабат-қабат құйылады. Тірі стақандағы кофе конструкторы, керек минутқа WhatsApp арқылы алдын ала тапсырыс.',
+      en: 'Scroll and the sun rises while the drink pours in layers. A coffee builder in a living glass and WhatsApp pre-orders for the exact minute.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },

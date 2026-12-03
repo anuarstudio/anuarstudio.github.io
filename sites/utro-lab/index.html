@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Утро Lab — кофейня (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта кофейни: рассвет при скролле, конструктор напитка со слоями, льдом и пенкой, предзаказ ко времени в WhatsApp." />
+    <meta property="og:title" content="Утро Lab — кофейня (уровень «Премиум»)" />
+    <meta property="og:description" content="Собери напиток слоями в живом стакане и забери к нужной минуте. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/utro-lab.webp" />
+    <meta name="theme-color" content="#ff7a1a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><i></i>Утро <small>LAB</small></a>
+      <nav class="links"><a href="#lab" data-i18n="nav.lab"></a><a href="#menu" data-i18n="nav.menu"></a><a href="#find" data-i18n="nav.find"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><button type="button" class="cart-btn" id="cartBtn"><span data-i18n="nav.cart"></span><b id="cartN">0</b></button></div>
+    </header>
+    <main id="top">
+      <section class="dawn" id="dawn">
+        <div class="sky" id="sky"></div>
+        <div class="dsun" id="sun"></div>
+        <div class="dawn-in">
+          <div class="dawn-txt">
+            <p class="clock" id="dClock">06:30</p>
+            <h1 data-i18n-html="hero.h"></h1>
+            <p class="lead" id="dCap"></p>
+          </div>
+          <svg class="glass" id="heroGlass" aria-hidden="true"></svg>
+        </div>
+        <p class="hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="lab" id="lab">
+        <div class="wrap">
+          <p class="kick" data-i18n="lab.k"></p>
+          <h2 data-i18n-html="lab.h"></h2>
+          <p class="lead" data-i18n="lab.p"></p>
+          <div class="presets" id="presets"></div>
+          <div class="lab-grid">
+            <div class="stand" id="stand">
+              <svg class="glass" id="labGlass" aria-hidden="true"></svg>
+              <p class="dname" id="dName"></p>
+              <p class="tip" data-i18n="lab.tip"></p>
+            </div>
+            <div class="ctl" id="ctl"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="menu" id="menu">
+        <div class="wrap">
+          <p class="kick" data-i18n="menu.k"></p>
+          <h2 data-i18n-html="menu.h"></h2>
+          <div class="mgrid" id="mgrid"></div>
+        </div>
+      </section>
+
+      <section class="find" id="find">
+        <div class="wrap two">
+          <h2 data-i18n-html="find.h"></h2>
+          <dl>
+            <div><dt data-i18n="find.hk"></dt><dd data-i18n="find.h1"></dd></div>
+            <div><dt data-i18n="find.ak"></dt><dd data-i18n="find.a"></dd></div>
+            <div><dt data-i18n="find.pk"></dt><dd data-i18n="find.p"></dd></div>
+          </dl>
+        </div>
+      </section>
+    </main>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="sh-bg" data-close></div>
+      <div class="dr-card">
+        <div class="dr-head"><h3 data-i18n="cart.h"></h3><button type="button" class="x" data-close aria-label="×">×</button></div>
+        <ul id="lines"></ul>
+        <label class="lbl" for="pick"><span data-i18n="cart.when"></span> <b id="pickV"></b></label>
+        <input type="range" id="pick" min="5" max="60" step="5" value="15" />
+        <div class="road" id="road"></div>
+        <label class="lbl" for="cName" data-i18n="cart.name"></label>
+        <input id="cName" class="inp" maxlength="40" data-i18n-ph="cart.namePh" />
+        <div class="tot" id="tot"></div>
+        <button type="button" class="btn full" id="send" data-i18n="cart.send"></button>
+      </div>
+    </aside>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
