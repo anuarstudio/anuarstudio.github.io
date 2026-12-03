@@ -45,15 +45,15 @@ const T = {
     },
     edit: {
       h: 'Монтаж <em>рилсов</em>',
-      sub: 'Один и тот же материал в трёх уровнях монтажа. Выберите нишу и сравните.',
-      niche: { coffee: 'Кофейня', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг' },
+      sub: 'Один и тот же материал в трёх уровнях монтажа, 10–15 секунд. Выберите нишу и сравните.',
+      niche: { coffee: 'Кофейня', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг', barber: 'Барбершоп', beauty: 'Салон красоты', flowers: 'Цветы', renovation: 'Ремонт', courses: 'Курсы' },
       list: {
-        start: ['Склейка и музыка', ['Нарезка в ритм музыки', 'Простые субтитры', 'Музыка без проблем с правами']],
-        business: ['Ролик в цветах бренда', ['Хук в первые 2 секунды', 'Переходы и цветокор', 'Кинетические субтитры, плашки бренда', 'Финальный экран с призывом']],
-        premium: ['Моушн, 3D и звук', ['Всё из «Бизнеса»', 'Моушн-графика и частицы', '3D-объект под нишу', 'Саунд-дизайн: свуши, удары, райзеры']],
+        start: ['Склейка и музыка', ['Хук-плашка в первую секунду', 'Спокойные склейки под музыку', 'Подписи и призыв в конце', 'Своя музыка, без проблем с правами']],
+        business: ['Ролик в цветах бренда', ['Хук сразу, без заставок', 'Смена ритма, переходы в движении', 'Шторка «до/после», живые субтитры', 'Плашка цены и кнопка-призыв']],
+        premium: ['Моушн и звук', ['Всё из «Бизнеса»', 'Сплит-экран или «до/после» на старте', 'Склейки в бит, слова по одному', 'Наклейка цены, свет, зерно, частицы', 'Звук на каждой склейке']],
       },
       base: 'за ролик, цена по длине',
-      extra: '+200–500 ₸ за моушн и 3D',
+      extra: '+200–500 ₸ за моушн-графику',
       note: 'Бренды в роликах вымышленные — это образцы на стоковых кадрах Pexels. Ваш ролик соберу из ваших съёмок.',
       own: 'Мои ролики · NoCapTeam',
       cta: 'Хочу такой ролик',
@@ -99,15 +99,15 @@ const T = {
     },
     edit: {
       h: 'Рилс <em>монтажы</em>',
-      sub: 'Бір материал — монтаждың үш деңгейінде. Саланы таңдап, салыстырыңыз.',
-      niche: { coffee: 'Кофехана', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг' },
+      sub: 'Бір материал — монтаждың үш деңгейінде, 10–15 секунд. Саланы таңдап, салыстырыңыз.',
+      niche: { coffee: 'Кофехана', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг', barber: 'Барбершоп', beauty: 'Сұлулық салоны', flowers: 'Гүлдер', renovation: 'Жөндеу', courses: 'Курстар' },
       list: {
-        start: ['Желімдеу және музыка', ['Музыка ырғағымен кесу', 'Қарапайым субтитрлер', 'Авторлық құқығы таза музыка']],
-        business: ['Бренд түстеріндегі ролик', ['Алғашқы 2 секундта хук', 'Ауысулар және түс түзету', 'Кинетикалық субтитрлер, бренд плашкалары', 'Шақыруы бар соңғы экран']],
-        premium: ['Моушн, 3D және дыбыс', ['«Бизнестегі» бәрі', 'Моушн-графика және бөлшектер', 'Салаға арналған 3D-нысан', 'Саунд-дизайн: свуштар, соққылар']],
+        start: ['Желімдеу және музыка', ['Бірінші секундта хук-плашка', 'Музыкамен сабырлы желімдеу', 'Жазулар және соңында шақыру', 'Өз музыкам, авторлық құқық мәселесі жоқ']],
+        business: ['Бренд түстеріндегі ролик', ['Хук бірден, заставкасыз', 'Ырғақ ауысуы, қозғалыстағы ауысулар', '«Дейін/кейін» шторкасы, жанды субтитрлер', 'Баға плашкасы және шақыру батырмасы']],
+        premium: ['Моушн және дыбыс', ['«Бизнестегі» бәрі', 'Басында сплит-экран не «дейін/кейін»', 'Бит бойынша желімдеу, сөздер бір-бірлеп', 'Баға жапсырмасы, жарық, түйір, бөлшектер', 'Әр желімдеуде дыбыс']],
       },
       base: 'бір ролик, бағасы ұзақтығына қарай',
-      extra: 'моушн мен 3D үшін +200–500 ₸',
+      extra: 'моушн-графика үшін +200–500 ₸',
       note: 'Роликтердегі брендтер ойдан шығарылған — бұл Pexels стоктық кадрларындағы үлгілер. Сіздің роликті өз түсірілімдеріңізден жинаймын.',
       own: 'Менің роликтерім · NoCapTeam',
       cta: 'Маған осындай ролик',
@@ -153,15 +153,15 @@ const T = {
     },
     edit: {
       h: 'Reel <em>editing</em>',
-      sub: 'The same footage at three levels of editing. Pick a niche and compare.',
-      niche: { coffee: 'Coffee shop', fitness: 'Gym', clinic: 'Dental clinic', auto: 'Car detailing' },
+      sub: 'The same footage at three levels of editing, 10–15 seconds. Pick a niche and compare.',
+      niche: { coffee: 'Coffee shop', fitness: 'Gym', clinic: 'Dental clinic', auto: 'Car detailing', barber: 'Barbershop', beauty: 'Beauty salon', flowers: 'Flowers', renovation: 'Renovation', courses: 'Courses' },
       list: {
-        start: ['Cuts and music', ['Cut to the beat', 'Simple captions', 'Copyright-safe music']],
-        business: ['A reel in your brand colours', ['A hook in the first 2 seconds', 'Transitions and colour grading', 'Kinetic captions, brand labels', 'End screen with a call to action']],
-        premium: ['Motion, 3D and sound', ['Everything in Business', 'Motion graphics and particles', 'A 3D object for your niche', 'Sound design: whooshes, hits, risers']],
+        start: ['Cuts and music', ['A hook label in the first second', 'Calm cuts to the music', 'Captions and a call to action', 'Own music, no copyright issues']],
+        business: ['A reel in your brand colours', ['Hook first, no intro screen', 'Rhythm changes, in-motion transitions', 'Before/after wipe, live captions', 'Price label and a call-to-action button']],
+        premium: ['Motion and sound', ['Everything in Business', 'Split screen or before/after opening', 'Cuts on the beat, one word at a time', 'Price sticker, light leaks, grain, particles', 'Sound on every cut']],
       },
       base: 'per reel, price depends on length',
-      extra: '+200–500 ₸ for motion and 3D',
+      extra: '+200–500 ₸ for motion graphics',
       note: 'The brands in these reels are fictional — samples made from Pexels stock footage. Yours will be cut from your own shots.',
       own: 'My own reels · NoCapTeam',
       cta: 'I want a reel like this',
@@ -250,7 +250,7 @@ function renderTiers() {
 
 // ===== монтаж: рилсы по уровням (видео — public/media/video, см. manifest.json) =====
 const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const REEL_NICHES = ['coffee', 'fitness', 'clinic', 'auto'];
+const REEL_NICHES = ['coffee', 'fitness', 'clinic', 'auto', 'barber', 'beauty', 'flowers', 'renovation', 'courses'];
 const OWN = [
   ['nocap-r26', { ru: 'Ролик r26', kz: 'r26 ролигі', en: 'Reel r26' }],
   ['nocap-r25', { ru: 'Разбор Shorts', kz: 'Shorts талдауы', en: 'Shorts breakdown' }],
