@@ -182,6 +182,7 @@ $('#tierChips').addEventListener('click', (e) => {
   });
 });
 
+const priceTxt = (n) => { const v = n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸'; return { ru: 'от ' + v, kz: v + '-ден бастап', en: 'from ' + v }[L()]; };
 function renderTiers() {
   const t = tt();
   $('#tierGrid').innerHTML = TIERS.map((k, i) => {
@@ -195,7 +196,7 @@ function renderTiers() {
     return `<article class="tier tier-${k}">
       <div class="tier-top"><span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p></div>
       <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="price">${PRICES[k] || t.tiers.price}</p>
+      <p class="price">${PRICES[k] ? priceTxt(PRICES[k]) : t.tiers.price}</p>
       <p class="lbl">${t.tiers.ex}</p><div class="exs">${exHtml}</div>
       <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.tier + t.tier[k])}">${t.tiers.cta}</a>
     </article>`;
