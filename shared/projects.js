@@ -303,6 +303,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'sheber',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/sheber-pro/',
+    shot: 'media/works/sheber-pro.webp',
+    brand: 'ШЕБЕР',
+    color: '#ffc21a',
+    public: true,
+    niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' },
+    desc: {
+      ru: 'При скролле квартира в 3D строится неделя за неделей. Планировщик отделки по комнатам с живой картинкой, смета и график работ по датам.',
+      kz: 'Скроллмен 3D пәтер апта сайын салынады. Бөлмелер бойынша әрлеу жоспарлағышы, смета және күндер бойынша жұмыс кестесі.',
+      en: 'Scroll and a 3D apartment gets built week by week. A room-by-room finish planner with a live render, an estimate and a dated schedule.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },
