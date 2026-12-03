@@ -195,10 +195,26 @@ export const PROJECTS = [
       en: 'Four short screens: coffee frames change as you scroll, menu and WhatsApp ordering.',
     },
   },
+  {
+    id: 'kezek',
+    tier: 'start',
+    city: false,
+    concept: true,
+    path: 'sites/kezek-barber/',
+    shot: 'media/works/kezek-barber.webp',
+    brand: 'KEZEK',
+    color: '#c9a36a',
+    public: true,
+    niche: { ru: 'Барбершоп', kz: 'Барбершоп', en: 'Barbershop' },
+    desc: {
+      ru: 'Одна страница: цены без «уточняйте в директ», мастера и запись на свободное время — сразу в WhatsApp.',
+      kz: 'Бір бет: ашық бағалар, шеберлер және бос уақытқа жазылу — бірден WhatsApp-қа.',
+      en: 'One page: clear prices, barbers and booking a free slot — straight to WhatsApp.',
+    },
+  },
 
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },
-  { id: 'soon-barber', soon: true, color: '#c9a36a', niche: { ru: 'Барбершоп', kz: 'Барбершоп', en: 'Barbershop' } },
   { id: 'soon-flowers', soon: true, color: '#ff7fae', niche: { ru: 'Цветы и подарки', kz: 'Гүлдер мен сыйлықтар', en: 'Flowers & gifts' } },
 ];
