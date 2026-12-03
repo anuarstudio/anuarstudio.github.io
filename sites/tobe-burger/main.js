@@ -70,6 +70,7 @@ protoBanner(i18n, 'ТӨБЕ Burger');
 // ---------- сцена ----------
 const canvas = $('#c');
 const st = createStage(canvas);
+if (!st.ok) document.body.classList.add('no3d');
 const L = makeLayers();
 Object.entries(L).forEach(([id, l]) => {
   l.id = id;

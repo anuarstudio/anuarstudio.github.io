@@ -326,14 +326,22 @@ export function makeLayers() {
 }
 
 export function createStage(canvas) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  // если WebGL недоступен (выключено аппаратное ускорение и т. п.) — сайт работает без 3D
+  let renderer = null;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  } catch (e) {
+    console.warn('WebGL недоступен', e);
+  }
+  const ok = !!renderer;
+  if (!ok) renderer = { render() {}, setSize() {}, setPixelRatio() {}, shadowMap: {} };
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.95;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  if (ok) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.45;
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
   camera.position.set(0, 3.3, 7.2);
@@ -355,8 +363,8 @@ export function createStage(canvas) {
   const root = new THREE.Group();
   scene.add(root);
   function resize() {
-    const w = canvas.clientWidth;
-    const h = canvas.clientHeight;
+    const w = canvas.clientWidth || 1;
+    const h = canvas.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.fov = w / h < 0.9 ? 36 : 28;
@@ -364,5 +372,5 @@ export function createStage(canvas) {
   }
   addEventListener('resize', resize);
   resize();
-  return { renderer, scene, camera, root, floor, resize };
+  return { ok, renderer, scene, camera, root, floor, resize };
 }
