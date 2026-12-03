@@ -10,10 +10,8 @@ import { C, KIND, P, fmt } from '../jel-business/catalog.js';
 
 document.getElementById('defs').innerHTML = DEFS;
 const col = (p, i) => C[p.cols[i][0]][0];
-document.getElementById('heroPics').innerHTML = ['ayaz', 'dauyl', 'tau']
-  .map((id) => P.find((p) => p.id === id))
-  .map((p) => `<div>${garmentSVG(p.type, col(p, 0), p.cols[0][1], { shadow: false })}</div>`)
-  .join('');
+document.getElementById('heroPics').innerHTML =
+  '<img src="../../media/jel/look-1.webp" alt="Образ JEL: худи Ayaz и карго Tau" width="900" height="1206" />';
 document.getElementById('grid').innerHTML = P.map((p) => {
   const name = `${KIND[p.type][0]} «${p.name}»`;
   return `<article class="item rv"><div class="pic">${garmentSVG(p.type, col(p, 0), p.cols[0][1], { hanger: false, shadow: false })}</div>

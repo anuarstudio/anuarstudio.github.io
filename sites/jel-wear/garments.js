@@ -135,8 +135,40 @@ ${shade(body)}${fold(both('M58 70Q70 80 84 74M80 92Q84 110 82 128'), 0.16)}`;
 export const TOPS = ['hoodie', 'tee', 'longsleeve', 'track', 'bomber'];
 export const isTop = (t) => TOPS.includes(t);
 
+// ---------- фото (Gemini, вырезаны с фона: public/media/jel/) ----------
+// ключ «тип|цвет» → файл; нет фото — рисуется вектор выше.
+const PHOTO = {
+  'hoodie|#efe6d6': 'ayaz-0', 'hoodie|#1c1c1f': 'ayaz-1', 'hoodie|#ff5b23': 'ayaz-2', 'hoodie|#ff8fc8': 'ayaz-3',
+  'track|#2443ff': 'dauyl-0', 'track|#1c1c1f': 'dauyl-1', 'track|#d8291c': 'dauyl-2',
+  'cargo|#1c1c1f': 'tau-0', 'cargo|#b79d6e': 'tau-1', 'cargo|#9a9aa0': 'tau-2',
+  'tee|#f6f4ef': 'dala-0', 'tee|#1c1c1f': 'dala-1', 'tee|#6b7240': 'dala-2',
+  'bomber|#6b7240': 'qys-0', 'bomber|#1c1c1f': 'qys-1', 'bomber|#ff8fc8': 'qys-2',
+  'sweats|#9a9aa0': 'jel-0', 'sweats|#1c1c1f': 'jel-1', 'sweats|#2443ff': 'jel-2',
+  'longsleeve|#9a9aa0': 'kok-0', 'longsleeve|#efe6d6': 'kok-1', 'longsleeve|#1c1c1f': 'kok-2',
+  'shorts|#1c1c1f': 'jaz-0', 'shorts|#2443ff': 'jaz-1', 'shorts|#b79d6e': 'jaz-2',
+};
+export const PHOTOS_ON = true;
+const MEDIA = '../../media/jel/';
+// куда вписывается фото в координатах вещи (как у вектора)
+const BOX = {
+  hoodie: [6, 14, 188, 206], track: [6, 14, 188, 200], bomber: [4, 22, 192, 180], tee: [10, 22, 180, 190], longsleeve: [10, 22, 180, 190],
+  cargo: [40, 22, 120, 234], sweats: [42, 22, 116, 232], shorts: [40, 22, 120, 114],
+};
+export const photoOf = (type, c) => (PHOTOS_ON && PHOTO[`${type}|${c}`] ? MEDIA + PHOTO[`${type}|${c}`] + '.webp' : null);
+const img = (href, [x, y, w, h], extra = '') =>
+  `<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin meet"${extra}/>`;
+const PH_HANGER_TOP = img(MEDIA + 'hanger-top.webp', [40, -34, 120, 67]);
+const PH_HANGER_CLIP = img(MEDIA + 'hanger-clip.webp', [43, -20, 114, 57]);
+
 // содержимое <g> вещи; opts.hanger=false — без вешалки (для примерки)
 export function garment(type, c, a, opts = {}) {
+  const ph = photoOf(type, c);
+  if (ph) {
+    const shadow = opts.shadow === false ? '' : img(ph, BOX[type], ' opacity=".28" transform="translate(9 12)" style="filter:brightness(0) blur(6px)"');
+    if (opts.hanger === false) return shadow + img(ph, BOX[type]);
+    // плечики — под вещью, прищепки — поверх пояса
+    return isTop(type) ? PH_HANGER_TOP + shadow + img(ph, BOX[type]) : shadow + img(ph, BOX[type]) + PH_HANGER_CLIP;
+  }
   const hanger = opts.hanger === false ? '' : isTop(type) ? HANGER_TOP : HANGER_CLIP;
   const shadow = opts.shadow === false ? '' : `<ellipse cx="100" cy="${isTop(type) ? 150 : 160}" rx="70" ry="100" fill="#000" opacity=".22" filter="url(#fSoft)" transform="translate(10 14)"/>`;
   return hanger + shadow + G[type](c, a);

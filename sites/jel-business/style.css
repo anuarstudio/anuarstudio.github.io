@@ -66,3 +66,8 @@ h1 { font-size: clamp(42px, 5.6vw, 84px); line-height: 0.98; }
   .info ul { grid-template-columns: 1fr; }
   section { padding-top: 70px; padding-bottom: 70px; }
 }
+
+/* лукбук (фото Gemini) */
+.lookbook { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lookbook img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 22px; }
+@media (max-width: 760px) { .lookbook { grid-template-columns: repeat(3, 78%); overflow-x: auto; scroll-snap-type: x mandatory; } .lookbook img { scroll-snap-align: start; } }
