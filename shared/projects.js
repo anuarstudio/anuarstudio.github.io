@@ -321,6 +321,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'bilim',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/bilim-academy/',
+    shot: 'media/works/bilim-academy.webp',
+    brand: 'BILIM',
+    color: '#3a5bff',
+    public: true,
+    niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' },
+    desc: {
+      ru: 'При скролле ракета летит по пути знаний. Генератор учебного плана под цель и срок, мини-урок с карточками и запись на пробный урок.',
+      kz: 'Скроллмен зымыран білім жолымен ұшады. Мақсат пен мерзімге сай оқу жоспары, карточкалы мини-сабақ және сынақ сабаққа жазылу.',
+      en: 'A rocket flies along the learning path as you scroll. A study-plan generator for your goal and deadline, a flashcard mini-lesson and trial booking.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },
