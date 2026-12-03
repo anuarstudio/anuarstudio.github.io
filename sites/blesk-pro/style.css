@@ -73,3 +73,6 @@ input[type='range'] { width: 100%; accent-color: var(--or); }
   .g-in { grid-template-rows: auto auto; align-content: center; gap: 30px; }
   .gloss .hint { display: none; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.bk > * { min-width: 0; }

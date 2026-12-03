@@ -80,3 +80,6 @@
   .env { padding: 18px; }
   .postcard { padding: 20px; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.order > * { min-width: 0; }

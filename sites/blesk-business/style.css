@@ -95,3 +95,6 @@
   .how { grid-template-columns: 1fr; }
   .cl, .cr { padding: 16px; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.calc > * { min-width: 0; }

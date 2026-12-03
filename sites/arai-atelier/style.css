@@ -70,3 +70,6 @@ input[type='range'] { width: 100%; accent-color: var(--co); }
   .sw button { padding: 4px; }
   .tctl, .ectl, .etl { padding: 16px; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.event > * { min-width: 0; }

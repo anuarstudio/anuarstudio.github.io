@@ -91,3 +91,6 @@
   .teeth i { width: 11px; height: calc(var(--h) * 0.7); }
   .arrow { font-size: 20px; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.bk > * { min-width: 0; }

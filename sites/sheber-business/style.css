@@ -80,3 +80,7 @@ input[type='range'] { width: 100%; accent-color: var(--g); height: 28px; }
   .nums b { font-size: 22px; }
   .cl, .cr, .zf { padding: 16px; }
 }
+
+/* мобильный фикс: колонки сетки не шире экрана */
+.calc > *, .two > * { min-width: 0; }
+@media (max-width: 420px) { .seg { flex-wrap: wrap; } .seg button { flex: 1 1 auto; font-size: 13px; padding: 9px 8px; } }
