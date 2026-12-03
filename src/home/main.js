@@ -266,7 +266,7 @@ function bgAt(y) {
       return z.c;
     }
   }
-  return zones[0]?.c || [68, 51, 255];
+  return zones[0]?.c || [7, 11, 29];
 }
 
 const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
