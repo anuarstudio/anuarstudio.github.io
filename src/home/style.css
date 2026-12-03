@@ -326,16 +326,23 @@ section { position: relative; padding: 130px 5vw; }
 .steps h3 { font: 900 26px/1.05 var(--disp); letter-spacing: -0.03em; margin: 40px 0 10px; }
 .steps p { margin: 0; font-weight: 600; opacity: 0.8; }
 .also { margin-top: 60px; }
-.also-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.also-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
 .also-row a {
-  padding: 16px 22px;
-  border-radius: 999px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 190px;
+  flex: 1;
+  padding: 18px 22px;
+  border-radius: 22px;
   background: var(--ink);
   color: #fff;
   font: 800 16px var(--txt);
   text-decoration: none;
   transition: transform 0.3s cubic-bezier(0.2, 2, 0.4, 1);
 }
+.also-row a b { font: 900 20px var(--disp); color: var(--sun); }
+.also-row a small { font-weight: 600; font-size: 13px; opacity: 0.7; }
 .also-row a:hover { transform: rotate(calc((var(--i) - 1.5) * 2deg)) translateY(-4px); }
 
 /* ---------- контакт ---------- */

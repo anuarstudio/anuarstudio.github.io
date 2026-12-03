@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
-import { wa, CONTACT, PRICES } from '../../shared/config.js';
+import { wa, CONTACT, PRICES, SERVICE_PRICES } from '../../shared/config.js';
 import { PROJECTS } from '../../shared/projects.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,7 +48,7 @@ const T = {
       s2: 'Бесплатный прототип', s2t: 'Собираю главную под вас. Смотрите и решаете.',
       s3: 'Правки и запуск', s3t: 'Домен, хостинг, заявки в WhatsApp. Помогаю после запуска.',
       also: 'Ещё делаю',
-      srv: ['Видео и рилсы', '2D-анимация', 'Логотип и бренд', 'Боты для заявок'],
+      srv: { reel: ['Рилс', 'за ролик, цена зависит от длины'], video: ['Видео и реклама', 'ролик до 3 минут'], anim: ['2D-анимация', 'анимированный логотип или короткий ролик'], brand: ['Логотип и бренд', 'логотип, цвета, аватарка'], bot: ['Бот для заявок', 'Telegram или WhatsApp'] },
     },
     contact: { h: 'Давайте<br>сделаем', sub: 'Расскажите о бизнесе — соберу прототип бесплатно и без обязательств.', cta: 'Написать в WhatsApp' },
     wa: { hi: 'Здравствуйте, Ануар! Хочу сайт.', tier: 'Здравствуйте, Ануар! Интересует сайт уровня ', niche: 'Здравствуйте, Ануар! Покажите прототип для ниши: ' },
@@ -86,7 +86,7 @@ const T = {
       s2: 'Тегін прототип', s2t: 'Сізге басты бетті жинаймын. Көріп, шешесіз.',
       s3: 'Түзетулер және іске қосу', s3t: 'Домен, хостинг, WhatsApp-қа өтінімдер. Іске қосқаннан кейін де көмектесемін.',
       also: 'Тағы жасаймын',
-      srv: ['Видео және рилс', '2D-анимация', 'Логотип және бренд', 'Өтінім боттары'],
+      srv: { reel: ['Рилс', 'бір ролик, бағасы ұзақтығына байланысты'], video: ['Видео және жарнама', '3 минутқа дейінгі ролик'], anim: ['2D-анимация', 'анимациялық логотип не қысқа ролик'], brand: ['Логотип және бренд', 'логотип, түстер, аватарка'], bot: ['Өтінім боты', 'Telegram не WhatsApp'] },
     },
     contact: { h: 'Бірге<br>жасайық', sub: 'Бизнесіңіз туралы айтыңыз — прототипті тегін әрі міндетсіз жинаймын.', cta: 'WhatsApp-қа жазу' },
     wa: { hi: 'Сәлеметсіз бе, Ануар! Сайт керек.', tier: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі сайт қызықтырады: ', niche: 'Сәлеметсіз бе, Ануар! Мына салаға прототипті көрсетіңізші: ' },
@@ -124,7 +124,7 @@ const T = {
       s2: 'Free prototype', s2t: 'I build a home page for you. You look and decide.',
       s3: 'Edits and launch', s3t: 'Domain, hosting, leads to WhatsApp. I help after launch too.',
       also: 'I also do',
-      srv: ['Video & reels', '2D animation', 'Logo & branding', 'Lead bots'],
+      srv: { reel: ['Reel', 'per video, price depends on length'], video: ['Video & ads', 'a video up to 3 minutes'], anim: ['2D animation', 'animated logo or a short clip'], brand: ['Logo & branding', 'logo, colours, avatar'], bot: ['Lead bot', 'Telegram or WhatsApp'] },
     },
     contact: { h: 'Let’s<br>build it', sub: 'Tell me about your business — I’ll build a prototype for free, no strings attached.', cta: 'Message on WhatsApp' },
     wa: { hi: 'Hi Anuar! I need a website.', tier: 'Hi Anuar! I’m interested in a website, level: ', niche: 'Hi Anuar! Could you show the prototype for: ' },
@@ -209,7 +209,9 @@ function renderMisc() {
   const line = niches.map((n) => `<span>${n}</span><i>✦</i>`).join('');
   $('#niches').innerHTML = line + line;
   $('#ringTxt').textContent = t.hero.ring.repeat(2);
-  $('#also').innerHTML = t.how.srv.map((s, i) => `<a href="./city.html" style="--i:${i}">${s} →</a>`).join('');
+  const money = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ');
+  const sp = (p) => (Array.isArray(p) ? `${money(p[0])}–${money(p[1])} ₸` : priceTxt(p));
+  $('#also').innerHTML = Object.entries(t.how.srv).map(([k, [n, note]], i) => `<a href="./city.html" style="--i:${i}"><span>${n} →</span><b>${sp(SERVICE_PRICES[k])}</b><small>${note}</small></a>`).join('');
   $$('.js-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, t.wa.hi)));
 }
 
