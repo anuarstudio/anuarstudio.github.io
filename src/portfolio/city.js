@@ -41,7 +41,7 @@ const FREE_PLOTS = [
 {
   let k = 0;
   PROJECTS.forEach((p) => {
-    if (!PLOTS[p.id] && FREE_PLOTS[k]) PLOTS[p.id] = FREE_PLOTS[k++];
+    if (!PLOTS[p.id] && p.city !== false && FREE_PLOTS[k]) PLOTS[p.id] = FREE_PLOTS[k++];
   });
 }
 const BILL = [3.0, 9.5];

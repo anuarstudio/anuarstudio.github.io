@@ -17,7 +17,7 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: { main: r('./index.html'), ...sites },
+      input: { main: r('./index.html'), city: r('./city.html'), ...sites },
     },
   },
 });

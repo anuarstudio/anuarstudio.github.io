@@ -9,3 +9,6 @@ export const CONTACT = {
 
 export const wa = (phone, text = '') =>
   `https://wa.me/${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
+// ===== Цены уровней сайтов — впиши, когда решишь (например 'от 60 000 ₸'). Пусто — на сайте «цена после прототипа». =====
+export const PRICES = { start: '', business: '', premium: '' };

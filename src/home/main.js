@@ -1,0 +1,338 @@
+// Главная портфолио: первый экран, работы, уровни сайтов, как работаю, контакт.
+import '../../shared/base.css';
+import './style.css';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { createI18n } from '../../shared/i18n.js';
+import { wa, CONTACT, PRICES } from '../../shared/config.js';
+import { PROJECTS } from '../../shared/projects.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+const showAll = new URLSearchParams(location.search).has('all');
+
+const T = {
+  ru: {
+    meta: { title: 'Ануар — сайты, которые продают' },
+    nav: { works: 'Работы', tiers: 'Уровни', how: 'Как работаю', city: '3D-город' },
+    hero: {
+      k: 'Ануар · 18 лет · Астана',
+      h: 'Сайты, которые <em>продают</em>',
+      sub: 'Для бизнеса Казахстана: меню, каталог, запись и заказ прямо в WhatsApp. Ещё видео, бренд и боты.',
+      cta1: 'Смотреть работы',
+      cta2: 'Написать в WhatsApp',
+      free: 'Прототип<br><b>бесплатно</b>',
+      ring: 'БЕСПЛАТНЫЙ ПРОТОТИП · САЙТЫ · ВИДЕО · БОТЫ · ',
+    },
+    works: { h: 'Работы', sub: 'Концепты открыты всем. Прототипы для реальных бизнесов — без названий, пока владелец не разрешил.', all: 'Все', open: 'Открыть сайт', case: 'Кейс', hidden: 'Название скрыто', ask: 'Покажу в WhatsApp', concept: 'Концепт', city: 'Все работы — в 3D-городе', cityT: 'Кварталы сайтов, видео, бренда и ботов. Можно погулять.', cityGo: 'Открыть город' },
+    tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
+    tiers: {
+      h: 'Три уровня',
+      sub: 'Выбираете по задаче. Уровень можно поднять потом — сайт не переделывается с нуля.',
+      price: 'Цена — после прототипа',
+      ex: 'Пример',
+      cta: 'Хочу такой',
+      more: 'Не знаете, какой нужен? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — подскажу за пару минут.',
+      list: {
+        start: ['Быстро и понятно', ['Одна страница: услуги, цены, фото', 'Удобно открывается с телефона', 'Кнопка WhatsApp и карта 2ГИС', 'Плавные анимации при скролле']],
+        business: ['Свой дизайн и вау-эффект', ['Дизайн с нуля под ваш бренд', '3D-сцена или интерактив под нишу', 'Запись или заказ в WhatsApp', 'Три языка: RU · KZ · EN']],
+        premium: ['Сайт, который продаёт сам', ['Меню или каталог с корзиной', 'Допы, размеры, акции, расчёт цены', 'Заказ приходит готовым списком', 'Фото-продукт, фирменный стиль, бот']],
+      },
+    },
+    how: {
+      h: 'Как работаю',
+      s1: 'Пишете в WhatsApp', s1t: 'Ниша и пара слов о бизнесе — этого хватит.',
+      s2: 'Бесплатный прототип', s2t: 'Собираю главную под вас. Смотрите и решаете.',
+      s3: 'Правки и запуск', s3t: 'Домен, хостинг, заявки в WhatsApp. Помогаю после запуска.',
+      also: 'Ещё делаю',
+      srv: ['Видео и рилсы', '2D-анимация', 'Логотип и бренд', 'Боты для заявок'],
+    },
+    contact: { h: 'Давайте<br>сделаем', sub: 'Расскажите о бизнесе — соберу прототип бесплатно и без обязательств.', cta: 'Написать в WhatsApp' },
+    wa: { hi: 'Здравствуйте, Ануар! Хочу сайт.', tier: 'Здравствуйте, Ануар! Интересует сайт уровня ', niche: 'Здравствуйте, Ануар! Покажите прототип для ниши: ' },
+  },
+  kz: {
+    meta: { title: 'Ануар — сататын сайттар' },
+    nav: { works: 'Жұмыстар', tiers: 'Деңгейлер', how: 'Қалай жұмыс істеймін', city: '3D-қала' },
+    hero: {
+      k: 'Ануар · 18 жас · Астана',
+      h: '<em>Сататын</em> сайттар',
+      sub: 'Қазақстан бизнесіне: мәзір, каталог, жазылу және WhatsApp арқылы тапсырыс. Сондай-ақ видео, бренд және боттар.',
+      cta1: 'Жұмыстарды көру',
+      cta2: 'WhatsApp-қа жазу',
+      free: 'Прототип<br><b>тегін</b>',
+      ring: 'ТЕГІН ПРОТОТИП · САЙТТАР · ВИДЕО · БОТТАР · ',
+    },
+    works: { h: 'Жұмыстар', sub: 'Концепттер бәріне ашық. Нақты бизнеске арналған прототиптер — иесі рұқсат бергенше атаусыз.', all: 'Барлығы', open: 'Сайтты ашу', case: 'Кейс', hidden: 'Атауы жасырын', ask: 'WhatsApp-та көрсетемін', concept: 'Концепт', city: 'Барлық жұмыс — 3D-қалада', cityT: 'Сайт, видео, бренд және бот орамдары. Серуендеуге болады.', cityGo: 'Қаланы ашу' },
+    tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
+    tiers: {
+      h: 'Үш деңгей',
+      sub: 'Міндетке қарай таңдайсыз. Деңгейді кейін көтеруге болады — сайт нөлден қайта жасалмайды.',
+      price: 'Бағасы — прототиптен кейін',
+      ex: 'Мысал',
+      cta: 'Маған да осындай',
+      more: 'Қайсысы керек екенін білмейсіз бе? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — бірнеше минутта айтамын.',
+      list: {
+        start: ['Жылдам әрі түсінікті', ['Бір бет: қызметтер, бағалар, фото', 'Телефоннан ыңғайлы ашылады', 'WhatsApp батырмасы және 2ГИС картасы', 'Скроллдағы жайлы анимациялар']],
+        business: ['Өз дизайныңыз және вау-эффект', ['Брендіңізге нөлден дизайн', 'Салаға арналған 3D-сахна не интерактив', 'WhatsApp арқылы жазылу не тапсырыс', 'Үш тіл: RU · KZ · EN']],
+        premium: ['Өзі сататын сайт', ['Себеті бар мәзір не каталог', 'Қосымшалар, өлшемдер, акциялар, баға есебі', 'Тапсырыс дайын тізіммен келеді', 'Фото-өнім, фирмалық стиль, бот']],
+      },
+    },
+    how: {
+      h: 'Қалай жұмыс істеймін',
+      s1: 'WhatsApp-қа жазасыз', s1t: 'Салаңыз бен бизнес туралы бірер сөз жеткілікті.',
+      s2: 'Тегін прототип', s2t: 'Сізге басты бетті жинаймын. Көріп, шешесіз.',
+      s3: 'Түзетулер және іске қосу', s3t: 'Домен, хостинг, WhatsApp-қа өтінімдер. Іске қосқаннан кейін де көмектесемін.',
+      also: 'Тағы жасаймын',
+      srv: ['Видео және рилс', '2D-анимация', 'Логотип және бренд', 'Өтінім боттары'],
+    },
+    contact: { h: 'Бірге<br>жасайық', sub: 'Бизнесіңіз туралы айтыңыз — прототипті тегін әрі міндетсіз жинаймын.', cta: 'WhatsApp-қа жазу' },
+    wa: { hi: 'Сәлеметсіз бе, Ануар! Сайт керек.', tier: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі сайт қызықтырады: ', niche: 'Сәлеметсіз бе, Ануар! Мына салаға прототипті көрсетіңізші: ' },
+  },
+  en: {
+    meta: { title: 'Anuar — websites that sell' },
+    nav: { works: 'Work', tiers: 'Levels', how: 'How I work', city: '3D city' },
+    hero: {
+      k: 'Anuar · 18 · Astana',
+      h: 'Websites that <em>sell</em>',
+      sub: 'For businesses in Kazakhstan: menus, catalogues, booking and orders straight to WhatsApp. Also video, branding and bots.',
+      cta1: 'See the work',
+      cta2: 'Message on WhatsApp',
+      free: 'Prototype<br><b>for free</b>',
+      ring: 'FREE PROTOTYPE · WEBSITES · VIDEO · BOTS · ',
+    },
+    works: { h: 'Work', sub: 'Concepts are open to everyone. Prototypes for real businesses stay unnamed until the owner agrees.', all: 'All', open: 'Open site', case: 'Case study', hidden: 'Name hidden', ask: 'I’ll show it on WhatsApp', concept: 'Concept', city: 'All the work — in the 3D city', cityT: 'Districts for sites, video, branding and bots. Take a walk.', cityGo: 'Open the city' },
+    tier: { start: 'Start', business: 'Business', premium: 'Premium' },
+    tiers: {
+      h: 'Three levels',
+      sub: 'Pick by the job. You can level up later — the site isn’t rebuilt from scratch.',
+      price: 'Price after the prototype',
+      ex: 'Example',
+      cta: 'I want this',
+      more: 'Not sure which one? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll tell you in a couple of minutes.',
+      list: {
+        start: ['Quick and clear', ['One page: services, prices, photos', 'Opens nicely on phones', 'WhatsApp button and 2GIS map', 'Smooth scroll animations']],
+        business: ['Your own design and a wow moment', ['Design from scratch for your brand', 'A 3D scene or interactive for your niche', 'Booking or orders via WhatsApp', 'Three languages: RU · KZ · EN']],
+        premium: ['A site that sells by itself', ['Menu or catalogue with a cart', 'Add-ons, sizes, deals, live price', 'Orders arrive as a ready list', 'Product photos, brand identity, bot']],
+      },
+    },
+    how: {
+      h: 'How I work',
+      s1: 'You message me', s1t: 'Your niche and a few words about the business — that’s enough.',
+      s2: 'Free prototype', s2t: 'I build a home page for you. You look and decide.',
+      s3: 'Edits and launch', s3t: 'Domain, hosting, leads to WhatsApp. I help after launch too.',
+      also: 'I also do',
+      srv: ['Video & reels', '2D animation', 'Logo & branding', 'Lead bots'],
+    },
+    contact: { h: 'Let’s<br>build it', sub: 'Tell me about your business — I’ll build a prototype for free, no strings attached.', cta: 'Message on WhatsApp' },
+    wa: { hi: 'Hi Anuar! I need a website.', tier: 'Hi Anuar! I’m interested in a website, level: ', niche: 'Hi Anuar! Could you show the prototype for: ' },
+  },
+};
+const i18n = createI18n(T);
+const tt = () => T[i18n.lang];
+const L = () => i18n.lang;
+
+const REAL = PROJECTS.filter((p) => !p.soon && p.path);
+const BY = Object.fromEntries(REAL.map((p) => [p.id, p]));
+const open = (p) => p.public || showAll;
+const TIERS = ['start', 'business', 'premium'];
+const EX = { start: ['qara'], business: ['tseh'], premium: ['tobe', 'jel'] };
+let tierFilter = 'all';
+
+function card(p, big = false) {
+  const t = tt();
+  const o = open(p);
+  const name = o ? p.brand : p.niche[L()];
+  const tag = `<span class="tier-tag t-${p.tier}">${t.tier[p.tier]}</span>${p.concept ? `<span class="tier-tag ghost">${t.works.concept}</span>` : ''}`;
+  const href = o ? p.path : wa(CONTACT.whatsapp, t.wa.niche + p.niche[L()]);
+  const ext = o ? '' : 'target="_blank" rel="noopener"';
+  const caseBtn = p.case ? `<a class="mini" href="${p.case}">${t.works.case} →</a>` : '';
+  return `<article class="card ${big ? 'big' : ''} ${o ? '' : 'locked'}" style="--c:${p.color}">
+    <a class="shot" href="${href}" ${ext} aria-label="${name}"><img src="${p.shot}" alt="" loading="lazy" />${o ? '' : `<span class="lock"><b>🔒 ${t.works.hidden}</b><small>${t.works.ask}</small></span>`}</a>
+    <div class="meta"><div class="tags">${tag}</div>
+      <h3>${name}</h3>
+      ${o ? `<p>${p.desc[L()]}</p>` : `<p class="niche">${p.niche[L()]}</p>`}
+      <div class="row">${o ? `<a class="mini on" href="${p.path}">${t.works.open} →</a>` : ''}${caseBtn}</div>
+    </div>
+  </article>`;
+}
+function renderWorks() {
+  const t = tt();
+  $('#feat').innerHTML = ['tobe', 'jel'].map((id) => card(BY[id], true)).join('');
+  $('#tierChips').innerHTML = ['all', ...TIERS].map((k) => `<button type="button" data-t="${k}" class="${k === tierFilter ? 'on' : ''}">${k === 'all' ? t.works.all : t.tier[k]}</button>`).join('');
+  const rest = REAL.filter((p) => !['tobe', 'jel'].includes(p.id) && (tierFilter === 'all' || p.tier === tierFilter));
+  $('#grid').innerHTML = rest.map((p) => card(p)).join('') +
+    `<a class="card city" href="./city.html"><div class="city-art" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="meta"><h3>${t.works.city}</h3><p>${t.works.cityT}</p><span class="mini on">${t.works.cityGo} →</span></div></a>`;
+  tilt();
+}
+$('#tierChips').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b || b.dataset.t === tierFilter) return;
+  tierFilter = b.dataset.t;
+  gsap.to('#grid .card', {
+    y: 30, opacity: 0, duration: 0.2, stagger: 0.02,
+    onComplete: () => {
+      renderWorks();
+      gsap.from('#grid .card', { y: 40, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'expo.out' });
+      ScrollTrigger.refresh();
+      measure();
+    },
+  });
+});
+
+function renderTiers() {
+  const t = tt();
+  $('#tierGrid').innerHTML = TIERS.map((k, i) => {
+    const [lead, items] = t.tiers.list[k];
+    const ex = EX[k].map((id) => BY[id]).filter(Boolean);
+    const exHtml = ex.map((p) => {
+      const o = open(p);
+      const href = o ? p.path : wa(CONTACT.whatsapp, t.wa.niche + p.niche[L()]);
+      return `<a class="ex ${o ? '' : 'locked'}" href="${href}" ${o ? '' : 'target="_blank" rel="noopener"'}><img src="${p.shot}" alt="" loading="lazy" /><span>${o ? p.brand : p.niche[L()]}${o ? ' →' : ' 🔒'}</span></a>`;
+    }).join('');
+    return `<article class="tier tier-${k}">
+      <div class="tier-top"><span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p></div>
+      <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <p class="price">${PRICES[k] || t.tiers.price}</p>
+      <p class="lbl">${t.tiers.ex}</p><div class="exs">${exHtml}</div>
+      <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.tier + t.tier[k])}">${t.tiers.cta}</a>
+    </article>`;
+  }).join('');
+}
+
+function renderMisc() {
+  const t = tt();
+  const niches = [...new Set(REAL.map((p) => p.niche[L()]))];
+  const line = niches.map((n) => `<span>${n}</span><i>✦</i>`).join('');
+  $('#niches').innerHTML = line + line;
+  $('#ringTxt').textContent = t.hero.ring.repeat(2);
+  $('#also').innerHTML = t.how.srv.map((s, i) => `<a href="./city.html" style="--i:${i}">${s} →</a>`).join('');
+  $$('.js-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, t.wa.hi)));
+}
+
+// наклон карточек за курсором
+function tilt() {
+  if (mobile) return;
+  $$('.card .shot, .ex').forEach((el) => {
+    if (el.dataset.tl) return;
+    el.dataset.tl = 1;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      gsap.to(el, { rotateY: x * 8, rotateX: -y * 8, duration: 0.4, ease: 'power2.out', transformPerspective: 900 });
+    });
+    el.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' }));
+  });
+}
+// магнитные кнопки
+function magnet() {
+  if (mobile) return;
+  document.addEventListener('pointermove', (e) => {
+    const b = e.target.closest?.('.mag');
+    $$('.mag.pull').forEach((x) => x !== b && (x.classList.remove('pull'), gsap.to(x, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' })));
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add('pull');
+    gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.3 });
+  });
+}
+
+// ===== фон по секциям (как в ТӨБЕ) =====
+let zones = [];
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+function measure() {
+  zones = $$('[data-bg]').map((s) => {
+    const r = s.getBoundingClientRect();
+    return { a: r.top + scrollY, b: r.bottom + scrollY, c: hex(s.dataset.bg) };
+  });
+}
+const smooth = (x) => x * x * (3 - 2 * x);
+function bgAt(y) {
+  const band = innerHeight * 0.5;
+  for (let i = 0; i < zones.length; i++) {
+    const z = zones[i];
+    const n = zones[i + 1];
+    if (y < z.b || !n) {
+      if (n && y > z.b - band / 2) {
+        const k = smooth(Math.min(1, (y - (z.b - band / 2)) / band));
+        return z.c.map((v, j) => v + (n.c[j] - v) * k);
+      }
+      return z.c;
+    }
+  }
+  return zones[0]?.c || [68, 51, 255];
+}
+
+const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((x) => lenis.raf(x * 1000));
+gsap.ticker.lagSmoothing(0);
+$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+  const id = a.getAttribute('href');
+  if (id.length < 2) return;
+  e.preventDefault();
+  lenis.scrollTo(id === '#top' ? 0 : id, { offset: -60, duration: 1.3 });
+}));
+
+const nav = $('.nav');
+let mx = 0, my = 0, tmx = 0, tmy = 0;
+addEventListener('pointermove', (e) => {
+  tmx = e.clientX / innerWidth - 0.5;
+  tmy = e.clientY / innerHeight - 0.5;
+}, { passive: true });
+const art = { me: $('.me'), f: $$('.float'), ring: $('.ring') };
+(function loop(now) {
+  requestAnimationFrame(loop);
+  if (document.hidden) return;
+  const c = bgAt(scrollY + innerHeight * 0.5).map(Math.round);
+  const bg = `rgb(${c})`;
+  document.body.style.backgroundColor = bg;
+  const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
+  document.body.style.setProperty('--fg', lum > 0.6 ? '#141414' : '#fffaf0');
+  document.body.style.setProperty('--bgc', bg);
+  nav.classList.toggle('solid', scrollY > 40);
+  if (scrollY < innerHeight * 1.2) {
+    const t = now / 1000;
+    if (mobile) { tmx = Math.sin(t * 0.5) * 0.25; tmy = Math.cos(t * 0.4) * 0.15; }
+    mx += (tmx - mx) * 0.06;
+    my += (tmy - my) * 0.06;
+    art.me.style.transform = `translate3d(${mx * 18}px, ${my * 10}px, 0)`;
+    art.f.forEach((f, i) => {
+      const d = [40, -55, 30][i];
+      f.style.transform = `translate3d(${mx * d}px, ${my * d + Math.sin(t * 1.1 + i * 2) * 8}px, 0) rotate(${[-8, 7, -4][i] + mx * 6}deg)`;
+    });
+    art.ring.style.transform = `rotate(${t * 12}deg)`;
+  }
+})(performance.now());
+
+function reveal() {
+  $$('.sec-head > *, .card, .tier, .steps li, .also, .contact > *').forEach((el) => {
+    gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+  });
+  gsap.from('.h1', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.1 });
+  gsap.from('.hero-txt > :not(.h1)', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.3 });
+  gsap.from('.me', { y: 120, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.2 });
+  gsap.from('.float', { scale: 0.4, opacity: 0, duration: 1, ease: 'back.out(1.6)', stagger: 0.12, delay: 0.6 });
+  gsap.to('.marquee div', { xPercent: -50, ease: 'none', repeat: -1, duration: 30 });
+}
+function refresh() {
+  ScrollTrigger.refresh();
+  measure();
+}
+
+i18n.on(() => {
+  renderWorks();
+  renderTiers();
+  renderMisc();
+  requestAnimationFrame(refresh);
+});
+i18n.apply();
+reveal();
+magnet();
+addEventListener('load', refresh);
+addEventListener('resize', () => { clearTimeout(refresh.t); refresh.t = setTimeout(refresh, 200); });
+document.fonts?.ready.then(refresh);
+setTimeout(refresh, 400);

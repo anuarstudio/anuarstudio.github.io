@@ -7,6 +7,8 @@
 export const PROJECTS = [
   {
     id: 'tseh',
+    tier: 'business',
+    shot: 'media/works/tseh.webp',
     path: 'sites/tseh/',
     brand: 'Tseh Bakery & Coffee',
     ig: 'tseh_bakery_and_coffee',
@@ -22,6 +24,8 @@ export const PROJECTS = [
   },
   {
     id: 'nur',
+    tier: 'business',
+    shot: 'media/works/nur-clean.webp',
     path: 'sites/nur-clean/',
     brand: 'Nur Cleaning',
     ig: 'nur_cleaning_astana',
@@ -37,6 +41,8 @@ export const PROJECTS = [
   },
   {
     id: 'moms',
+    tier: 'business',
+    shot: 'media/works/moms-beauty.webp',
     path: 'sites/moms-beauty/',
     brand: "Mom's Beauty",
     ig: 'moms_beauty_astana',
@@ -52,6 +58,8 @@ export const PROJECTS = [
   },
   {
     id: 'wow',
+    tier: 'business',
+    shot: 'media/works/wowland.webp',
     path: 'sites/wowland/',
     brand: 'Wow Land',
     ig: 'wowland_astana',
@@ -67,6 +75,8 @@ export const PROJECTS = [
   },
   {
     id: 'dent',
+    tier: 'business',
+    shot: 'media/works/jasmin-dent.webp',
     path: 'sites/jasmin-dent/',
     brand: 'Jasmin Clinic',
     ig: 'jasmin_clinic_astana',
@@ -82,6 +92,8 @@ export const PROJECTS = [
   },
   {
     id: 'auto',
+    tier: 'business',
+    shot: 'media/works/dacar.webp',
     path: 'sites/dacar/',
     brand: 'Dacar Detailing',
     ig: 'detailing_dacar',
@@ -97,6 +109,8 @@ export const PROJECTS = [
   },
   {
     id: 'fit',
+    tier: 'business',
+    shot: 'media/works/lore-fit.webp',
     path: 'sites/lore-fit/',
     brand: 'lore evolution',
     ig: 'lore_evolution',
@@ -112,6 +126,8 @@ export const PROJECTS = [
   },
   {
     id: 'food',
+    tier: 'business',
+    shot: 'media/works/iftar.webp',
     path: 'sites/iftar/',
     brand: 'Iftar',
     ig: 'iftar_kafe',
@@ -123,6 +139,60 @@ export const PROJECTS = [
       ru: 'Халяль кафе с доставкой. Плов, лагман, шашлык и манты в 3D на вращающемся столе, корзина и заказ в WhatsApp.',
       kz: 'Жеткізуі бар халал кафе. Айналатын үстелдегі 3D палау, лағман, шашлық және мәнті, себет және WhatsApp арқылы тапсырыс.',
       en: 'A halal cafe with delivery. 3D plov, lagman, shashlik and manty on a rotating table, a cart and WhatsApp ordering.',
+    },
+  },
+
+  // ---- Концепты (бренды выдуманы, поэтому открыты всем). city: false — без здания в 3D-городе. ----
+  {
+    id: 'tobe',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/tobe-burger/',
+    case: 'sites/tobe-case/',
+    shot: 'media/works/tobe-burger.webp',
+    caseShot: 'media/works/tobe-case.webp',
+    brand: 'ТӨБЕ Burger',
+    color: '#d8291c',
+    public: true,
+    niche: { ru: 'Бургерная', kz: 'Бургерхана', en: 'Burger joint' },
+    desc: {
+      ru: 'Бургер собирается по слоям при скролле. Меню с допами, акции, корзина и заказ в WhatsApp, три языка.',
+      kz: 'Бургер скроллмен қабат-қабат жиналады. Қосымшалары бар мәзір, акциялар, себет және WhatsApp арқылы тапсырыс, үш тіл.',
+      en: 'The burger builds itself layer by layer as you scroll. Menu with add-ons, deals, cart and WhatsApp ordering, three languages.',
+    },
+  },
+  {
+    id: 'jel',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/jel-wear/',
+    shot: 'media/works/jel-wear.webp',
+    brand: 'JEL',
+    color: '#ff5b23',
+    public: true,
+    niche: { ru: 'Магазин одежды', kz: 'Киім дүкені', en: 'Clothing store' },
+    desc: {
+      ru: 'Вещи висят на вешалке и качаются от курсора. Цвет и размер, подбор размера, примерка образа, корзина в WhatsApp.',
+      kz: 'Киімдер ілгіште тұрып, курсордан тербеледі. Түс пен өлшем, өлшем таңдау, образды киіп көру, WhatsApp-қа себет.',
+      en: 'Clothes hang on a rack and sway under your cursor. Colour and size, size finder, outfit try-on, WhatsApp cart.',
+    },
+  },
+  {
+    id: 'qara',
+    tier: 'start',
+    city: false,
+    path: 'sites/qara-bean/',
+    shot: 'media/works/qara-bean.webp',
+    brand: 'QARA BEAN',
+    color: '#c98a4b',
+    public: false,
+    niche: { ru: 'Кофейня', kz: 'Кофехана', en: 'Coffee shop' },
+    desc: {
+      ru: 'Четыре коротких экрана: кадры кофе меняются при скролле, меню и заказ в WhatsApp.',
+      kz: 'Төрт қысқа экран: кофе кадрлары скроллмен ауысады, мәзір және WhatsApp арқылы тапсырыс.',
+      en: 'Four short screens: coffee frames change as you scroll, menu and WhatsApp ordering.',
     },
   },
 
