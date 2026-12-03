@@ -249,6 +249,24 @@ export const PROJECTS = [
     },
   },
 
+  {
+    id: 'ulybka',
+    tier: 'premium',
+    city: false,
+    concept: true,
+    path: 'sites/ulybka-pro/',
+    shot: 'media/works/ulybka-pro.webp',
+    brand: 'Улыбка',
+    color: '#2ec4b6',
+    public: true,
+    niche: { ru: 'Стоматология', kz: 'Стоматология', en: 'Dental clinic' },
+    desc: {
+      ru: 'При скролле зуб перестаёт бояться. Карта 32 зубов: отметь проблему — соберётся план и смета. Подбор оттенка и запись с планом в WhatsApp.',
+      kz: 'Скроллмен тіс қорқуын қояды. 32 тіс картасы: мәселені белгіле — жоспар мен смета жиналады. Реңк таңдау және WhatsApp-қа жоспармен жазылу.',
+      en: 'Scroll and the tooth stops being scared. A 32-tooth map: mark a problem and get a plan with an estimate. Shade picker and WhatsApp booking with the plan.',
+    },
+  },
+
   // ---- Участки «строится»: ниши, которые хотим привлечь. Команда new-lead сама занимает первый такой участок. ----
   { id: 'soon-repair', soon: true, color: '#ffa53d', niche: { ru: 'Ремонт квартир', kz: 'Пәтер жөндеу', en: 'Home renovation' } },
   { id: 'soon-edu', soon: true, color: '#7c9bff', niche: { ru: 'Курсы и обучение', kz: 'Курстар және оқыту', en: 'Courses & tutoring' } },

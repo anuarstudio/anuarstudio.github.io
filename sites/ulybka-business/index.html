@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Улыбка — стоматология (уровень «Бизнес»)</title>
+    <meta name="description" content="Концепт сайта стоматологии: запись онлайн по шагам (услуга, врач, время), калькулятор рассрочки, до/после отбеливания, акции." />
+    <meta property="og:title" content="Улыбка — стоматология (уровень «Бизнес»)" />
+    <meta property="og:description" content="Запись по шагам, рассрочка, до/после и акции. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/ulybka-business.webp" />
+    <meta name="theme-color" content="#2ec4b6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><i></i>Улыбка</a>
+      <nav class="links"><a href="#svc" data-i18n="nav.svc"></a><a href="#book" data-i18n="nav.book"></a><a href="#pay" data-i18n="nav.pay"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn" href="#book" data-i18n="nav.cta"></a></div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-txt">
+          <p class="kick" data-i18n="hero.k"></p>
+          <h1 data-i18n-html="hero.h"></h1>
+          <p class="lead" data-i18n="hero.t"></p>
+          <div class="row"><a class="btn big" href="#book" data-i18n="hero.cta"></a><a class="btn ghost big" href="#svc" data-i18n="hero.cta2"></a></div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="hero-pic"><img src="../../media/ulybka/mirror.webp" alt="" /><span class="bubble" id="slotBubble"></span></div>
+      </section>
+
+      <section class="deals" id="deals"></section>
+
+      <section class="sec" id="svc">
+        <div class="shead"><h2 data-i18n-html="svc.h"></h2><div class="tabs" id="tabs"></div></div>
+        <div class="cards" id="cards"></div>
+      </section>
+
+      <section class="sec mint" id="book">
+        <h2 data-i18n-html="book.h"></h2>
+        <ol class="steps" id="steps"></ol>
+        <div class="wiz" id="wiz"></div>
+      </section>
+
+      <section class="sec ba">
+        <div class="two">
+          <div>
+            <h2 data-i18n-html="ba.h"></h2>
+            <p class="lead" data-i18n="ba.t"></p>
+            <p class="note" data-i18n="ba.note"></p>
+          </div>
+          <div class="cmp" id="cmp">
+            <img src="../../media/ulybka/smile.webp" alt="" />
+            <div class="before" id="before"><img src="../../media/ulybka/smile.webp" alt="" /></div>
+            <span class="lab l" data-i18n="ba.b"></span><span class="lab r" data-i18n="ba.a"></span>
+            <i class="handle" id="handle"></i>
+            <input type="range" min="0" max="100" value="50" id="baR" aria-label="before/after" />
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="pay">
+        <h2 data-i18n-html="pay.h"></h2>
+        <div class="pay">
+          <div class="pc">
+            <p class="lbl" data-i18n="pay.svc"></p><div class="chips" id="pSvc"></div>
+            <p class="lbl"><span data-i18n="pay.qty"></span> <b id="pQv"></b></p><input type="range" id="pQ" min="1" max="8" value="1" />
+            <p class="lbl" data-i18n="pay.term"></p><div class="seg" id="pTerm"></div>
+          </div>
+          <div class="pr" id="pRes"></div>
+        </div>
+      </section>
+
+      <section class="sec mint">
+        <div class="two">
+          <h2 data-i18n-html="faq.h"></h2>
+          <div class="faq" id="faq"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

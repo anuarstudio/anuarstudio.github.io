@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Улыбка Pro — стоматология (уровень «Премиум»)</title>
+    <meta name="description" content="Концепт сайта стоматологии: зуб перестаёт бояться при скролле, интерактивная карта зубов с планом и сметой, подбор оттенка, запись в WhatsApp." />
+    <meta property="og:title" content="Улыбка Pro — стоматология (уровень «Премиум»)" />
+    <meta property="og:description" content="Карта зубов с планом и сметой, подбор оттенка, запись. Концепт сайта." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/ulybka-pro.webp" />
+    <meta name="theme-color" content="#2ec4b6" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><i></i>Улыбка <small>PRO</small></a>
+      <nav class="links"><a href="#chart" data-i18n="nav.chart"></a><a href="#shade" data-i18n="nav.shade"></a><a href="#plan" data-i18n="nav.plan"></a></nav>
+      <div class="nav-r"><div data-lang-switch></div><a class="btn" href="#chart" data-i18n="nav.cta"></a></div>
+    </header>
+    <main id="top">
+      <section class="calm" id="calm">
+        <div class="calm-in">
+          <div class="calm-txt">
+            <p class="kick" data-i18n="hero.k"></p>
+            <h1 id="cap"></h1>
+            <div class="fear"><span data-i18n="hero.fear"></span><i><b id="fearBar"></b></i><em id="fearV">90%</em></div>
+          </div>
+          <svg class="toothy" id="toothy" viewBox="0 0 300 340" aria-hidden="true">
+            <defs>
+              <radialGradient id="tg" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#fff" /><stop offset="1" id="tgEnd" stop-color="#e9d9a8" /></radialGradient>
+            </defs>
+            <g id="tBody">
+              <path id="tShape" d="M60 70 C60 20 120 20 150 45 C180 20 240 20 240 70 C250 140 225 190 215 250 C208 300 190 320 178 290 C168 262 160 230 150 230 C140 230 132 262 122 290 C110 320 92 300 85 250 C75 190 50 140 60 70 Z" fill="url(#tg)" stroke="#08202a" stroke-width="6" stroke-linejoin="round" />
+              <path id="browL" d="M95 92 L130 100" stroke="#08202a" stroke-width="7" stroke-linecap="round" />
+              <path id="browR" d="M205 92 L170 100" stroke="#08202a" stroke-width="7" stroke-linecap="round" />
+              <ellipse id="eyeL" cx="115" cy="122" rx="12" ry="16" fill="#08202a" />
+              <ellipse id="eyeR" cx="185" cy="122" rx="12" ry="16" fill="#08202a" />
+              <circle cx="119" cy="116" r="4" fill="#fff" /><circle cx="189" cy="116" r="4" fill="#fff" />
+              <ellipse id="blushL" cx="95" cy="150" rx="14" ry="8" fill="#ff6b6b" opacity="0" />
+              <ellipse id="blushR" cx="205" cy="150" rx="14" ry="8" fill="#ff6b6b" opacity="0" />
+              <path id="mouth" d="M120 170 Q150 150 180 170" stroke="#08202a" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path id="sweat" d="M232 70 C226 84 226 92 232 96 C238 92 238 84 232 70 Z" fill="#7fd6ff" />
+            </g>
+            <g id="spark" opacity="0">
+              <path d="M262 40 l6 16 16 6 -16 6 -6 16 -6 -16 -16 -6 16 -6 Z" fill="#ffd166" />
+              <path d="M40 200 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 Z" fill="#ffd166" />
+              <path d="M250 230 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 Z" fill="#fff" />
+            </g>
+          </svg>
+        </div>
+        <p class="hint" data-i18n="hero.hint"></p>
+      </section>
+
+      <section class="sec" id="chart">
+        <p class="kick" data-i18n="chart.k"></p>
+        <h2 data-i18n-html="chart.h"></h2>
+        <p class="lead" data-i18n="chart.p"></p>
+        <div class="cwrap">
+          <div class="jaw">
+            <svg id="jaw" viewBox="0 0 600 560" aria-label="teeth map"></svg>
+            <div class="pop" id="pop" hidden></div>
+            <div class="legend" id="legend"></div>
+          </div>
+          <div class="plan" id="planBox"></div>
+        </div>
+      </section>
+
+      <section class="sec mint" id="shade">
+        <p class="kick" data-i18n="shade.k"></p>
+        <h2 data-i18n-html="shade.h"></h2>
+        <div class="shade">
+          <div class="smile" id="smile"></div>
+          <div class="sctl">
+            <p class="lbl" data-i18n="shade.now"></p><div class="sw" id="swNow"></div>
+            <p class="lbl" data-i18n="shade.want"></p><div class="sw" id="swWant"></div>
+            <div class="sres" id="sRes"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="plan">
+        <p class="kick" data-i18n="book.k"></p>
+        <h2 data-i18n-html="book.h"></h2>
+        <div class="bk">
+          <div class="bsum" id="bSum"></div>
+          <div class="bform">
+            <p class="lbl" data-i18n="book.doc"></p><div class="chips" id="bDoc"></div>
+            <p class="lbl" data-i18n="book.day"></p><div class="chips days" id="bDay"></div>
+            <p class="lbl" data-i18n="book.time"></p><div class="slots" id="bTime"></div>
+            <label class="lbl" for="bName" data-i18n="book.name"></label>
+            <input id="bName" class="inp" maxlength="40" data-i18n-ph="book.namePh" />
+            <button type="button" class="btn big full" id="bSend" data-i18n="book.send"></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="foot" data-i18n="foot"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
