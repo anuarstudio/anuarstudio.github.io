@@ -33,7 +33,7 @@ const T = {
       h: 'Три уровня',
       sub: 'Выбираете по задаче. Уровень можно поднять потом — сайт не переделывается с нуля.',
       price: 'Цена — после прототипа',
-      ex: 'Пример',
+      ex: 'Один бизнес — три уровня, сравните',
       cta: 'Хочу такой',
       more: 'Не знаете, какой нужен? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — подскажу за пару минут.',
       list: {
@@ -87,7 +87,7 @@ const T = {
       h: 'Үш деңгей',
       sub: 'Міндетке қарай таңдайсыз. Деңгейді кейін көтеруге болады — сайт нөлден қайта жасалмайды.',
       price: 'Бағасы — прототиптен кейін',
-      ex: 'Мысал',
+      ex: 'Бір бизнес — үш деңгей, салыстырыңыз',
       cta: 'Маған да осындай',
       more: 'Қайсысы керек екенін білмейсіз бе? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — бірнеше минутта айтамын.',
       list: {
@@ -141,7 +141,7 @@ const T = {
       h: 'Three levels',
       sub: 'Pick by the job. You can level up later — the site isn’t rebuilt from scratch.',
       price: 'Price after the prototype',
-      ex: 'Example',
+      ex: 'One business, three levels — compare',
       cta: 'I want this',
       more: 'Not sure which one? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll tell you in a couple of minutes.',
       list: {
@@ -186,7 +186,12 @@ const REAL = PROJECTS.filter((p) => !p.soon && p.path);
 const BY = Object.fromEntries(REAL.map((p) => [p.id, p]));
 const open = (p) => p.public || showAll;
 const TIERS = ['start', 'business', 'premium'];
-const EX = { start: ['qara'], business: ['tseh'], premium: ['tobe', 'jel'] };
+// примеры уровней: один и тот же концепт-бизнес на трёх уровнях (переключатель уровней есть на самих сайтах)
+const EX = {
+  start: [['ТӨБЕ', 'sites/tobe-start/', 'tobe-start'], ['JEL', 'sites/jel-start/', 'jel-start']],
+  business: [['ТӨБЕ', 'sites/tobe-business/', 'tobe-business'], ['JEL', 'sites/jel-business/', 'jel-business']],
+  premium: [['ТӨБЕ', 'sites/tobe-burger/', 'tobe-burger'], ['JEL', 'sites/jel-wear/', 'jel-wear']],
+};
 let tierFilter = 'all';
 
 function card(p, big = false) {
@@ -235,12 +240,7 @@ function renderTiers() {
   const t = tt();
   $('#tierGrid').innerHTML = TIERS.map((k, i) => {
     const [lead, items] = t.tiers.list[k];
-    const ex = EX[k].map((id) => BY[id]).filter(Boolean);
-    const exHtml = ex.map((p) => {
-      const o = open(p);
-      const href = o ? p.path : wa(CONTACT.whatsapp, t.wa.niche + p.niche[L()]);
-      return `<a class="ex ${o ? '' : 'locked'}" href="${href}" ${o ? '' : 'target="_blank" rel="noopener"'}><img src="${p.shot}" alt="" loading="lazy" /><span>${o ? p.brand : p.niche[L()]}${o ? ' →' : ' 🔒'}</span></a>`;
-    }).join('');
+    const exHtml = EX[k].map(([n, href, shot]) => `<a class="ex" href="./${href}"><img src="./media/works/${shot}.webp" alt="" loading="lazy" /><span>${n} →</span></a>`).join('');
     return `<article class="tier tier-${k}">
       <div class="tier-top"><span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p></div>
       <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>

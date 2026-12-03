@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
 import { protoBanner } from '../../shared/proto.js';
+import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -178,6 +179,7 @@ const hhmm = (d) => `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getU
 
 const i18n = createI18n(T);
 protoBanner(i18n, 'ТӨБЕ Burger');
+levelBar(i18n, 'tobe', 'premium');
 const tt = () => T[i18n.lang];
 const li = () => LI[i18n.lang];
 

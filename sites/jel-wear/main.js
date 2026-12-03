@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
 import { protoBanner } from '../../shared/proto.js';
+import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { DEFS, MANNEQUIN, garment, garmentSVG, isTop } from './garments.js';
 
@@ -129,6 +130,7 @@ const LOOKS = [
 
 const i18n = createI18n(T);
 protoBanner(i18n, 'JEL');
+levelBar(i18n, 'jel', 'premium');
 const tt = () => T[i18n.lang];
 const li = () => LI[i18n.lang];
 const colOf = (prod, ci) => C[prod.cols[ci][0]][0];
