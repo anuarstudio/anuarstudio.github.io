@@ -65,14 +65,14 @@ export const TEXTS = {
     about: {
       kicker: 'Обо мне',
       title: 'Ответственный за стройку',
-      p1: 'Меня зовут Ануар, мне 18, я учусь на программиста. Сайты делаю сам, от идеи и дизайна до 3D-анимации и запуска.',
+      p1: 'Меня зовут Ануар, я учусь на программиста и работаю удалённо по всему Казахстану. Сайты делаю сам, от идеи и дизайна до 3D-анимации и запуска.',
       p2: 'У меня большой опыт в видеомонтаже, поэтому анимация на моих сайтах живая, а не стоковая. Ролик для сайта или рилс тоже смонтирую.',
     },
     pass: {
       head: 'Паспорт объекта',
       rows: [
         ['Объект', 'Сайт для вашего бизнеса'],
-        ['Генподрядчик', 'Ануар, 18 лет'],
+        ['Генподрядчик', 'Ануар, работаю по всему Казахстану'],
         ['Квалификация', 'программист · 3D · видеомонтаж'],
         ['Языки', 'RU · KZ · EN'],
         ['Прототип', 'за пару дней'],
@@ -167,14 +167,14 @@ export const TEXTS = {
     about: {
       kicker: 'Мен туралы',
       title: 'Құрылысқа жауапты',
-      p1: 'Менің атым Ануар, 18 жастамын, бағдарламашы мамандығында оқимын. Сайттарды өзім жасаймын: идея мен дизайннан бастап 3D-анимация мен іске қосуға дейін.',
+      p1: 'Менің атым Ануар, бағдарламашы мамандығында оқимын және бүкіл Қазақстан бойынша қашықтан жұмыс істеймін. Сайттарды өзім жасаймын: идея мен дизайннан бастап 3D-анимация мен іске қосуға дейін.',
       p2: 'Видеомонтажда үлкен тәжірибем бар, сондықтан сайттарымдағы анимация тірі, стоктық емес. Сайтқа ролик немесе рилс те құрастырамын.',
     },
     pass: {
       head: 'Нысан паспорты',
       rows: [
         ['Нысан', 'Бизнесіңізге арналған сайт'],
-        ['Бас мердігер', 'Ануар, 18 жас'],
+        ['Бас мердігер', 'Ануар, бүкіл Қазақстан бойынша'],
         ['Біліктілігі', 'бағдарламашы · 3D · видеомонтаж'],
         ['Тілдер', 'RU · KZ · EN'],
         ['Прототип', 'бірнеше күнде'],
@@ -269,14 +269,14 @@ export const TEXTS = {
     about: {
       kicker: 'About me',
       title: 'The person in charge',
-      p1: 'I’m Anuar, 18, studying programming. I build sites myself, from idea and design to 3D animation and launch.',
+      p1: 'I’m Anuar, I study programming and work remotely across Kazakhstan. I build sites myself, from idea and design to 3D animation and launch.',
       p2: 'I have a lot of video editing experience, so the motion on my sites feels alive, not stock. I can also cut a video or reel for your site.',
     },
     pass: {
       head: 'Site permit',
       rows: [
         ['Project', 'A website for your business'],
-        ['Contractor', 'Anuar, 18'],
+        ['Contractor', 'Anuar, across Kazakhstan'],
         ['Skills', 'programming · 3D · video editing'],
         ['Languages', 'RU · KZ · EN'],
         ['Prototype', 'in a couple of days'],

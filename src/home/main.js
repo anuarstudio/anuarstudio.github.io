@@ -20,7 +20,7 @@ const T = {
     meta: { title: 'Ануар — сайты, которые продают' },
     nav: { works: 'Работы', tiers: 'Уровни', edit: 'Монтаж', how: 'Как работаю', city: '3D-город' },
     hero: {
-      k: 'Ануар · 18 лет · Астана',
+      k: 'Ануар · сайты по всему Казахстану',
       h: 'Сайты, которые <em>продают</em>',
       sub: 'Для бизнеса Казахстана: меню, каталог, запись и заказ прямо в WhatsApp. Ещё видео, бренд и боты.',
       cta1: 'Смотреть работы',
@@ -74,7 +74,7 @@ const T = {
     meta: { title: 'Ануар — сататын сайттар' },
     nav: { works: 'Жұмыстар', tiers: 'Деңгейлер', edit: 'Монтаж', how: 'Қалай жұмыс істеймін', city: '3D-қала' },
     hero: {
-      k: 'Ануар · 18 жас · Астана',
+      k: 'Ануар · бүкіл Қазақстан бойынша сайттар',
       h: '<em>Сататын</em> сайттар',
       sub: 'Қазақстан бизнесіне: мәзір, каталог, жазылу және WhatsApp арқылы тапсырыс. Сондай-ақ видео, бренд және боттар.',
       cta1: 'Жұмыстарды көру',
@@ -128,7 +128,7 @@ const T = {
     meta: { title: 'Anuar — websites that sell' },
     nav: { works: 'Work', tiers: 'Levels', edit: 'Editing', how: 'How I work', city: '3D city' },
     hero: {
-      k: 'Anuar · 18 · Astana',
+      k: 'Anuar · websites across Kazakhstan',
       h: 'Websites that <em>sell</em>',
       sub: 'For businesses in Kazakhstan: menus, catalogues, booking and orders straight to WhatsApp. Also video, branding and bots.',
       cta1: 'See the work',
