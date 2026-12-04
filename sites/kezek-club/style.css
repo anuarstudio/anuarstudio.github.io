@@ -191,3 +191,8 @@ input[type='range'] { width: 100%; accent-color: var(--gold); height: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .ticker > div, .scroll-hint, .stt i { animation: none; }
 }
+
+/* фото зала (Gemini) */
+.visit { position: relative; overflow: hidden; }
+.visit > :not(.visit-img) { position: relative; z-index: 2; }
+.visit-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.2); }
