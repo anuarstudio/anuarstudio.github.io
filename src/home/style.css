@@ -357,6 +357,15 @@ section { position: relative; padding: clamp(90px, 13vh, 150px) clamp(16px, 5vw,
 .tier .btn { width: 100%; }
 .tier:not(.tier-premium) .btn { background: var(--card); border-color: var(--line); box-shadow: none; }
 .tier-business .btn { background: var(--blue); border-color: var(--blue); box-shadow: 0 10px 40px -14px var(--blue); }
+.terms { margin: 28px 0 0; padding: 26px 30px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+.terms .lbl { margin: 0 0 16px; }
+.terms ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: t; }
+.terms li { counter-increment: t; display: grid; gap: 6px; align-content: start; }
+.terms li::before { content: '0' counter(t); font: 700 12px var(--mono); letter-spacing: 0.14em; color: var(--red); }
+.terms b { font: 700 19px/1.2 var(--disp); letter-spacing: -0.02em; }
+.terms span { font-size: 14px; line-height: 1.5; color: var(--mute); }
+@media (max-width: 900px) { .terms { padding: 22px; } .terms ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .terms ol { grid-template-columns: 1fr; gap: 16px; } }
 .more { margin: 40px 0 0; font-size: 18px; color: var(--mute); }
 .more a { color: var(--ink); text-decoration-color: var(--red); text-decoration-thickness: 2px; }
 

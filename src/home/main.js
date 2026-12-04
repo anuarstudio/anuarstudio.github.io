@@ -36,6 +36,8 @@ const T = {
       h: 'Три уровня',
       sub: 'Выбираете по задаче. Уровень можно поднять потом — сайт не переделывается с нуля.',
       price: 'Цена — после прототипа',
+      termsH: 'Как платите',
+      terms: [['Прототип — 0 ₸', 'Собираю главную под вас. Не понравилось — ничего не должны.'], ['50% — после «да»', 'Одобрили прототип — начинаю полный сайт.'], ['50% — после запуска', 'Сайт на вашем домене, заявки идут в WhatsApp. Срок называю до старта, обычно около недели.'], ['Месяц правок — бесплатно', 'Дальше по желанию поддержка от 5 000 ₸/мес: хостинг, домен, цены, мелкие правки.']],
       ex: 'Один бизнес — три уровня, сравните',
       cta: 'Хочу такой',
       more: 'Не знаете, какой нужен? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — подскажу за пару минут.',
@@ -90,6 +92,8 @@ const T = {
       h: 'Үш деңгей',
       sub: 'Міндетке қарай таңдайсыз. Деңгейді кейін көтеруге болады — сайт нөлден қайта жасалмайды.',
       price: 'Бағасы — прототиптен кейін',
+      termsH: 'Қалай төлейсіз',
+      terms: [['Прототип — 0 ₸', 'Басты бетті сізге арнап жинаймын. Ұнамаса — ештеңе төлемейсіз.'], ['50% — «иә» деген соң', 'Прототипті мақұлдасаңыз — толық сайтты бастаймын.'], ['50% — іске қосқан соң', 'Сайт өз доменіңізде, өтінімдер WhatsApp-қа келеді. Мерзімін бастамас бұрын айтамын, әдетте бір аптадай.'], ['Бір ай түзету — тегін', 'Кейін қаласаңыз, қолдау айына 5 000 ₸-ден: хостинг, домен, бағалар, ұсақ түзетулер.']],
       ex: 'Бір бизнес — үш деңгей, салыстырыңыз',
       cta: 'Маған да осындай',
       more: 'Қайсысы керек екенін білмейсіз бе? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — бірнеше минутта айтамын.',
@@ -144,6 +148,8 @@ const T = {
       h: 'Three levels',
       sub: 'Pick by the job. You can level up later — the site isn’t rebuilt from scratch.',
       price: 'Price after the prototype',
+      termsH: 'How you pay',
+      terms: [['Prototype — 0 ₸', 'I build your home page first. Don’t like it — you owe nothing.'], ['50% after your “yes”', 'Approve the prototype and I start the full site.'], ['50% after launch', 'Your own domain, requests go to WhatsApp. I name the timeline before we start, usually about a week.'], ['First month of edits — free', 'Then optional support from 5,000 ₸/month: hosting, domain, prices, small edits.']],
       ex: 'One business, three levels — compare',
       cta: 'I want this',
       more: 'Not sure which one? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll tell you in a couple of minutes.',
@@ -248,6 +254,7 @@ function renderTiers() {
       <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.tier + t.tier[k])}">${t.tiers.cta}</a>
     </article>`;
   }).join('');
+  $('#terms').innerHTML = `<p class="lbl">${t.tiers.termsH}</p><ol>${t.tiers.terms.map(([h, x]) => `<li><b>${h}</b><span>${x}</span></li>`).join('')}</ol>`;
 }
 
 // ===== монтаж: рилсы по уровням (видео — public/media/video, см. manifest.json) =====
@@ -447,7 +454,7 @@ function loop(now) {
 loop(performance.now());
 
 function reveal() {
-  $$('.sec-head > *, .card, .tier, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
+  $$('.sec-head > *, .card, .tier, .terms, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
     gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
   gsap.from('.h1', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.1 });
