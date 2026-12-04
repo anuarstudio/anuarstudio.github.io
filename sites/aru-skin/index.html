@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>ARU skin — уход за кожей с доставкой по Казахстану</title>
+    <meta name="description" content="Концепт интернет-магазина косметики от Ануара: подбор ухода по типу кожи, каталог с фильтрами, корзина и заказ в WhatsApp." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ARU skin — уход за кожей с доставкой по Казахстану" />
+    <meta property="og:description" content="Концепт интернет-магазина косметики от Ануара: подбор ухода по типу кожи, каталог с фильтрами, корзина и заказ в WhatsApp." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/aru-skin.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#fbf3f0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <p class="ship" id="ship"></p>
+    <header class="nav">
+      <a class="logo" href="#top">aru<i>skin</i></a>
+      <nav class="links">
+        <a href="#quiz" data-i18n="nav.quiz"></a>
+        <a href="#shop" data-i18n="nav.shop"></a>
+        <a href="#info" data-i18n="nav.info"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <button class="bag" type="button" id="bagBtn"><span data-i18n="bag.btn"></span> <b id="bagN">0</b></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-txt">
+          <p class="over" data-i18n="hero.over"></p>
+          <h1 data-i18n-html="hero.t"></h1>
+          <p class="lead" data-i18n="hero.p"></p>
+          <div class="ctas">
+            <a class="btn btn-ink" href="#quiz" data-i18n="hero.cta"></a>
+            <a class="btn btn-line" href="#shop" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+        <div class="hero-ph">
+          <img src="../../media/aru/hero.webp" alt="" fetchpriority="high" />
+          <span class="badge" data-i18n="hero.badge"></span>
+        </div>
+      </section>
+
+      <section class="sec quiz" id="quiz">
+        <div class="wrap">
+          <p class="over" data-i18n="quiz.k"></p>
+          <h2 data-i18n-html="quiz.t"></h2>
+          <div class="qwrap" id="qwrap"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="shop">
+        <div class="wrap">
+          <p class="over" data-i18n="shop.k"></p>
+          <h2 data-i18n-html="shop.t"></h2>
+          <div class="filters">
+            <div class="chips" id="fCat"></div>
+            <div class="chips sm" id="fSkin"></div>
+          </div>
+          <div class="prods" id="prods"></div>
+        </div>
+      </section>
+
+      <section class="sec info" id="info">
+        <div class="wrap info-in">
+          <img src="../../media/aru/routine.webp" alt="" loading="lazy" />
+          <div class="perks" id="perks"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo">aru<i>skin</i></p>
+      <p data-i18n="foot.addr"></p>
+      <p class="muted" data-i18n="foot.note"></p>
+    </footer>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-in">
+        <button class="x" type="button" id="bagClose" aria-label="close">×</button>
+        <h3 data-i18n="bag.title"></h3>
+        <div class="free" id="free"></div>
+        <ul class="lines" id="lines"></ul>
+        <form class="order" id="order">
+          <label class="chk"><input type="checkbox" id="gift" /> <span data-i18n="bag.gift"></span></label>
+          <select id="city"></select>
+          <input id="oName" required data-i18n-ph="bag.name" autocomplete="name" />
+          <input id="oTel" required inputmode="tel" data-i18n-ph="bag.tel" autocomplete="tel" />
+          <div class="sum"><span data-i18n="bag.goods"></span><b id="sG"></b><span data-i18n="bag.ship"></span><b id="sS"></b><span class="tot" data-i18n="bag.total"></span><b class="tot" id="sT"></b></div>
+          <button class="btn btn-ink wide" type="submit" data-i18n="bag.send"></button>
+        </form>
+      </div>
+    </aside>
+    <div class="veil" id="veil"></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

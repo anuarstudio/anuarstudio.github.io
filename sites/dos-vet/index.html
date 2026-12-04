@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>DOS — ветеринарная клиника 24/7</title>
+    <meta name="description" content="Концепт сайта ветклиники от Ануара: услуги и цены для кошек и собак, график прививок по дате рождения, запись к врачу." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DOS — ветеринарная клиника 24/7" />
+    <meta property="og:description" content="Концепт сайта ветклиники от Ануара: услуги и цены для кошек и собак, график прививок по дате рождения, запись к врачу." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/dos-vet.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f3f7f4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="sos"><span data-i18n="sos.t"></span> <a id="sosTel" href="#book" data-i18n="sos.a"></a></div>
+    <header class="nav">
+      <a class="logo" href="#top"><span class="paw" aria-hidden="true"></span>DOS<small>vet clinic</small></a>
+      <nav class="links">
+        <a href="#services" data-i18n="nav.services"></a>
+        <a href="#vacc" data-i18n="nav.vacc"></a>
+        <a href="#team" data-i18n="nav.team"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <a class="btn btn-main" href="#book" data-i18n="nav.book"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero wrap">
+        <div class="hero-txt">
+          <p class="over" data-i18n="hero.over"></p>
+          <h1 data-i18n-html="hero.t"></h1>
+          <p class="lead" data-i18n="hero.p"></p>
+          <div class="pets" id="petsHero"></div>
+          <div class="ctas">
+            <a class="btn btn-main btn-big" href="#book" data-i18n="hero.cta"></a>
+            <a class="btn btn-soft btn-big" href="#vacc" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+        <figure class="hero-ph">
+          <img src="../../media/dosvet/hero.webp" alt="" fetchpriority="high" />
+          <figcaption class="chip c1" data-i18n="hero.c1"></figcaption>
+          <figcaption class="chip c2" data-i18n="hero.c2"></figcaption>
+        </figure>
+      </section>
+
+      <section class="sec" id="services">
+        <div class="wrap">
+          <p class="over" data-i18n="srv.k"></p>
+          <h2 data-i18n-html="srv.t"></h2>
+          <div class="pets" id="pets"></div>
+          <div class="srv" id="srv"></div>
+          <p class="muted" data-i18n="srv.note"></p>
+        </div>
+      </section>
+
+      <section class="sec vacc" id="vacc">
+        <div class="wrap vacc-in">
+          <div>
+            <p class="over" data-i18n="vac.k"></p>
+            <h2 data-i18n-html="vac.t"></h2>
+            <p class="lead" data-i18n="vac.p"></p>
+            <div class="pets" id="petsVac"></div>
+            <label class="field"><span data-i18n="vac.born"></span><input type="date" id="born" /></label>
+          </div>
+          <ol class="timeline" id="timeline"></ol>
+        </div>
+      </section>
+
+      <section class="sec" id="team">
+        <div class="wrap">
+          <p class="over" data-i18n="team.k"></p>
+          <h2 data-i18n-html="team.t"></h2>
+          <div class="team" id="teamList"></div>
+        </div>
+      </section>
+
+      <section class="sec book-sec" id="book">
+        <div class="wrap book-in">
+          <figure class="book-ph"><img src="../../media/dosvet/cat.webp" alt="" loading="lazy" /></figure>
+          <form class="book" id="bookForm">
+            <p class="over" data-i18n="book.k"></p>
+            <h2 data-i18n-html="book.t"></h2>
+            <label class="field"><span data-i18n="book.srv"></span><select id="bSrv"></select></label>
+            <label class="field"><span data-i18n="book.doc"></span><select id="bDoc"></select></label>
+            <div class="days" id="days"></div>
+            <div class="slots" id="slots"></div>
+            <div class="two">
+              <input id="bPet" required data-i18n-ph="book.pet" />
+              <input id="bTel" required inputmode="tel" data-i18n-ph="book.tel" />
+            </div>
+            <button class="btn btn-main btn-big wide" type="submit" id="bGo" data-i18n="book.go"></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="wrap faq" id="faq"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo">DOS<small>vet clinic</small></p>
+      <p data-i18n="foot.addr"></p>
+      <p class="muted" data-i18n="foot.note"></p>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

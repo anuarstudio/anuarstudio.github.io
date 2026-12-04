@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>KILT — квартиры в Астане</title>
+    <meta name="description" content="Концепт сайта агентства недвижимости от Ануара: каталог квартир с фильтрами, избранное, ипотечный калькулятор и оценка квартиры." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KILT — квартиры в Астане" />
+    <meta property="og:description" content="Концепт сайта агентства недвижимости от Ануара: каталог квартир с фильтрами, избранное, ипотечный калькулятор и оценка квартиры." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/kilt-realty.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f5f1ea" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">KILT<small>real estate</small></a>
+      <nav class="links">
+        <a href="#catalog" data-i18n="nav.catalog"></a>
+        <a href="#mortgage" data-i18n="nav.mortgage"></a>
+        <a href="#sell" data-i18n="nav.sell"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <button class="fav-btn" type="button" id="favBtn" aria-label="favorites">♥ <b id="favN">0</b></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-img" src="../../media/kilt/building.webp" alt="" fetchpriority="high" />
+        <div class="hero-in">
+          <p class="over" data-i18n="hero.over"></p>
+          <h1 data-i18n-html="hero.t"></h1>
+          <form class="qs" id="qs">
+            <div class="seg" id="qsRooms"></div>
+            <select id="qsDist"></select>
+            <button class="btn btn-dark" type="submit" data-i18n="hero.find"></button>
+          </form>
+        </div>
+      </section>
+
+      <section class="sec" id="catalog">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="over" data-i18n="cat.k"></p>
+              <h2 data-i18n-html="cat.t"></h2>
+            </div>
+            <p class="count" id="count"></p>
+          </div>
+          <div class="filters">
+            <div class="seg" id="fRooms"></div>
+            <select id="fDist"></select>
+            <select id="fType"></select>
+            <label class="rng"><span data-i18n="cat.max"></span> <b id="fMaxV"></b><input type="range" id="fMax" min="20" max="120" step="5" value="120" /></label>
+            <select id="fSort"></select>
+          </div>
+          <div class="list" id="list"></div>
+        </div>
+      </section>
+
+      <section class="sec dark" id="mortgage">
+        <div class="wrap mort">
+          <div>
+            <p class="over" data-i18n="mort.k"></p>
+            <h2 data-i18n-html="mort.t"></h2>
+            <div class="seg" id="prog"></div>
+            <label class="rng"><span data-i18n="mort.price"></span> <b id="mPriceV"></b><input type="range" id="mPrice" min="15" max="120" step="1" value="35" /></label>
+            <label class="rng"><span data-i18n="mort.down"></span> <b id="mDownV"></b><input type="range" id="mDown" min="10" max="70" step="5" value="20" /></label>
+            <label class="rng"><span data-i18n="mort.term"></span> <b id="mTermV"></b><input type="range" id="mTerm" min="5" max="25" step="1" value="20" /></label>
+          </div>
+          <div class="mout" id="mOut"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="sell">
+        <div class="wrap sell">
+          <figure><img src="../../media/kilt/living.webp" alt="" loading="lazy" /></figure>
+          <form class="sell-f" id="sellF">
+            <p class="over" data-i18n="sell.k"></p>
+            <h2 data-i18n-html="sell.t"></h2>
+            <select id="sDist"></select>
+            <div class="two">
+              <input id="sArea" type="number" min="20" max="300" value="62" data-i18n-ph="sell.area" />
+              <select id="sState"></select>
+            </div>
+            <div class="est" id="est"></div>
+            <input id="sTel" required inputmode="tel" data-i18n-ph="sell.tel" />
+            <button class="btn btn-dark wide" type="submit" data-i18n="sell.go"></button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo">KILT</p>
+      <p data-i18n="foot.addr"></p>
+      <p class="muted" data-i18n="foot.note"></p>
+    </footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
