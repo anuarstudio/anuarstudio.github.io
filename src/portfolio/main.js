@@ -9,6 +9,8 @@ import { CITY_TEXTS } from './texts-city.js';
 import { createCity, isMobile, PLOTS, DISTRICTS, WORLD } from './city.js';
 import { splitLines, rollText, magnetic, createSound } from './extras.js';
 import { loadMedia, titleOf, descOf } from './media.js';
+import { guard } from '../../shared/guard.js';
+guard();
 
 // тексты города поверх основных
 const merge = (a, b) => {

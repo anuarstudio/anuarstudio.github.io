@@ -3,6 +3,8 @@ import './style.css';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { wa, CONTACT } from '../../shared/config.js';
+import { guard } from '../../shared/guard.js';
+guard();
 
 gsap.registerPlugin(ScrollTrigger);
 const link = wa(CONTACT.whatsapp, 'Здравствуйте! Посмотрел кейс ТӨБЕ Burger — хочу сайт для своего заведения.');

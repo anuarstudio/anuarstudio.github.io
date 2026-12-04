@@ -7,6 +7,8 @@ import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
 import { wa, CONTACT, PRICES, SERVICE_PRICES } from '../../shared/config.js';
 import { PROJECTS } from '../../shared/projects.js';
+import { guard } from '../../shared/guard.js';
+guard();
 import { FAMILIES, BRANDS } from '../../shared/levels.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -410,16 +412,25 @@ addEventListener('pointermove', (e) => {
   tmy = e.clientY / innerHeight - 0.5;
 }, { passive: true });
 const art = { me: $('.me'), f: $$('.float'), ring: $('.ring') };
-(function loop(now) {
+function loop(now) {
   requestAnimationFrame(loop);
   if (document.hidden) return;
-  const c = bgAt(scrollY + innerHeight * 0.5).map(Math.round);
-  const bg = `rgb(${c})`;
-  document.body.style.backgroundColor = bg;
-  const lum = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255;
-  document.body.style.setProperty('--fg', lum > 0.6 ? '#141414' : '#fffaf0');
-  document.body.style.setProperty('--bgc', bg);
-  nav.classList.toggle('solid', scrollY > 40);
+  // фон и --fg пишем только при смене: переменная в body каждый кадр пересчитывает стили всей страницы
+  const y = scrollY;
+  if (y !== loop.y) {
+    loop.y = y;
+    const c = bgAt(y + innerHeight * 0.5).map(Math.round);
+    const bg = `rgb(${c})`;
+    if (bg !== loop.bg) {
+      loop.bg = bg;
+      document.body.style.backgroundColor = bg;
+      document.body.style.setProperty('--bgc', bg);
+      const fg = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 > 0.6 ? '#141414' : '#fffaf0';
+      if (fg !== loop.fg) { loop.fg = fg; document.body.style.setProperty('--fg', fg); }
+    }
+    const solid = y > 40;
+    if (solid !== loop.solid) { loop.solid = solid; nav.classList.toggle('solid', solid); }
+  }
   if (scrollY < innerHeight * 1.2) {
     const t = now / 1000;
     if (mobile) { tmx = Math.sin(t * 0.5) * 0.25; tmy = Math.cos(t * 0.4) * 0.15; }
@@ -432,7 +443,8 @@ const art = { me: $('.me'), f: $$('.float'), ring: $('.ring') };
     });
     art.ring.style.transform = `rotate(${t * 12}deg)`;
   }
-})(performance.now());
+}
+loop(performance.now());
 
 function reveal() {
   $$('.sec-head > *, .card, .tier, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
@@ -447,6 +459,7 @@ function reveal() {
 function refresh() {
   ScrollTrigger.refresh();
   measure();
+  loop.y = -1;
 }
 
 i18n.on(() => {

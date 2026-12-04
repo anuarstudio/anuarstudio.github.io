@@ -498,3 +498,11 @@ section { position: relative; padding: clamp(90px, 13vh, 150px) clamp(16px, 5vw,
 @media (prefers-reduced-motion: reduce) {
   .ring, .float, .me { transform: none !important; }
 }
+
+/* телефоны: размытие под фиксированными плашками — самая дорогая отрисовка при прокрутке */
+@media (max-width: 900px), (pointer: coarse) {
+  .nav.solid, .marquee { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .nav.solid { background: rgba(7, 11, 29, 0.96); }
+  .marquee { background: rgb(7, 11, 29); }
+  .marquee div, .ring, .me, .float { will-change: transform; }
+}
