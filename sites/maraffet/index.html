@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Maraffet — прототип сайта</title>
+    <meta name="description" content="Прототип сайта для Maraffet от Ануара: как может выглядеть ваш сайт — услуги, цены и запись онлайн." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Maraffet — прототип сайта" />
+    <meta property="og:description" content="Прототип сайта для Maraffet от Ануара: как может выглядеть ваш сайт — услуги, цены и запись онлайн." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/maraffet.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f6f0e8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top">MARAFFET<small>beauty studio</small></a>
+      <nav class="links">
+        <a href="#spa" data-i18n="nav.spa"></a>
+        <a href="#price" data-i18n="nav.price"></a>
+        <a href="#team" data-i18n="nav.team"></a>
+        <a href="#where" data-i18n="nav.where"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <a class="btn btn-dark book-link" target="_blank" rel="noopener" data-i18n="nav.book"></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-img" src="../../media/maraffet/interior.webp" alt="" fetchpriority="high" />
+        <div class="hero-in">
+          <p class="over" data-i18n="hero.over"></p>
+          <h1 class="disp" data-i18n-html="hero.t"></h1>
+          <p class="lead" data-i18n="hero.p"></p>
+          <div class="ctas">
+            <a class="btn btn-dark btn-big book-link" target="_blank" rel="noopener" data-i18n="hero.cta"></a>
+            <a class="btn btn-line btn-big" href="#price" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+        <ul class="stats" id="stats"></ul>
+      </section>
+
+      <section class="promo" id="promo">
+        <div class="wrap">
+          <div class="promo-head">
+            <div>
+              <p class="over" data-i18n="promo.k"></p>
+              <h2 class="disp" data-i18n-html="promo.t"></h2>
+            </div>
+            <p class="left"><span data-i18n="promo.left"></span> <b id="daysLeft"></b></p>
+          </div>
+          <div class="deals" id="deals"></div>
+        </div>
+      </section>
+
+      <section class="sec spa" id="spa">
+        <div class="wrap spa-in">
+          <figure class="spa-ph rv"><img src="../../media/maraffet/headspa.webp" alt="" loading="lazy" /></figure>
+          <div class="rv">
+            <p class="over" data-i18n="spa.k"></p>
+            <h2 class="disp" data-i18n-html="spa.t"></h2>
+            <p class="lead" data-i18n="spa.p"></p>
+            <ul class="rituals" id="rituals"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="price">
+        <div class="wrap">
+          <p class="over" data-i18n="price.k"></p>
+          <h2 class="disp" data-i18n-html="price.t"></h2>
+          <p class="lead" data-i18n="price.p"></p>
+          <div class="tools">
+            <div class="tabs" id="tabs" role="tablist"></div>
+            <label class="search"><input id="q" type="search" data-i18n-ph="price.ph" /></label>
+          </div>
+          <div class="price-grid">
+            <figure class="cat-ph"><img id="catImg" src="../../media/maraffet/blonde.webp" alt="" loading="lazy" /><figcaption id="catCap"></figcaption></figure>
+            <ul class="plist" id="plist"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec dark" id="team">
+        <div class="wrap">
+          <p class="over" data-i18n="team.k"></p>
+          <h2 class="disp" data-i18n-html="team.t"></h2>
+          <div class="team" id="teamList"></div>
+          <p class="note" data-i18n="team.note"></p>
+        </div>
+      </section>
+
+      <section class="gal" aria-label="gallery">
+        <div class="gal-track" id="gal"></div>
+      </section>
+
+      <section class="sec" id="where">
+        <div class="wrap">
+          <p class="over" data-i18n="where.k"></p>
+          <h2 class="disp" data-i18n-html="where.t"></h2>
+          <div class="branches" id="branches"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo">MARAFFET<small>beauty studio</small></p>
+      <p><a href="https://www.instagram.com/maraffet_beautystudio/" target="_blank" rel="noopener">Instagram @maraffet_beautystudio</a></p>
+      <p class="muted" data-i18n="foot"></p>
+    </footer>
+
+    <div class="visit" id="visit" hidden>
+      <div class="visit-l">
+        <b id="vCount"></b>
+        <span id="vSum"></span>
+      </div>
+      <button class="btn btn-line-l" type="button" id="vOpen" data-i18n="visit.open"></button>
+      <a class="btn btn-cream book-link" target="_blank" rel="noopener" data-i18n="visit.book"></a>
+    </div>
+    <dialog class="sheet" id="sheet">
+      <h3 data-i18n="visit.title"></h3>
+      <ul id="vList"></ul>
+      <div class="sheet-sum"><span data-i18n="visit.total"></span><b id="vTotal"></b></div>
+      <p class="muted" data-i18n="visit.hint"></p>
+      <div class="sheet-btns">
+        <button class="btn btn-line" type="button" id="vCopy" data-i18n="visit.copy"></button>
+        <a class="btn btn-dark book-link" target="_blank" rel="noopener" data-i18n="visit.book"></a>
+      </div>
+      <button class="x" type="button" id="vClose" aria-label="close">×</button>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

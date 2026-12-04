@@ -57,6 +57,23 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'maraffet',
+    tier: 'business',
+    shot: 'media/works/maraffet.webp',
+    path: 'sites/maraffet/',
+    brand: 'Maraffet',
+    ig: 'maraffet_beautystudio',
+    followers: '10.9K',
+    color: '#a67c52',
+    public: false,
+    niche: { ru: 'Салон красоты', kz: 'Сұлулық салоны', en: 'Beauty salon' },
+    desc: {
+      ru: 'Два филиала, прайс на 70 услуг с поиском, акции месяца, SPA-ритуалы и «соберите визит» с суммой и временем.',
+      kz: 'Екі филиал, іздеуі бар 70 қызмет прайсы, ай акциялары, SPA-рәсімдер және сомасы мен уақыты бар «сапар жинау».',
+      en: 'Two salons, a searchable price list of 70 services, monthly offers, spa rituals and a visit builder with total and time.',
+    },
+  },
+  {
     id: 'wow',
     tier: 'business',
     shot: 'media/works/wowland.webp',
