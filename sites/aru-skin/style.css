@@ -141,6 +141,6 @@ h2 { font-size: clamp(34px, 5vw, 60px); margin-bottom: 26px; }
 .chk input { width: 18px; height: 18px; accent-color: var(--ink); }
 .sum { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin: 6px 0; font-size: 14px; }
 .sum .tot { font-size: 20px; font-weight: 700; }
-.toast { position: fixed; z-index: 130; left: 50%; bottom: 70px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; opacity: 0; transition: 0.3s; pointer-events: none; }
+.toast { position: fixed; z-index: 130; left: 50%; bottom: 104px; transform: translate(-50%, 20px); background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 700; opacity: 0; transition: 0.3s; pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .badge { animation: none; } }

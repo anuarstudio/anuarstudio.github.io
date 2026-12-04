@@ -103,3 +103,7 @@ button {
     transition: none;
   }
 }
+
+/* персональная ссылка ?for= — длинное название лида не ломает шапку */
+.logo-lead { max-width: min(52vw, 420px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav .logo-lead { font-size: min(1em, 6vw); }

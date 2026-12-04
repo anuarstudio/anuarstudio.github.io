@@ -109,7 +109,7 @@ h2 { font-size: clamp(32px, 4.6vw, 56px); }
 .foot { text-align: center; padding: 50px 20px 100px; border-top: 1px solid var(--line); }
 .foot .logo { justify-content: center; font-size: 30px; margin-bottom: 8px; }
 .foot p { margin: 4px 0; }
-.toast { position: fixed; z-index: 130; left: 50%; bottom: 70px; transform: translate(-50%, 20px); background: var(--deep); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; opacity: 0; transition: 0.3s; pointer-events: none; }
+.toast { position: fixed; z-index: 130; left: 50%; bottom: 104px; transform: translate(-50%, 20px); background: var(--deep); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; opacity: 0; transition: 0.3s; pointer-events: none; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .hero-img { animation: none; } }
 .hero h1 em { color: #f0d39c; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
