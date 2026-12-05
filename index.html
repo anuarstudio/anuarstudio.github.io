@@ -59,6 +59,32 @@
         <div class="marquee" aria-hidden="true"><div id="niches"></div></div>
       </section>
 
+      <!-- подбор сайта под нишу -->
+      <section class="pick" id="pick" data-bg="#080d22">
+        <div class="sec-head">
+          <div>
+            <p class="kicker" data-i18n="pick.k"></p>
+            <h2 class="h2" data-i18n-html="pick.h"></h2>
+          </div>
+          <p class="sub" data-i18n="pick.sub"></p>
+        </div>
+        <div class="pick-box">
+          <div class="pick-form">
+            <p class="lbl" data-i18n="pick.step1"></p>
+            <div class="pick-niches" id="pickNiches" role="radiogroup"></div>
+            <label class="lbl" for="pickName" data-i18n="pick.step2"></label>
+            <input class="pick-name" id="pickName" type="text" maxlength="40" autocomplete="organization" data-i18n-ph="pick.ph" />
+            <a class="btn btn-big mag pick-go" id="pickGo"></a>
+            <p class="pick-note" data-i18n-html="pick.none"></p>
+          </div>
+          <a class="pick-prev" id="pickPrev" aria-hidden="true" tabindex="-1">
+            <span class="pick-bar"><i></i><i></i><i></i><b id="pickUrl"></b></span>
+            <img id="pickImg" alt="" loading="lazy" />
+            <span class="pick-tag" id="pickTag"></span>
+          </a>
+        </div>
+      </section>
+
       <!-- работы -->
       <section class="works" id="works" data-bg="#080d22">
         <div class="sec-head">

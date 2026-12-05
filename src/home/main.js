@@ -30,6 +30,14 @@ const T = {
       free: 'Прототип<br><b>бесплатно</b>',
       ring: 'БЕСПЛАТНЫЙ ПРОТОТИП · САЙТЫ · ВИДЕО · БОТЫ · ',
     },
+    pick: {
+      k: '17 готовых решений для ниш',
+      h: 'Сайт <em>под ваш бизнес</em> — за 10 секунд',
+      sub: 'Выберите нишу и впишите название: откроется готовый концепт уже с вашим именем. Прототип с вашими ценами и фото соберу бесплатно.',
+      step1: '1 · Ваша ниша', step2: '2 · Название бизнеса', ph: 'Например, Aru Beauty',
+      go: 'Открыть мой сайт', choose: 'Сначала выберите нишу', you: 'Ваш бизнес',
+      none: 'Нет вашей ниши? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — соберу прототип под вас.',
+    },
     works: { h: 'Работы', sub: 'Концепты открыты всем. Прототипы для реальных бизнесов — без названий, пока владелец не разрешил.', all: 'Все', open: 'Открыть сайт', case: 'Кейс', hidden: 'Название скрыто', ask: 'Покажу в WhatsApp', concept: 'Концепт', city: 'Все работы — в 3D-городе', cityT: 'Кварталы сайтов, видео, бренда и ботов. Можно погулять.', cityGo: 'Открыть город' },
     tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
     tiers: {
@@ -86,6 +94,14 @@ const T = {
       free: 'Прототип<br><b>тегін</b>',
       ring: 'ТЕГІН ПРОТОТИП · САЙТТАР · ВИДЕО · БОТТАР · ',
     },
+    pick: {
+      k: 'Салаларға арналған 17 дайын шешім',
+      h: 'Сайт <em>сіздің бизнесіңізге</em> — 10 секундта',
+      sub: 'Салаңызды таңдап, атауын жазыңыз: дайын концепт бірден сіздің атыңызбен ашылады. Бағаларыңыз бен фотоларыңызбен прототипті тегін жинаймын.',
+      step1: '1 · Салаңыз', step2: '2 · Бизнес атауы', ph: 'Мысалы, Aru Beauty',
+      go: 'Менің сайтымды ашу', choose: 'Алдымен саланы таңдаңыз', you: 'Сіздің бизнесіңіз',
+      none: 'Салаңыз жоқ па? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — сізге арнап прототип жинаймын.',
+    },
     works: { h: 'Жұмыстар', sub: 'Концепттер бәріне ашық. Нақты бизнеске арналған прототиптер — иесі рұқсат бергенше атаусыз.', all: 'Барлығы', open: 'Сайтты ашу', case: 'Кейс', hidden: 'Атауы жасырын', ask: 'WhatsApp-та көрсетемін', concept: 'Концепт', city: 'Барлық жұмыс — 3D-қалада', cityT: 'Сайт, видео, бренд және бот орамдары. Серуендеуге болады.', cityGo: 'Қаланы ашу' },
     tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
     tiers: {
@@ -141,6 +157,14 @@ const T = {
       cta2: 'Message on WhatsApp',
       free: 'Prototype<br><b>for free</b>',
       ring: 'FREE PROTOTYPE · WEBSITES · VIDEO · BOTS · ',
+    },
+    pick: {
+      k: '17 ready-made solutions by niche',
+      h: 'A site <em>for your business</em> in 10 seconds',
+      sub: 'Pick your niche and type your business name: a ready concept opens with your name already in it. I’ll build a prototype with your prices and photos for free.',
+      step1: '1 · Your niche', step2: '2 · Business name', ph: 'e.g. Aru Beauty',
+      go: 'Open my site', choose: 'Pick a niche first', you: 'Your business',
+      none: 'Don’t see your niche? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll build a prototype for you.',
     },
     works: { h: 'Work', sub: 'Concepts are open to everyone. Prototypes for real businesses stay unnamed until the owner agrees.', all: 'All', open: 'Open site', case: 'Case study', hidden: 'Name hidden', ask: 'I’ll show it on WhatsApp', concept: 'Concept', city: 'All the work — in the 3D city', cityT: 'Districts for sites, video, branding and bots. Take a walk.', cityGo: 'Open the city' },
     tier: { start: 'Start', business: 'Business', premium: 'Premium' },
@@ -407,7 +431,7 @@ gsap.ticker.add((x) => lenis.raf(x * 1000));
 gsap.ticker.lagSmoothing(0);
 $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const id = a.getAttribute('href');
-  if (id.length < 2) return;
+  if (!id || id.length < 2 || id[0] !== '#') return;
   e.preventDefault();
   lenis.scrollTo(id === '#top' ? 0 : id, { offset: -60, duration: 1.3 });
 }));
@@ -454,7 +478,7 @@ function loop(now) {
 loop(performance.now());
 
 function reveal() {
-  $$('.sec-head > *, .card, .tier, .terms, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
+  $$('.sec-head > *, .pick-form, .pick-prev, .card, .tier, .terms, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
     gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
   });
   gsap.from('.h1', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.1 });
@@ -469,7 +493,75 @@ function refresh() {
   loop.y = -1;
 }
 
+// ===== подбор сайта под нишу: ниша + название → концепт с ?for= =====
+const PICK = [
+  ['arai-business', 'Салон красоты', 'Сұлулық салоны', 'Beauty salon'],
+  ['kezek-business', 'Барбершоп', 'Барбершоп', 'Barbershop'],
+  ['ulybka-business', 'Стоматология', 'Стоматология', 'Dental clinic'],
+  ['gul-business', 'Цветы', 'Гүлдер', 'Flowers'],
+  ['utro-business', 'Кофейня, пекарня', 'Кофехана, наубайхана', 'Coffee & bakery'],
+  ['sila-business', 'Фитнес', 'Фитнес', 'Fitness'],
+  ['blesk-business', 'Детейлинг, автосервис', 'Детейлинг, автосервис', 'Detailing & car service'],
+  ['bilim-business', 'Курсы, детский центр', 'Курстар, балалар орталығы', 'Courses & kids centre'],
+  ['komir-grill', 'Шашлык, доставка', 'Шашлық, жеткізу', 'Grill & delivery'],
+  ['tobe-business', 'Бургерная, фастфуд', 'Бургерхана, фастфуд', 'Burgers & fast food'],
+  ['sheber-business', 'Ремонт квартир', 'Пәтер жөндеу', 'Renovation'],
+  ['jel-business', 'Одежда', 'Киім', 'Clothing'],
+  ['dos-vet', 'Ветклиника', 'Ветклиника', 'Vet clinic'],
+  ['rul-auto', 'Автошкола', 'Автомектеп', 'Driving school'],
+  ['kilt-realty', 'Недвижимость', 'Жылжымайтын мүлік', 'Real estate'],
+  ['aru-skin', 'Магазин косметики', 'Косметика дүкені', 'Cosmetics shop'],
+  ['fix-point', 'Ремонт телефонов', 'Телефон жөндеу', 'Phone repair'],
+];
+let pickSlug = '';
+const pickClean = () => $('#pickName').value.replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+function pickUpdate() {
+  const t = tt();
+  const name = pickClean();
+  const go = $('#pickGo');
+  const prev = $('#pickPrev');
+  if (!pickSlug) {
+    go.textContent = t.pick.choose;
+    go.classList.add('off');
+    go.removeAttribute('href');
+    prev.classList.add('empty');
+    prev.removeAttribute('href');
+    $('#pickUrl').textContent = 'anuarstudio.vercel.app';
+    $('#pickTag').textContent = name || t.pick.you;
+    return;
+  }
+  const q = new URLSearchParams();
+  if (name) q.set('for', name);
+  if (L() !== 'ru') q.set('lang', L());
+  const href = `./sites/${pickSlug}/${q.toString() ? '?' + q.toString().replace(/\+/g, '%20') : ''}`;
+  go.textContent = t.pick.go + ' →';
+  go.classList.remove('off');
+  go.href = href;
+  prev.href = href;
+  prev.classList.remove('empty');
+  const img = $('#pickImg');
+  const src = `./media/works/${pickSlug}.webp`;
+  if (!img.src.endsWith(src.slice(1))) img.src = src;
+  $('#pickUrl').textContent = `anuarstudio.vercel.app/sites/${pickSlug}/`;
+  $('#pickTag').textContent = name || t.pick.you;
+}
+function renderPick() {
+  const li = { ru: 1, kz: 2, en: 3 }[L()];
+  $('#pickNiches').innerHTML = PICK.map(([s, ...n]) => `<button type="button" role="radio" aria-checked="${s === pickSlug}" class="${s === pickSlug ? 'on' : ''}" data-s="${s}">${n[li - 1]}</button>`).join('');
+  pickUpdate();
+}
+$('#pickNiches').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  pickSlug = b.dataset.s;
+  $$('#pickNiches button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
+  pickUpdate();
+});
+$('#pickName').addEventListener('input', pickUpdate);
+$('#pickName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && pickSlug) location.href = $('#pickGo').href; });
+
 i18n.on(() => {
+  renderPick();
   renderWorks();
   renderTiers();
   renderEdit();

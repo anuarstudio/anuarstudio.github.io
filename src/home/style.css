@@ -318,6 +318,87 @@ section { position: relative; padding: clamp(90px, 13vh, 150px) clamp(16px, 5vw,
 .city-art i:nth-child(3n) { height: 88%; background: linear-gradient(#ff3046 0 4%, #121a38 4%); }
 .city-art i:nth-child(4n) { height: 56%; }
 
+/* ---------- подбор сайта под нишу ---------- */
+.pick .kicker { margin: 0 0 18px; color: var(--red); }
+.pick-box { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px; align-items: stretch; }
+.pick-form { display: flex; flex-direction: column; gap: 14px; padding: 28px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); min-width: 0; }
+.pick-form .lbl { margin: 6px 0 0; display: block; }
+.pick-niches { display: flex; flex-wrap: wrap; gap: 8px; }
+.pick-niches button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 9px 14px;
+  font: 500 14px/1.1 var(--disp);
+  color: var(--ink);
+  background: rgba(7, 11, 29, 0.6);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+.pick-niches button:hover { border-color: var(--blue); }
+.pick-niches button.on { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 8px 30px -10px var(--red); }
+.pick-niches button:focus-visible, .pick-name:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.pick-name {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(7, 11, 29, 0.7);
+  color: var(--ink);
+  font: 500 17px var(--disp);
+}
+.pick-name::placeholder { color: var(--mute); opacity: 0.7; }
+.pick-go { margin-top: 8px; text-align: center; justify-content: center; }
+.pick-go.off { background: var(--card); border-color: var(--line); color: var(--mute); box-shadow: none; pointer-events: none; }
+.pick-note { margin: 4px 0 0; font-size: 14px; color: var(--mute); }
+.pick-note a { color: var(--ink); }
+.pick-prev {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b1130;
+  text-decoration: none;
+  color: var(--ink);
+  min-height: 320px;
+  box-shadow: 0 40px 100px -50px var(--blue);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+.pick-prev:not(.empty):hover { transform: translateY(-4px); box-shadow: 0 40px 100px -40px var(--red); }
+.pick-bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: rgba(7, 11, 29, 0.9); }
+.pick-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.pick-bar b { margin-left: 8px; font: 500 12px var(--mono); color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pick-prev img { flex: 1; width: 100%; min-height: 0; object-fit: cover; object-position: top; }
+.pick-prev.empty img { display: none; }
+.pick-prev.empty::after {
+  content: '';
+  flex: 1;
+  background: repeating-linear-gradient(90deg, transparent 0 46px, rgba(140, 160, 255, 0.07) 46px 47px), repeating-linear-gradient(0deg, transparent 0 46px, rgba(140, 160, 255, 0.07) 46px 47px);
+}
+.pick-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  max-width: calc(100% - 36px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(7, 11, 29, 0.85);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+  font: 700 20px/1.1 var(--disp);
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .pick-box { grid-template-columns: 1fr; }
+  .pick-form { padding: 20px; }
+  .pick-prev { min-height: 0; aspect-ratio: 16 / 11; }
+  .pick-niches button { padding: 8px 12px; font-size: 13px; }
+}
+
 /* ---------- уровни ---------- */
 .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
 .tier {
