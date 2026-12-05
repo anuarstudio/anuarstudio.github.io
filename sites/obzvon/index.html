@@ -6,6 +6,13 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ff4d3d">
 <title>Обзвон</title>
+<link rel="manifest" href="/sites/obzvon/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/sites/obzvon/icon-192.png">
+<link rel="apple-touch-icon" href="/sites/obzvon/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Обзвон">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -40,6 +47,7 @@ h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .b{border-radius:14px;padding:14px 8px;font-weight:700;font-size:15px;background:var(--bg);border:1px solid var(--line)}
 .b.call{grid-column:1/-1;background:var(--hot);color:#fff;border-color:var(--hot);font-size:19px;padding:17px}
 .b.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.inst{display:block;width:100%;background:var(--card)!important;border:1.5px dashed var(--hot)!important;color:var(--hot);margin:12px 0 0;padding:12px!important}
 .skip{display:block;margin:12px auto 0;color:var(--mut);font-size:14px;padding:8px}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .res .b{padding:16px 8px}
@@ -97,6 +105,11 @@ const isToday = t => t && dkey(new Date(+t)) === today();
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); };
 
 let me = ls.get("me") || "", pin = ls.get("pin") || "", leads = ls.get("cache") || [], mode = ls.get("mode") || "flow", flt = "todo", pending = ls.get("queue") || [], lastSync = 0, skipped = [];
+
+/* ---------- приложение на телефон ---------- */
+let deferred = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const installBtn = () => standalone() ? "" : `<button class="b inst" id="inst">Установить как приложение на телефон</button>`;
 
 /* ---------- данные ---------- */
 const demoLeads = () => [
@@ -164,6 +177,7 @@ function render() {
     <div class="sync">${lastSync ? "Обновлено " + new Date(lastSync).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}) : "Нет связи, показываю сохранённое"}${pending.length ? " · не отправлено: " + pending.length : ""}</div>
   </div></header>
   <div class="wrap">
+    ${installBtn()}
     <div class="seg"><button data-m="flow" aria-pressed="${mode === "flow"}">Звонить подряд</button><button data-m="list" aria-pressed="${mode === "list"}">Список</button><button data-m="cheat" aria-pressed="${mode === "cheat"}">Шпаргалка</button></div>
     <div id="main"></div>
   </div>`;
@@ -174,6 +188,7 @@ function renderLogin() {
   <div class="who3">${PEOPLE.map(p => `<button data-me="${esc(p.n)}" aria-pressed="${me === p.n}">${esc(p.n)}<small>${esc(p.c)}</small></button>`).join("")}</div>
   ${DEMO ? "" : `<label class="meta" for="pin">Код команды</label><input id="pin" inputmode="numeric" autocomplete="off" placeholder="Код от Ануара">`}
   <button class="b call" id="go" style="width:100%;margin-top:14px">Начать</button>
+  <div style="margin-top:10px">${installBtn()}</div>
   <p class="note">Вход запоминается на этом телефоне.</p></div>`;
 }
 function leadHead(l) {
@@ -301,17 +316,33 @@ function yesSheet(id) {
 
 /* ---------- события ---------- */
 let callStart = 0, callId = "";
+const autoCalled = {};
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a,[data-open]"); if (!t) return;
   const d = t.dataset, sid = $("#sheetIn").dataset.id;
   if (d.me) { me = d.me; ls.set("me", me); document.querySelectorAll("[data-me]").forEach(b => b.setAttribute("aria-pressed", b.dataset.me === me)); return; }
   if (t.id === "go") { const p = $("#pin"); if (!me) return toast("Выбери себя"); if (p) { if (!p.value.trim()) return toast("Введи код команды"); pin = p.value.trim(); ls.set("pin", pin); } render(); load(); return; }
+  if (t.id === "inst") {
+    if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; render(); }); return; }
+    const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    openSheet(`<h3>Установить «Обзвон»</h3><div class="row">${ios
+      ? `<p>1. Открой эту страницу в <b>Safari</b>.</p><p>2. Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу экрана).</p><p>3. Выбери <b>«На экран Домой»</b> и нажми <b>«Добавить»</b>.</p>`
+      : `<p>1. Открой эту страницу в <b>Chrome</b>.</p><p>2. Нажми <b>⋮</b> справа вверху.</p><p>3. Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</p>`}
+      <p class="meta">На главном экране появится красная иконка «Обзвон», открывается как обычное приложение.</p></div><button class="skip" data-close>Понятно</button>`);
+    return;
+  }
   if (t.id === "out") { me = ""; ls.set("me", ""); render(); return; }
   if (d.m) { mode = d.m; ls.set("mode", mode); render(); return; }
   if (d.f) { flt = d.f; renderList(); return; }
   if (d.skip) { skipped.push(d.skip); renderFlow(); return; }
   if (t.id === "unskip") { skipped = []; renderFlow(); return; }
-  if (d.call) { callId = d.call; callStart = Date.now(); return; }
+  if (d.call) {
+    callId = d.call; callStart = Date.now();
+    /* звонок записывается сразу при наборе: попытка +1, статус «Не взяли», пока не выбран итог */
+    const l = leads.find(x => x.id === d.call);
+    if (l) { autoCalled[l.id] = true; const p = {attempts: (l.attempts || 0) + 1}; if (st(l) === "new" || st(l) === "noanswer") p.status = "noanswer"; save(l.id, p); }
+    return;
+  }
   if (d.result) { resultSheet(d.result); return; }
   if (d.open) { const l = leads.find(x => x.id === d.open); openSheet(`<div class="big">${leadHead(l)}</div>${actions(l)}<button class="skip" data-close>Закрыть</button>`); return; }
   if (d.close !== undefined) { closeSheet(); return; }
@@ -321,7 +352,8 @@ document.addEventListener("click", e => {
     if (d.set === "later") return laterSheet(sid);
     if (d.set === "yes") return yesSheet(sid);
     const patch = {status: d.set, note};
-    if (d.set === "noanswer") patch.attempts = (l.attempts || 0) + 1;
+    if (d.set === "noanswer" && !autoCalled[sid]) patch.attempts = (l.attempts || 0) + 1;
+    delete autoCalled[sid];
     closeSheet(); save(sid, patch); return;
   }
   if (d.day) {
@@ -347,6 +379,9 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => { if (document.visibilityState === "visible" && !$("#sheet").classList.contains("on")) load(); }, 20000);
 addEventListener("online", load);
 
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; render(); });
+addEventListener("appinstalled", () => { deferred = null; toast("Приложение установлено"); render(); });
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sites/obzvon/sw.js", {scope: "/sites/obzvon/"}).catch(() => {});
 render(); load();
 }
 </script>
