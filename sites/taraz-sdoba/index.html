@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Тараз Сдоба — прототип сайта</title>
+    <meta name="description" content="Прототип сайта для пекарни «Тараз Сдоба» от Ануара: каталог, заказ в WhatsApp и заявка для магазинов." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Тараз Сдоба — прототип сайта" />
+    <meta property="og:description" content="Прототип сайта для пекарни «Тараз Сдоба» от Ануара: каталог, заказ в WhatsApp и заявка для магазинов." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/taraz/hero.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#c8161d" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="nav">
+      <a class="logo" href="#top"><span class="seal">ТС</span><span>ТАРАЗ СДОБА<small data-i18n="nav.sub"></small></span></a>
+      <nav class="links">
+        <a href="#catalog" data-i18n="nav.catalog"></a>
+        <a href="#opt" data-i18n="nav.opt"></a>
+        <a href="#about" data-i18n="nav.about"></a>
+        <a href="#where" data-i18n="nav.where"></a>
+      </nav>
+      <div class="nav-r">
+        <div data-lang-switch></div>
+        <button class="cart-btn" type="button" id="cartBtn" aria-label="cart"><span aria-hidden="true">🧺</span><b id="cartN">0</b></button>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-img" src="../../media/taraz/hero.webp" alt="" fetchpriority="high" />
+        <div class="hero-in">
+          <p class="over" data-i18n="hero.over"></p>
+          <h1 class="disp" data-i18n-html="hero.t"></h1>
+          <p class="lead" data-i18n="hero.p"></p>
+          <div class="ctas">
+            <a class="btn btn-red btn-big" href="#catalog" data-i18n="hero.cta"></a>
+            <a class="btn btn-gold btn-big" href="#opt" data-i18n="hero.cta2"></a>
+          </div>
+        </div>
+        <ul class="stats" id="stats"></ul>
+      </section>
+
+      <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+      <section class="sec" id="catalog">
+        <div class="wrap">
+          <p class="over" data-i18n="cat.k"></p>
+          <h2 class="disp" data-i18n-html="cat.t"></h2>
+          <p class="lead" data-i18n="cat.p"></p>
+          <div class="tabs" id="tabs" role="tablist"></div>
+          <div class="grid" id="grid"></div>
+          <p class="note" data-i18n="cat.note"></p>
+        </div>
+      </section>
+
+      <section class="sec opt" id="opt">
+        <div class="wrap opt-in">
+          <div>
+            <p class="over" data-i18n="opt.k"></p>
+            <h2 class="disp" data-i18n-html="opt.t"></h2>
+            <p class="lead" data-i18n="opt.p"></p>
+            <ul class="pluses" id="pluses"></ul>
+            <figure class="opt-ph"><img src="../../media/taraz/shelves.webp" alt="" loading="lazy" /><figcaption data-i18n="opt.cap"></figcaption></figure>
+          </div>
+          <form class="form" id="optForm" novalidate>
+            <h3 data-i18n="opt.form"></h3>
+            <label><span data-i18n="opt.shop"></span><input name="shop" required data-i18n-ph="opt.shopPh" /></label>
+            <div class="row2">
+              <label><span data-i18n="opt.city"></span><input name="city" data-i18n-ph="opt.cityPh" /></label>
+              <label><span data-i18n="opt.name"></span><input name="name" required data-i18n-ph="opt.namePh" /></label>
+            </div>
+            <label><span data-i18n="opt.phone"></span><input name="phone" type="tel" inputmode="tel" required placeholder="+7 7__ ___ __ __" /></label>
+            <fieldset><legend data-i18n="opt.what"></legend><div class="chips" id="optCats"></div></fieldset>
+            <label><span data-i18n="opt.freq"></span><select name="freq" id="optFreq"></select></label>
+            <label><span data-i18n="opt.comment"></span><textarea name="comment" rows="2" data-i18n-ph="opt.commentPh"></textarea></label>
+            <button class="btn btn-red btn-big" type="submit" data-i18n="opt.send"></button>
+            <p class="muted" data-i18n="opt.hint"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="sec" id="about">
+        <div class="wrap about">
+          <div class="about-ph">
+            <img src="../../media/taraz/baker.webp" alt="" loading="lazy" />
+            <img src="../../media/taraz/oven.webp" alt="" loading="lazy" />
+            <img src="../../media/taraz/team.webp" alt="" loading="lazy" />
+          </div>
+          <div>
+            <p class="over" data-i18n="about.k"></p>
+            <h2 class="disp" data-i18n-html="about.t"></h2>
+            <p class="lead" data-i18n="about.p"></p>
+            <div class="award">
+              <b>№1</b>
+              <p data-i18n-html="about.award"></p>
+            </div>
+            <ul class="facts" id="facts"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="gal" aria-label="gallery"><div class="gal-track" id="gal"></div></section>
+
+      <section class="sec" id="where">
+        <div class="wrap">
+          <p class="over" data-i18n="where.k"></p>
+          <h2 class="disp" data-i18n-html="where.t"></h2>
+          <div class="shops" id="shops"></div>
+          <div class="contact">
+            <a class="btn btn-red btn-big" id="waLink" target="_blank" rel="noopener" data-i18n="where.wa"></a>
+            <a class="btn btn-line btn-big" href="tel:+77059131783">+7 705 913 17 83</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo"><span class="seal">ТС</span><span>ТАРАЗ СДОБА</span></p>
+      <p><a href="https://www.instagram.com/taraz_sdoba/" target="_blank" rel="noopener">Instagram @taraz_sdoba</a></p>
+      <p class="muted" data-i18n="foot"></p>
+    </footer>
+
+    <div class="bar" id="bar" hidden>
+      <div class="bar-l"><b id="bCount"></b><span id="bSum"></span></div>
+      <button class="btn btn-gold" type="button" id="bOpen" data-i18n="cart.open"></button>
+    </div>
+
+    <dialog class="sheet" id="sheet">
+      <h3 data-i18n="cart.h"></h3>
+      <ul class="clist" id="cList"></ul>
+      <div class="sum"><span data-i18n="cart.total"></span><b id="cTotal"></b></div>
+      <p class="muted" id="cAsk" data-i18n="cart.ask"></p>
+      <label><span data-i18n="cart.pick"></span><select id="cShop"></select></label>
+      <div class="row2">
+        <label><span data-i18n="cart.when"></span><input id="cWhen" data-i18n-ph="cart.whenPh" /></label>
+        <label><span data-i18n="cart.name"></span><input id="cName" data-i18n-ph="cart.namePh" /></label>
+      </div>
+      <button class="btn btn-red btn-big" type="button" id="cSend" data-i18n="cart.send"></button>
+      <button class="x" type="button" id="cClose" aria-label="close">×</button>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
