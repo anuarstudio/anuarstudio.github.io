@@ -27,8 +27,8 @@ h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .tm b{display:block;font-size:15px}.tm.me{background:#fff;color:#121316}
 .bar{height:5px;border-radius:3px;background:rgba(0,0,0,.15);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
 .tm.me .bar i{background:var(--hot)}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}
-.seg button{padding:11px;border-radius:10px;font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}
+.seg button{padding:11px 4px;font-size:15px;border-radius:10px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
 .big h2{font-size:clamp(24px,6vw,30px);line-height:1.1;margin:0 0 4px}
@@ -46,6 +46,10 @@ h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--bg);border:1px solid var(--line);margin-left:6px;vertical-align:2px}
 .badge.yes,.badge.deal{background:var(--ok);color:#fff;border-color:var(--ok)}.badge.later{background:var(--warn);color:#fff;border-color:var(--warn)}.badge.no{opacity:.6}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chh{font-size:20px;margin:18px 4px 8px;scroll-margin-top:12px}
+.qa{padding:0}.qa summary{cursor:pointer;font-weight:700;padding:15px 16px;list-style-position:inside}.qa p{margin:0;padding:0 16px 16px}
+.cheat p{margin:8px 0}
+a.chip{color:inherit;text-decoration:none}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:14px;background:var(--card)}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px}
@@ -160,10 +164,10 @@ function render() {
     <div class="sync">${lastSync ? "Обновлено " + new Date(lastSync).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}) : "Нет связи, показываю сохранённое"}${pending.length ? " · не отправлено: " + pending.length : ""}</div>
   </div></header>
   <div class="wrap">
-    <div class="seg"><button data-m="flow" aria-pressed="${mode === "flow"}">Звонить подряд</button><button data-m="list" aria-pressed="${mode === "list"}">Весь список</button></div>
+    <div class="seg"><button data-m="flow" aria-pressed="${mode === "flow"}">Звонить подряд</button><button data-m="list" aria-pressed="${mode === "list"}">Список</button><button data-m="cheat" aria-pressed="${mode === "cheat"}">Шпаргалка</button></div>
     <div id="main"></div>
   </div>`;
-  mode === "flow" ? renderFlow() : renderList();
+  mode === "flow" ? renderFlow() : mode === "cheat" ? renderCheat() : renderList();
 }
 function renderLogin() {
   $("#app").innerHTML = `<div class="wrap login"><h1>Обзвон</h1><p class="meta">Кто звонит с этого телефона?</p>
@@ -193,14 +197,65 @@ function renderFlow() {
   if (!l) { $("#main").innerHTML = `<div class="card empty"><b>На сегодня всё.</b><br>Обзвонено ${stats(me).done} из ${stats(me).all}. Перезвоны появятся здесь в свой день.${skipped.length ? `<br><button class="skip" id="unskip">Вернуть пропущенных (${skipped.length})</button>` : ""}</div>`; return; }
   $("#main").innerHTML = `<div class="meta" style="margin:0 4px 8px">В очереди: ${q.length}</div>
   <div class="card big">${leadHead(l)}${actions(l)}<button class="skip" data-skip="${esc(l.id)}">Пропустить пока</button></div>
-  <details class="card"><summary><b>Шпаргалка</b></summary>
-    <p><b>Начало.</b> Здравствуйте, меня зовут ${esc(me)}. Я работаю с Ануаром, он делает сайты для бизнеса. Удобно минуту поговорить?</p>
-    <p><b>Зацепка.</b> Скажи то, что в розовом блоке, и спроси: «А клиенты к вам сейчас в основном откуда приходят?»</p>
-    <p><b>Предложение.</b> Ануар бесплатно соберёт прототип сайта под вас, с вашими услугами, ценами и записью в WhatsApp. Понравится — обсудите запуск, нет — ничего не должны.</p>
-    <p><b>Закрытие.</b> Куда удобнее скинуть прототип? На этот номер в WhatsApp?</p>
-    <p><b>Цена.</b> Сайт-визитка от 50 000 ₸, точно скажет Ануар. Скидок и топ Google не обещаем.</p>
-    <p class="meta">Портфолио: anuarstudio.vercel.app · Ануар: +7 778 009 50 29</p>
-  </details>`;
+  <div class="card cheat"><b>Говори так</b>${cheatShort(l)}<button class="b" data-m="cheat" style="width:100%;margin-top:12px">Вся шпаргалка: возражения и ответы</button></div>`;
+}
+/* ---------- шпаргалка ---------- */
+const fill = (t, l) => esc(t).replace(/\{me\}/g, esc(me)).replace(/\{niche\}/g, esc((l && l.niche || "ваша сфера").toLowerCase())).replace(/\{city\}/g, esc(l && l.city || (PEOPLE.find(p => p.n === me) || {}).c || "вашем городе")).replace(/\{name\}/g, esc(l && l.name || "ваш бизнес")).replace(/\n/g, "<br>");
+const OFFER = "Мы делаем сайт-визитку под ваш бизнес. На нём ваши услуги и цены, запись или заказ в WhatsApp в одно нажатие, адрес с маршрутом в 2ГИС, ссылка на Instagram. На телефоне всё смотрится аккуратно.\nПлюс настраиваем SEO, чтобы вас находили в Google по запросу «{niche} {city}». И месяц после запуска бесплатно меняем цены, фото и тексты, если нужно.";
+const PRICE = "Стоит 50 000 тенге. Половина до начала работы, вторая половина, когда сайт готов и вам нравится. То есть вы ничем не рискуете: не понравится результат — вторую часть не платите.";
+const CHEAT = [
+ ["Начало", [
+  ["Ответил владелец", "Здравствуйте! Меня зовут {me}, я из команды Ануара, мы делаем сайты для бизнеса. Вы владелец «{name}»? Удобно минуту поговорить?"],
+  ["Ответил администратор", "Здравствуйте! Подскажите, пожалуйста, с кем можно поговорить по поводу сайта и рекламы? Владелец или управляющий на месте?"],
+  ["Администратор: «По какому вопросу?»", "Мы делаем сайты для бизнеса в {city}. Я посмотрел ваш Instagram, есть пара мыслей, как получать больше записей. Это займёт минуту."],
+  ["Администратор: «Его нет»", "Понял. Как к нему лучше обратиться и когда его застать? Или подскажите его WhatsApp, напишу коротко, чтобы не отвлекать."],
+  ["«Не даём номер руководителя»", "Понимаю. Тогда запишите, пожалуйста, номер Ануара: +7 778 009 50 29. Передайте, что звонили насчёт сайта для «{name}»."],
+  ["«Неудобно, занят»", "Конечно. Когда удобнее перезвонить, сегодня позже или завтра?\n→ Нажми «Перезвонить» и выбери день."]]],
+ ["Зацепка", [
+  ["Нет сайта", "Я смотрел ваш Instagram, у вас красиво, но сайта нет. Когда человек ищет в Google «{niche} {city}», он попадает к тем, у кого сайт есть."],
+  ["Цены спрятаны", "Я заметил, что цены у вас только в хайлайтах. Многие не хотят писать в директ ради цены и уходят к тем, у кого всё видно сразу."],
+  ["Запись через директ", "У вас запись только через директ. Вечером или в выходные человек пишет, не получает ответа быстро и записывается в другое место."],
+  ["Мало в 2ГИС / Google", "Вас сложно найти в 2ГИС и Google: нет сайта, мало информации. А люди сейчас выбирают как раз там."],
+  ["Вопрос, чтобы разговорить", "Скажите, а клиенты к вам сейчас в основном откуда приходят?\n→ Дай ответить. Что бы ни сказали: «Вот поэтому и сайт: он добавляет ещё один поток, из Google и 2ГИС»."]]],
+ ["Предложение и цена", [
+  ["Что делаем", OFFER],
+  ["Цена и оплата", PRICE],
+  ["Примеры работ", "Наши работы можно посмотреть на anuarstudio.vercel.app. Ануар скинет пример под вашу сферу."]]],
+ ["Закрытие", [
+  ["Главное", "Давайте так: я передам вас Ануару, он напишет в WhatsApp, уточнит детали и расскажет, что нужно от вас для начала. На этот номер писать?\n→ «Да» — жми «Да, интересно» и отправляй Ануару."],
+  ["Выбор без выбора", "Вам удобнее начать на этой неделе или на следующей?"],
+  ["Если сомневается", "Что вас пока останавливает? Цена, сроки или не уверены, что сайт нужен?\n→ Ответь по нужному пункту из «Возражений»."],
+  ["Прощание после «да»", "Отлично, спасибо! Ануар напишет вам сегодня-завтра. Хорошего дня!"]]],
+ ["Возражения", [
+  ["«Сколько стоит?»", PRICE],
+  ["«Дорого»", "Понимаю. Посчитайте ваш средний чек: если сайт приведёт хотя бы пару новых клиентов, он уже окупился, а работает он годами. И оплата частями: половина сейчас, половина когда всё готово."],
+  ["«Нам хватает Instagram»", "Instagram — это отлично, его никто не убирает. Сайт работает вместе с ним: вас находят в Google и 2ГИС, те, кто в Instagram вас не знает. А цены и запись видны за 10 секунд."],
+  ["«Не интересно» / «Не нужно»", "Понял. Можно один вопрос: вы вообще думали о сайте или пока не до этого?\n→ Если второй раз «нет» — вежливо попрощайся и ставь «Отказ». Не дави."],
+  ["«Надо подумать»", "Конечно. А что именно хотите обдумать: цену или нужен ли сайт вообще?\n→ Ответь на это. Если всё равно «подумаю»: «Давайте я передам ваш номер Ануару, он скинет примеры, посмотрите спокойно. Когда вам перезвонить?»"],
+  ["«Посоветуюсь с партнёром / мужем / женой»", "Конечно, это правильно. Давайте Ануар скинет вам в WhatsApp примеры и условия, чтобы было что показать. На этот номер?"],
+  ["«Нет денег сейчас»", "Понимаю. Поэтому оплата и делится на две части. Если сейчас совсем не время, скажите, когда удобно вернуться к разговору, я наберу."],
+  ["«Уже есть сайт»", "Отлично. А с него приходят заявки? Если нет, Ануар может посмотреть, что можно улучшить.\n→ Если сайт нормальный — поблагодари и заверши."],
+  ["«Делали сайт, не работал / обманули»", "Понимаю, неприятно. Поэтому у нас половина оплаты только после того, как сайт готов и вам нравится. Плюс месяц бесплатных правок после запуска."],
+  ["«Сделаем сами на конструкторе»", "Можно. Но это время: собрать, наполнить, настроить SEO, чтобы находили в Google. Мы делаем под ключ, вам нужно только прислать фото и цены."],
+  ["«Сколько по времени?»", "Зависит от того, как быстро соберём ваши фото и цены. Точные сроки скажет Ануар, когда обсудите детали."],
+  ["«Можно скидку?»", "Скидки решает только Ануар. Я передам, что вы спрашивали, он скажет."],
+  ["«Скиньте информацию»", "Конечно. Ануар напишет вам в WhatsApp, пришлёт примеры и условия. На этот номер?"],
+  ["«Откуда у вас мой номер?»", "Номер указан в вашем Instagram и 2ГИС. Мы звоним бизнесам в {city}, у которых нет сайта."],
+  ["«Клиентов и так хватает»", "Это здорово. Тогда сайт сэкономит время: цены и запись видны сразу, администратору меньше отвечать на одни и те же вопросы в директ."],
+  ["«Мы работаем через Kaspi / 2ГИС»", "Отлично, сайт это не заменяет, а дополняет. На сайте можно поставить кнопки и на Kaspi, и на 2ГИС, и на WhatsApp."],
+  ["«Больше не звоните»", "Извините за беспокойство, больше не побеспокоим. Хорошего дня!\n→ Ставь «Отказ»."]]],
+ ["Нельзя", [
+  ["Не обещать", "Первое место в Google, конкретное число клиентов, точные сроки, скидки. Это решает Ануар."],
+  ["Не придумывать", "Клиентов, отзывы и цифры («у нас 100 клиентов»). Если спросят, сколько клиентов: «Ануар покажет работы, посмотрите сами»."],
+  ["Не делать", "Бесплатный прототип по звонку не предлагаем. Не спорим и не перебиваем. Цену ниже 50 000 не называем."]]]];
+function cheatShort(l) {
+  return `<p>${fill(CHEAT[0][1][0][1], l)}</p><p class="meta">Потом зацепка из розового блока, затем:</p><p>${fill(OFFER, l)}</p><p>${fill(PRICE, l)}</p><p>${fill(CHEAT[3][1][0][1], l)}</p>`;
+}
+function renderCheat() {
+  const l = queue()[0];
+  $("#main").innerHTML = `<div class="chips">${CHEAT.map((g, i) => `<a class="chip" href="#ch${i}">${esc(g[0])}</a>`).join("")}</div>
+  ${CHEAT.map((g, i) => `<h2 class="chh" id="ch${i}">${esc(g[0])}</h2>${g[1].map(([q, a]) => `<details class="card qa"><summary>${esc(q)}</summary><p>${fill(a, l)}</p></details>`).join("")}`).join("")}
+  <p class="meta">Портфолио: anuarstudio.vercel.app · Ануар: +7 778 009 50 29</p>`;
 }
 function renderList() {
   const groups = [["todo", "Позвонить"], ["later", "Перезвонить"], ["yes", "Да"], ["noanswer", "Не взяли"], ["no", "Отказ"], ["all", "Все"]];
