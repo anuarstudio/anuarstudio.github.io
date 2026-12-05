@@ -79,7 +79,7 @@ a.chip{color:inherit;text-decoration:none}
 <script>
 {
 /* После развёртывания Apps Script вставь сюда его адрес (…/exec) */
-const API = "";
+const API = "https://script.google.com/macros/s/AKfycbzeBR3T_0_HawDE6OBhFvSizu6Smj03RVcr730wamMVn52ujIJ-j54VqPSCFhmAOGgm8A/exec";
 const BOSS = "77780095029";
 const PEOPLE = [{n:"Ануар",c:"Астана"},{n:"Рахат",c:"Алматы"},{n:"Асхат",c:"Караганда"}];
 const ST = {new:"Не звонили",noanswer:"Не взяли",later:"Перезвонить",yes:"Да → Ануару",no:"Отказ",deal:"Клиент"};
@@ -132,7 +132,7 @@ function save(id, patch) {
   const l = leads.find(x => x.id === id); if (!l) return;
   Object.assign(l, patch, {updatedBy: me, updatedAt: Date.now()});
   ls.set("cache", leads);
-  if (!DEMO) { pending.push({id, patch}); ls.set("queue", pending); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : "Сохранено")); }
+  if (!DEMO) { const txt = Object.fromEntries(Object.entries(patch).map(([k, v]) => [k, typeof v === "string" && /^[=+@-]/.test(v) ? "'" + v : v])); pending.push({id, patch: txt}); ls.set("queue", pending); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : "Сохранено")); }
   else toast("Демо: сохранено только у тебя");
   render();
 }
