@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ff4d3d">
+<title>Обзвон</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f7,#0e1014);--card:light-dark(#fff,#171a21);--ink:light-dark(#121316,#f2f3f5);--mut:light-dark(#646872,#9aa0aa);--line:light-dark(#e4e5e8,#272b34);--hot:#ff4d3d;--soft:light-dark(#ffe9e4,#3a1d19);--ok:#12a150;--warn:#e38b00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+:where(button,a.b){all:unset;cursor:pointer;box-sizing:border-box;text-align:center;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a.b:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;width:100%;min-height:46px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{background:var(--hot);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 14px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:800}
+.who{font-size:14px;opacity:.9}
+.lnk{font-size:14px;text-decoration:underline;opacity:.9;padding:8px 0}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.tm{background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px;font-size:13px}
+.tm b{display:block;font-size:15px}.tm.me{background:#fff;color:#121316}
+.bar{height:5px;border-radius:3px;background:rgba(0,0,0,.15);margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor}
+.tm.me .bar i{background:var(--hot)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0}
+.seg button{padding:11px;border-radius:10px;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.big h2{font-size:clamp(24px,6vw,30px);line-height:1.1;margin:0 0 4px}
+.meta{color:var(--mut);font-size:14px}
+.hook{background:var(--soft);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:15px}
+.hook b{display:block;font-size:12px;color:var(--hot);margin-bottom:2px}
+.phone{font-size:28px;font-weight:800;white-space:nowrap;margin:6px 0 2px}
+.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.b{border-radius:14px;padding:14px 8px;font-weight:700;font-size:15px;background:var(--bg);border:1px solid var(--line)}
+.b.call{grid-column:1/-1;background:var(--hot);color:#fff;border-color:var(--hot);font-size:19px;padding:17px}
+.b.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.skip{display:block;margin:12px auto 0;color:var(--mut);font-size:14px;padding:8px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.res .b{padding:16px 8px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:7px;background:var(--bg);border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+.badge.yes,.badge.deal{background:var(--ok);color:#fff;border-color:var(--ok)}.badge.later{background:var(--warn);color:#fff;border-color:var(--warn)}.badge.no{opacity:.6}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:14px;background:var(--card)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px}
+.li h3{margin:0;font-size:17px}
+.empty{text-align:center;color:var(--mut);padding:30px 16px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
+.sheet h3{margin:0 0 4px;font-size:21px}
+.sheet .row{display:grid;gap:8px;margin-top:12px}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.login{padding-top:30px}.login .who3{display:grid;gap:8px;margin:14px 0}
+.login .who3 button{padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:17px;text-align:left}
+.login .who3 button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
+.login .who3 small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10;max-width:90vw}
+.toast.on{opacity:1}
+.sync{font-size:12px;opacity:.85;margin-top:8px}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+/* После развёртывания Apps Script вставь сюда его адрес (…/exec) */
+const API = "";
+const BOSS = "77780095029";
+const PEOPLE = [{n:"Ануар",c:"Астана"},{n:"Рахат",c:"Алматы"},{n:"Асхат",c:"Караганда"}];
+const ST = {new:"Не звонили",noanswer:"Не взяли",later:"Перезвонить",yes:"Да → Ануару",no:"Отказ",deal:"Клиент"};
+const DEMO = new URLSearchParams(location.search).has("demo");
+
+const ls = {get(k){try{return JSON.parse(localStorage.getItem("obz_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("obz_"+k,JSON.stringify(v))}catch(e){}}};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const https = u => /^https:\/\//.test(String(u || "")) ? esc(u) : "";
+const digits = p => String(p || "").replace(/\D/g, "").replace(/^8(?=\d{10}$)/, "7");
+const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const today = () => dkey(new Date());
+const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return dkey(d); };
+const isToday = t => t && dkey(new Date(+t)) === today();
+const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1800); };
+
+let me = ls.get("me") || "", pin = ls.get("pin") || "", leads = ls.get("cache") || [], mode = ls.get("mode") || "flow", flt = "todo", pending = ls.get("queue") || [], lastSync = 0, skipped = [];
+
+/* ---------- данные ---------- */
+const demoLeads = () => [
+  {id:"d1",caller:"Ануар",city:"Астана",name:"Демо-салон",niche:"Ногти",phone:"+7 700 000 00 00",instagram:"https://instagram.com/demo",hook:"Цены только в хайлайтах",status:"new"},
+  {id:"d2",caller:"Ануар",city:"Астана",name:"Демо-барбершоп",niche:"Барбершоп",phone:"+7 700 000 00 01",instagram:"",hook:"Запись только через директ",status:"new"},
+  {id:"d3",caller:"Рахат",city:"Алматы",name:"Демо-кафе",niche:"Кафе",phone:"+7 700 000 00 02",hook:"Нет сайта, в 2ГИС мало фото",status:"yes",updatedAt:Date.now()}];
+
+async function load() {
+  if (DEMO) { if (!leads.length || !leads[0].id.startsWith("d")) leads = demoLeads(); lastSync = Date.now(); return render(); }
+  if (!API || !pin) return render();
+  try {
+    await flush();
+    const r = await fetch(API + "?pin=" + encodeURIComponent(pin) + "&t=" + Date.now());
+    const j = await r.json();
+    if (!j.ok) { if (j.error === "pin") { pin = ""; ls.set("pin", ""); toast("Неверный код команды"); } return render(); }
+    leads = j.leads.map(l => ({...l, id: String(l.id), attempts: +l.attempts || 0}));
+    pending.forEach(p => { const l = leads.find(x => x.id === p.id); if (l) Object.assign(l, p.patch); });
+    ls.set("cache", leads); lastSync = Date.now();
+  } catch (e) { /* офлайн: работаем с кэшем */ }
+  render();
+}
+async function send(body) {
+  const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({...body, pin, by: me})});
+  const j = await r.json(); if (!j.ok) throw new Error(j.error); return j;
+}
+async function flush() {
+  while (pending.length) {
+    try { await send({action: "update", id: pending[0].id, patch: pending[0].patch}); pending.shift(); ls.set("queue", pending); }
+    catch (e) { break; }
+  }
+}
+function save(id, patch) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  Object.assign(l, patch, {updatedBy: me, updatedAt: Date.now()});
+  ls.set("cache", leads);
+  if (!DEMO) { pending.push({id, patch}); ls.set("queue", pending); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : "Сохранено")); }
+  else toast("Демо: сохранено только у тебя");
+  render();
+}
+
+/* ---------- логика ---------- */
+const mine = () => leads.filter(l => l.caller === me);
+const st = l => l.status || "new";
+function due(l) {
+  const s = st(l);
+  return s === "new" || (s === "noanswer" && (l.attempts || 0) < 3) || (s === "later" && (!l.callback || String(l.callback).slice(0, 10) <= today()));
+}
+function queue() {
+  const rank = l => st(l) === "later" ? 0 : st(l) === "new" ? 1 : 2;
+  return mine().filter(due).filter(l => !skipped.includes(l.id)).sort((a, b) => rank(a) - rank(b) || (a.attempts || 0) - (b.attempts || 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
+}
+const stats = n => { const m = leads.filter(l => l.caller === n); return {all: m.length, done: m.filter(l => st(l) !== "new").length, yes: m.filter(l => st(l) === "yes" || st(l) === "deal").length, today: m.filter(l => isToday(l.updatedAt) && st(l) !== "new").length}; };
+
+/* ---------- экраны ---------- */
+function render() {
+  if (!me || (!pin && !DEMO)) return renderLogin();
+  if (!API && !DEMO) { $("#app").innerHTML = `<div class="wrap login"><h1>Обзвон</h1><p>Таблица ещё не подключена. Ануар вставляет адрес Apps Script в код, после этого всё заработает.</p><a class="b" href="?demo">Открыть демо</a></div>`; return; }
+  const s = stats(me);
+  $("#app").innerHTML = `
+  <header><div class="wrap">
+    <div class="hrow"><div><h1>${esc(me)}, звоним</h1><div class="who">${esc((PEOPLE.find(p => p.n === me) || {}).c || "")} · сегодня ${s.today} звонков · да: ${s.yes}${DEMO ? " · демо" : ""}</div></div>
+    <button class="lnk" id="out">Сменить</button></div>
+    <div class="team">${PEOPLE.map(p => { const t = stats(p.n); const pct = t.all ? Math.round(t.done / t.all * 100) : 0;
+      return `<div class="tm ${p.n === me ? "me" : ""}"><b>${esc(p.n)}</b>${t.done}/${t.all} · да ${t.yes}<div class="bar"><i style="width:${pct}%"></i></div></div>`; }).join("")}</div>
+    <div class="sync">${lastSync ? "Обновлено " + new Date(lastSync).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}) : "Нет связи, показываю сохранённое"}${pending.length ? " · не отправлено: " + pending.length : ""}</div>
+  </div></header>
+  <div class="wrap">
+    <div class="seg"><button data-m="flow" aria-pressed="${mode === "flow"}">Звонить подряд</button><button data-m="list" aria-pressed="${mode === "list"}">Весь список</button></div>
+    <div id="main"></div>
+  </div>`;
+  mode === "flow" ? renderFlow() : renderList();
+}
+function renderLogin() {
+  $("#app").innerHTML = `<div class="wrap login"><h1>Обзвон</h1><p class="meta">Кто звонит с этого телефона?</p>
+  <div class="who3">${PEOPLE.map(p => `<button data-me="${esc(p.n)}" aria-pressed="${me === p.n}">${esc(p.n)}<small>${esc(p.c)}</small></button>`).join("")}</div>
+  ${DEMO ? "" : `<label class="meta" for="pin">Код команды</label><input id="pin" inputmode="numeric" autocomplete="off" placeholder="Код от Ануара">`}
+  <button class="b call" id="go" style="width:100%;margin-top:14px">Начать</button>
+  <p class="note">Вход запоминается на этом телефоне.</p></div>`;
+}
+function leadHead(l) {
+  return `<h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)}${st(l) !== "new" ? `<span class="badge ${st(l)}">${esc(ST[st(l)])}${st(l) === "noanswer" ? " ×" + (l.attempts || 1) : ""}</span>` : ""}</div>
+  ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
+  <div class="phone">${esc(l.phone)}</div>
+  ${l.note ? `<div class="meta">Заметка: ${esc(l.note)}</div>` : ""}`;
+}
+function actions(l) {
+  const d = digits(l.phone), ig = https(l.instagram), gis = https(l.gis);
+  return `<div class="btns">
+    <a class="b call" href="tel:+${d}" data-call="${esc(l.id)}">Позвонить</a>
+    ${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : `<span></span>`}
+    <a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="b" data-result="${esc(l.id)}">Итог</button>
+  </div>${gis ? `<a class="skip" href="${gis}" target="_blank" rel="noopener">Открыть в 2ГИС</a>` : ""}`;
+}
+function renderFlow() {
+  const q = queue(), l = q[0];
+  if (!mine().length) { $("#main").innerHTML = `<div class="card empty">На тебя пока нет лидов. Они появятся, когда Ануар загрузит базу.</div>`; return; }
+  if (!l) { $("#main").innerHTML = `<div class="card empty"><b>На сегодня всё.</b><br>Обзвонено ${stats(me).done} из ${stats(me).all}. Перезвоны появятся здесь в свой день.${skipped.length ? `<br><button class="skip" id="unskip">Вернуть пропущенных (${skipped.length})</button>` : ""}</div>`; return; }
+  $("#main").innerHTML = `<div class="meta" style="margin:0 4px 8px">В очереди: ${q.length}</div>
+  <div class="card big">${leadHead(l)}${actions(l)}<button class="skip" data-skip="${esc(l.id)}">Пропустить пока</button></div>
+  <details class="card"><summary><b>Шпаргалка</b></summary>
+    <p><b>Начало.</b> Здравствуйте, меня зовут ${esc(me)}. Я работаю с Ануаром, он делает сайты для бизнеса. Удобно минуту поговорить?</p>
+    <p><b>Зацепка.</b> Скажи то, что в розовом блоке, и спроси: «А клиенты к вам сейчас в основном откуда приходят?»</p>
+    <p><b>Предложение.</b> Ануар бесплатно соберёт прототип сайта под вас, с вашими услугами, ценами и записью в WhatsApp. Понравится — обсудите запуск, нет — ничего не должны.</p>
+    <p><b>Закрытие.</b> Куда удобнее скинуть прототип? На этот номер в WhatsApp?</p>
+    <p><b>Цена.</b> Сайт-визитка от 50 000 ₸, точно скажет Ануар. Скидок и топ Google не обещаем.</p>
+    <p class="meta">Портфолио: anuarstudio.vercel.app · Ануар: +7 778 009 50 29</p>
+  </details>`;
+}
+function renderList() {
+  const groups = [["todo", "Позвонить"], ["later", "Перезвонить"], ["yes", "Да"], ["noanswer", "Не взяли"], ["no", "Отказ"], ["all", "Все"]];
+  const list = mine().filter(l => flt === "all" ? true : flt === "todo" ? due(l) : st(l) === flt);
+  $("#main").innerHTML = `<div class="chips">${groups.map(([k, t]) => `<button class="chip" data-f="${k}" aria-pressed="${flt === k}">${t}</button>`).join("")}</div>
+  <input id="q" type="search" placeholder="Поиск по названию или номеру" style="margin-bottom:10px">
+  <div id="rows">${rows(list)}</div>`;
+  $("#q").oninput = e => { const k = e.target.value.toLowerCase(); $("#rows").innerHTML = rows(list.filter(l => [l.name, l.niche, l.phone].join(" ").toLowerCase().includes(k))); };
+}
+const rows = list => list.length ? list.map(l => `<div class="card li" data-open="${esc(l.id)}" role="button" tabindex="0"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(l.phone)}</div></div><span class="badge ${st(l)}">${esc(ST[st(l)])}</span></div>`).join("") : `<div class="card empty">Здесь пусто.</div>`;
+
+/* ---------- шторка итога ---------- */
+function openSheet(html) { $("#sheetIn").innerHTML = html; $("#sheet").classList.add("on"); }
+function closeSheet() { $("#sheet").classList.remove("on"); }
+function resultSheet(id) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
+  <div class="res row">
+    <button class="b ok" data-set="yes">Да, интересно</button>
+    <button class="b" data-set="later">Перезвонить</button>
+    <button class="b" data-set="noanswer">Не взяли</button>
+    <button class="b" data-set="no">Отказ</button>
+  </div>
+  <div class="row"><textarea id="nt" rows="2" placeholder="Заметка: что сказали, как зовут">${esc(l.note)}</textarea></div>
+  <button class="skip" data-close>Закрыть</button>`);
+  $("#sheetIn").dataset.id = id;
+}
+function laterSheet(id) {
+  openSheet(`<h3>Когда перезвонить?</h3><div class="days row">
+  <button class="b" data-day="0">Сегодня</button><button class="b" data-day="1">Завтра</button><button class="b" data-day="2">Послезавтра</button></div>
+  <div class="row"><input type="date" id="dd" min="${today()}"><button class="b" data-day="x">Сохранить дату</button></div>`);
+  $("#sheetIn").dataset.id = id;
+}
+function yesSheet(id) {
+  const l = leads.find(x => x.id === id);
+  openSheet(`<h3>Отлично! Кто решает?</h3><div class="row">
+  <input id="cn" placeholder="Имя (владелец или управляющий)">
+  <input id="cw" inputmode="tel" placeholder="WhatsApp, если другой номер" value="">
+  <button class="b ok" id="toBoss">Сохранить и отправить Ануару</button></div>
+  <p class="note">Откроется WhatsApp с готовым сообщением Ануару, останется нажать «Отправить».</p>`);
+  $("#sheetIn").dataset.id = id;
+}
+
+/* ---------- события ---------- */
+let callStart = 0, callId = "";
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a,[data-open]"); if (!t) return;
+  const d = t.dataset, sid = $("#sheetIn").dataset.id;
+  if (d.me) { me = d.me; ls.set("me", me); document.querySelectorAll("[data-me]").forEach(b => b.setAttribute("aria-pressed", b.dataset.me === me)); return; }
+  if (t.id === "go") { const p = $("#pin"); if (!me) return toast("Выбери себя"); if (p) { if (!p.value.trim()) return toast("Введи код команды"); pin = p.value.trim(); ls.set("pin", pin); } render(); load(); return; }
+  if (t.id === "out") { me = ""; ls.set("me", ""); render(); return; }
+  if (d.m) { mode = d.m; ls.set("mode", mode); render(); return; }
+  if (d.f) { flt = d.f; renderList(); return; }
+  if (d.skip) { skipped.push(d.skip); renderFlow(); return; }
+  if (t.id === "unskip") { skipped = []; renderFlow(); return; }
+  if (d.call) { callId = d.call; callStart = Date.now(); return; }
+  if (d.result) { resultSheet(d.result); return; }
+  if (d.open) { const l = leads.find(x => x.id === d.open); openSheet(`<div class="big">${leadHead(l)}</div>${actions(l)}<button class="skip" data-close>Закрыть</button>`); return; }
+  if (d.close !== undefined) { closeSheet(); return; }
+  if (d.set) {
+    const l = leads.find(x => x.id === sid), note = ($("#nt") || {}).value || "";
+    if (note !== (l.note || "")) l.note = note;
+    if (d.set === "later") return laterSheet(sid);
+    if (d.set === "yes") return yesSheet(sid);
+    const patch = {status: d.set, note};
+    if (d.set === "noanswer") patch.attempts = (l.attempts || 0) + 1;
+    closeSheet(); save(sid, patch); return;
+  }
+  if (d.day) {
+    const day = d.day === "x" ? $("#dd").value : plus(+d.day);
+    if (!day) return toast("Выбери дату");
+    closeSheet(); save(sid, {status: "later", callback: day, note: leads.find(x => x.id === sid).note || ""}); return;
+  }
+  if (t.id === "toBoss") {
+    const l = leads.find(x => x.id === sid), cn = $("#cn").value.trim(), cw = $("#cw").value.trim();
+    const contact = [cn, cw].filter(Boolean).join(", ");
+    save(sid, {status: "yes", contact, note: l.note || ""}); closeSheet();
+    const txt = ["Новый лид от " + me, "Бизнес: " + l.name, "Ниша: " + l.niche + ", " + l.city, "Телефон: " + l.phone, cw ? "WhatsApp ЛПР: " + cw : "", cn ? "Кто решает: " + cn : "", l.instagram ? "Instagram: " + l.instagram : "", "Зацепка: " + (l.hook || "-"), l.note ? "Заметка: " + l.note : ""].filter(Boolean).join("\n");
+    window.open("https://wa.me/" + BOSS + "?text=" + encodeURIComponent(txt), "_blank"); return;
+  }
+});
+$("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeSheet(); });
+/* вернулся после звонка → сразу спрашиваем итог */
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (callId && Date.now() - callStart > 4000) { const id = callId; callId = ""; resultSheet(id); }
+  if (Date.now() - lastSync > 15000) load();
+});
+setInterval(() => { if (document.visibilityState === "visible" && !$("#sheet").classList.contains("on")) load(); }, 20000);
+addEventListener("online", load);
+
+render(); load();
+}
+</script>
+</body>
+</html>
