@@ -9,29 +9,23 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // ===== ЛУЧШИЕ ПРОЕКТЫ: папка в sites/ и скрин в public/media/works/<папка>.webp =====
 // first — какие показывать сразу (остальные по кнопке «Показать все»).
+// logo — public/media/logos/<папка>.webp (вырезан из шапки сайта). proto: прототип для реального бизнеса (не клиент).
 const WORKS = [
-  { id: 'kilt-realty', name: 'KILT', n: 'realty', big: true },
-  { id: 'jel-wear', name: 'JEL', n: 'wear' },
+  { id: 'sportmass', name: 'Sportmass', n: 'sport', big: true, proto: true },
+  { id: 'kilt-realty', name: 'KILT', n: 'realty' },
   { id: 'tobe-burger', name: 'ТӨБЕ', n: 'burger' },
-  { id: 'kezek-barber', name: 'KEZEK', n: 'barber' },
-  { id: 'rul-auto', name: 'RUL', n: 'auto', big: true },
-  { id: 'sila-pro', name: 'Сила', n: 'fit' },
+  { id: 'taraz-sdoba', name: 'Тараз Сдоба', n: 'bakery', big: true, proto: true },
+  { id: 'rul-auto', name: 'RUL', n: 'auto' },
   { id: 'komir-grill', name: 'KÖMIR', n: 'grill' },
-  { id: 'utro-business', name: 'Утро', n: 'coffee' },
-  { id: 'blesk-start', name: 'Блеск', n: 'detail' },
-  { id: 'dos-vet', name: 'DOS', n: 'vet' },
-  { id: 'fix-point', name: 'FIX point', n: 'fix' },
-  { id: 'aru-skin', name: 'ARU skin', n: 'skin' },
-  { id: 'ulybka-business', name: 'Улыбка', n: 'dent' },
-  { id: 'gul-business', name: 'GÜL', n: 'flowers' },
-  { id: 'sheber-start', name: 'ШЕБЕР', n: 'repair' },
-  { id: 'bilim-business', name: 'BILIM', n: 'courses' },
-  { id: 'arai-start', name: 'ARAI', n: 'beauty' },
+  { id: 'sila-pro', name: 'Сила', n: 'fit' },
+  { id: 'coco-nails', name: 'COCO nails', n: 'nails', proto: true },
+  { id: 'insmile', name: 'In Smile', n: 'dent', proto: true },
+  { id: 'maraffet', name: 'Maraffet', n: 'beauty', proto: true },
 ];
-const FIRST = 8;
+const FIRST = WORKS.length;
 
 // ===== ОБРАЗЦЫ МОНТАЖА: public/media/video/<id>.prev.mp4 (превью), .mp4 (полный), .jpg (обложка) =====
-const REELS = ['reel-coffee-premium', 'reel-barber-premium', 'reel-fitness-premium', 'reel-beauty-premium', 'reel-auto-premium', 'reel-clinic-premium', 'motion-brand', '2d-explainer'];
+const REELS = ['coffee', 'barber', 'fitness', 'beauty', 'auto', 'clinic', 'flowers', 'renovation'].map((n) => `reel-${n}-premium`);
 
 // ===== ОТЗЫВЫ: только настоящие. Пока массив пуст — секция не показывается.
 // Пример: { name: 'Имя, бизнес', text: 'Текст отзыва', src: 'WhatsApp' }
@@ -371,6 +365,36 @@ const T = {
   },
 };
 
+// ===== дополнения к словарю (кейсы, ролики, манифест, плашки на первом экране) =====
+const EXTRA = {
+  ru: {
+    works: { proto: 'Прототип', n: { sport: 'Магазин спортпитания', bakery: 'Пекарня, заказ онлайн', nails: 'Маникюр, онлайн-запись', dent: 'Цифровая стоматология', beauty: 'Салон красоты' } },
+    edit: { n: { 'reel-flowers-premium': 'Цветы', 'reel-renovation-premium': 'Ремонт' } },
+    manifesto: 'Сайт — это продавец, который работает 24/7. Я делаю так, чтобы он выглядел дорого, открывался за секунду и приводил заявки прямо в WhatsApp.',
+    chips: ['Заявка в WhatsApp', 'SEO ✓', '50+ проектов'],
+    badge: 'ANUAR STUDIO • САЙТЫ ПОД КЛЮЧ • ',
+    big: ['САЙТЫ', 'МАГАЗИНЫ', 'ЧАТ-БОТЫ', 'РИЛСЫ', 'SEO'],
+  },
+  kz: {
+    works: { proto: 'Прототип', n: { sport: 'Спорттық тағам дүкені', bakery: 'Наубайхана, онлайн тапсырыс', nails: 'Маникюр, онлайн жазылу', dent: 'Цифрлық стоматология', beauty: 'Сұлулық салоны' } },
+    edit: { n: { 'reel-flowers-premium': 'Гүлдер', 'reel-renovation-premium': 'Жөндеу' } },
+    manifesto: 'Сайт — 24/7 жұмыс істейтін сатушы. Мен оны қымбат көрінетін, бір секундта ашылатын және өтінімдерді тікелей WhatsApp-қа әкелетін етіп жасаймын.',
+    chips: ['WhatsApp-қа өтінім', 'SEO ✓', '50+ жоба'],
+    badge: 'ANUAR STUDIO • ДАЙЫН САЙТТАР • ',
+    big: ['САЙТТАР', 'ДҮКЕНДЕР', 'ЧАТ-БОТТАР', 'РИЛСТЕР', 'SEO'],
+  },
+  en: {
+    works: { proto: 'Prototype', n: { sport: 'Sports nutrition store', bakery: 'Bakery, online orders', nails: 'Nails, online booking', dent: 'Digital dentistry', beauty: 'Beauty salon' } },
+    edit: { n: { 'reel-flowers-premium': 'Flowers', 'reel-renovation-premium': 'Renovation' } },
+    manifesto: 'A website is a salesperson that works 24/7. I make it look premium, load in a second and bring leads straight to WhatsApp.',
+    chips: ['Lead to WhatsApp', 'SEO ✓', '50+ projects'],
+    badge: 'ANUAR STUDIO • TURNKEY WEBSITES • ',
+    big: ['WEBSITES', 'STORES', 'CHATBOTS', 'REELS', 'SEO'],
+  },
+};
+const merge = (a, b) => { for (const k in b) (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) ? merge(a[k] ??= {}, b[k]) : (a[k] = b[k]); return a; };
+for (const l in EXTRA) merge(T[l], EXTRA[l]);
+
 const i18n = createI18n(T);
 const t = i18n.t;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -422,12 +446,27 @@ function render(l) {
 
   const open = $('#worksGrid').classList.contains('all');
   $('#worksGrid').innerHTML = WORKS.map((w, i) => `
-    <a class="work rv${w.big ? ' big' : ''}${i >= FIRST ? ' extra' : ''}" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 4) * 0.06}s">
+    <a class="work rv${w.big ? ' big' : ''}${i >= FIRST ? ' extra' : ''}" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 2) * 0.08}s">
       <span class="work-img"><img src="./media/works/${w.id}.webp" alt="${esc(w.name)} — ${esc(t(`works.n.${w.n}`))}" loading="lazy" width="960" height="600" /></span>
-      <span class="work-tag">${esc(t('works.tag'))}</span>
-      <span class="work-meta"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span><em>${esc(t('works.open'))} ↗</em></span>
+      <span class="work-tag">${esc(t(w.proto ? 'works.proto' : 'works.tag'))}</span>
+      <span class="work-n">${String(i + 1).padStart(2, '0')}</span>
+      <span class="work-meta">
+        <span class="work-logo"><img src="./media/logos/${w.id}.webp" alt="${esc(w.name)}" loading="lazy" /></span>
+        <span class="work-txt"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span></span>
+        <em aria-hidden="true">↗</em>
+      </span>
     </a>`).join('');
+  $('#moreWorks').hidden = WORKS.length <= FIRST;
   $('#moreWorks').textContent = open ? t('works.less') : `${t('works.more')} · ${WORKS.length}`;
+
+  // манифест: каждое слово «загорается» по мере прокрутки
+  $('#mf').innerHTML = t('manifesto').split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ');
+  // плашки вокруг фото и круглый бейдж
+  $('#chips').innerHTML = t('chips').map((c, i) => `<span class="chip c${i + 1}">${i === 0 ? '<i class="dot"></i>' : ''}${esc(c)}</span>`).join('');
+  $('#badgeTxt').textContent = t('badge').repeat(2);
+  // большая строка, которая едет от скорости прокрутки
+  const big = t('big').map((x) => `<span>${esc(x)}</span><i>✦</i>`).join('');
+  $('#bigline').innerHTML = big + big + big;
 
   $('#reels').innerHTML = REELS.map((id) => `
     <button class="reel" type="button" data-id="${id}">
@@ -462,8 +501,86 @@ function render(l) {
 
   links();
   splitWords($('.split'));
+  $$('.h2, .giant').forEach(splitWords);
   reveal();
   watchReels();
+  spotlight();
+  measure();
+}
+
+// ===== подсветка карточек за пальцем / курсором =====
+function spotlight() {
+  $$('.svc, .price, .tr, .post, .work').forEach((c) => {
+    if (c.dataset.sp) return;
+    c.dataset.sp = 1;
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      c.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+}
+
+// ===== всё, что зависит от прокрутки: одна петля requestAnimationFrame =====
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let words = [], imgs = [], bigX = 0, bigW = 0, lastY = scrollY, vel = 0;
+function measure() {
+  words = $$('#mf span');
+  imgs = $$('.work-img img');
+  bigW = $('#bigline').scrollWidth / 3;
+}
+addEventListener('resize', measure);
+document.fonts?.ready.then(measure);
+function frame() {
+  const y = scrollY, H = innerHeight;
+  // полоса прогресса
+  const max = document.documentElement.scrollHeight - H;
+  $('#progress').style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  if (!reduce) {
+    // манифест
+    const mf = $('#mf');
+    if (mf) {
+      const r = mf.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, (H * 0.85 - r.top) / (r.height + H * 0.35)));
+      const n = Math.round(k * words.length);
+      words.forEach((w, i) => w.classList.toggle('on', i < n));
+    }
+    // параллакс скринов (сначала читаем все размеры, потом пишем — без лишних перерасчётов)
+    const rs = imgs.map((im) => im.parentElement.getBoundingClientRect());
+    imgs.forEach((im, i) => {
+      const r = rs[i];
+      if (r.bottom < 0 || r.top > H) return;
+      const p = (r.top + r.height / 2 - H / 2) / H;
+      im.style.transform = `translateY(${(p * -6).toFixed(2)}%) scale(1.14)`;
+    });
+    // большая строка: базовая скорость + скорость прокрутки
+    vel += (y - lastY - vel) * 0.15;
+    bigX -= 0.6 + Math.abs(vel) * 0.35;
+    const bl = $('#bigline');
+    if (bigW && -bigX > bigW) bigX += bigW;
+    bl.style.transform = `translate3d(${bigX}px,0,0) skewX(${Math.max(-12, Math.min(12, -vel * 0.4)).toFixed(2)}deg)`;
+  }
+  lastY = y;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ===== кнопки слегка тянутся к курсору (только мышь) =====
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  document.addEventListener('pointermove', (e) => {
+    const b = e.target.closest('.btn');
+    $$('.btn.mag').forEach((x) => { if (x !== b) { x.style.transform = ''; x.classList.remove('mag'); } });
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add('mag');
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
+  });
+  // фото на первом экране чуть следует за мышью
+  const hp = $('.hero-float');
+  addEventListener('pointermove', (e) => {
+    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+    hp.style.transform = `translate(${x * -18}px, ${y * -12}px)`;
+  });
 }
 
 // ===== появление при скролле =====

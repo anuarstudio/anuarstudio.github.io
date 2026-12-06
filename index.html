@@ -17,6 +17,7 @@
     <link rel="preload" as="image" href="./img/anuar-hero.webp" type="image/webp" />
   </head>
   <body>
+    <div class="progress" id="progress" aria-hidden="true"></div>
     <header class="nav" id="nav">
       <a href="#top" class="logo" aria-label="Anuar Studio"><span class="lg-mark"><i></i><i></i><i></i></span>Anuar<em>Studio</em></a>
       <div class="nav-r">
@@ -51,6 +52,10 @@
       <!-- первый экран -->
       <section class="hero">
         <div class="hero-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="grid-bg"></i></div>
+        <div class="hero-float" aria-hidden="true">
+          <div class="chips" id="chips"></div>
+          <svg class="badge" viewBox="0 0 120 120"><defs><path id="bc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs><text><textPath href="#bc" id="badgeTxt"></textPath></text><circle cx="60" cy="60" r="20" /><path d="M52 68l16-16M56 52h12v12" /></svg>
+        </div>
         <div class="hero-photo">
           <img src="./img/anuar-hero.webp" alt="Ануар Ахметов" width="640" height="960" fetchpriority="high" />
         </div>
@@ -77,6 +82,9 @@
 
       <!-- бегущая строка -->
       <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+      <!-- манифест: слова загораются при прокрутке -->
+      <section class="manifesto"><p id="mf"></p></section>
 
       <!-- услуги -->
       <section class="sec" id="services">
@@ -105,9 +113,12 @@
           <h2 class="h2" data-i18n-html="edit.h"></h2>
           <p class="sub" data-i18n="edit.sub"></p>
         </div>
-        <div class="reels" id="reels"></div>
+        <div class="reels rv" id="reels"></div>
         <p class="note" data-i18n="edit.note"></p>
       </section>
+
+      <!-- большая строка -->
+      <div class="bigline" aria-hidden="true"><div class="bigline-in" id="bigline"></div></div>
 
       <!-- цены -->
       <section class="sec" id="prices">
@@ -135,7 +146,7 @@
       <!-- обо мне -->
       <section class="sec about" id="about">
         <div class="about-card rv">
-          <div class="about-photo"><img src="./img/anuar-hero.webp" alt="" width="640" height="960" loading="lazy" /></div>
+          <div class="about-photo"><img src="./img/anuar-about.webp" alt="Ануар Ахметов" width="720" height="1080" loading="lazy" /></div>
           <div class="about-txt">
             <p class="eyebrow" data-i18n="about.k"></p>
             <h2 class="h2" data-i18n-html="about.h"></h2>
