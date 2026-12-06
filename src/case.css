@@ -75,3 +75,25 @@ h1 { font-size: clamp(40px, 11vw, 84px); font-weight: 900; letter-spacing: -0.04
 .logo-plate { width: auto; height: 60px; max-width: 200px; border-radius: 14px; }
 .logo-plate img { width: auto; height: 100%; object-fit: contain; }
 .brand { flex-wrap: wrap; }
+
+/* появление при прокрутке, слово за телефоном, липкая кнопка */
+.rv { opacity: 0; transform: translateY(30px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.done li { opacity: 0; transform: translateX(-16px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.in .done li { opacity: 1; transform: none; }
+.in .done li:nth-child(2) { transition-delay: 0.08s; }
+.in .done li:nth-child(3) { transition-delay: 0.16s; }
+.in .done li:nth-child(4) { transition-delay: 0.24s; }
+.in .done li:nth-child(5) { transition-delay: 0.32s; }
+.phone-wrap { position: relative; display: grid; place-items: center; isolation: isolate; }
+.bg-word { position: absolute; top: 50%; left: 50%; z-index: -1; transform: translate(-50%, -50%) rotate(-90deg); font-weight: 900; font-size: clamp(90px, 30vw, 200px); letter-spacing: -0.05em; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(229, 35, 47, 0.35); pointer-events: none; }
+.browser img { transition: transform 1.2s var(--ease); }
+.browser:hover img { transform: scale(1.02); }
+.sticky-cta { position: fixed; left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 20; display: flex; align-items: center; justify-content: center; height: 54px; border-radius: 999px; background: var(--red); font-weight: 700; box-shadow: 0 14px 34px -10px rgba(229, 35, 47, 0.8); }
+.foot { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) {
+  .sticky-cta { display: none; }
+  .foot { padding-bottom: 28px; }
+  .bg-word { transform: translate(-50%, -50%); font-size: clamp(120px, 14vw, 220px); }
+}
+@media (prefers-reduced-motion: reduce) { .rv, .done li { opacity: 1; transform: none; transition: none; } }

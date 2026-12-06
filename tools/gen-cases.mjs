@@ -76,28 +76,30 @@ CASES.forEach((c, i) => {
             <a class="btn ghost" href="${wa(`Здравствуйте! Хочу сайт как ${c.name}.`)}" target="_blank" rel="noopener">Хочу такой же</a>
           </div>
         </div>
-        <div class="phone" style="--n:${c.screens || 4}"><div class="scr"><img src="../media/phone/${c.id}.webp" alt="${esc(c.name)} на телефоне" width="546" /></div><i class="isl"></i></div>
+        <div class="phone-wrap"><span class="bg-word" aria-hidden="true">${esc(c.name)}</span><div class="phone" style="--n:${c.screens || 4}"><div class="scr"><img src="../media/phone/${c.id}.webp" alt="${esc(c.name)} на телефоне" width="546" /></div><i class="isl"></i></div></div>
       </section>
 
-      <section class="block">
+      <section class="block rv">
         <p class="k">Что сделано</p>
         <ol class="done">${c.done.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
       </section>
 
-      <section class="block">
+      <section class="block rv">
         <p class="k">На компьютере</p>
         <div class="browser"><div class="bar"><i></i><i></i><i></i><span>anuarstudio.vercel.app/sites/${c.id}</span></div><img src="../media/works/${c.id}.webp" alt="${esc(c.name)} на компьютере" loading="lazy" /></div>
       </section>
 
-      <section class="block">
+      <section class="block rv">
         <p class="k">В каждом сайте</p>
         <ul class="base"><li>Сначала под телефон, потом под ПК</li><li>Быстрая загрузка</li><li>Заявки и заказы в WhatsApp</li><li>Базовое SEO</li></ul>
         ${c.proto ? '<p class="note">Прототип сделан для реального бизнеса по открытым данным, чтобы показать, каким может быть их сайт. Это не заказ клиента.</p>' : '<p class="note">Концепт: сайт сделан как пример для ниши, не по заказу.</p>'}
       </section>
 
-      <a class="next" href="./${next.id}.html"><span>Следующий проект</span><b>${esc(next.name)} →</b><small>${esc(next.niche)}</small></a>
+      <a class="next rv" href="./${next.id}.html"><span>Следующий проект</span><b>${esc(next.name)} →</b><small>${esc(next.niche)}</small></a>
     </main>
+    <a class="sticky-cta" href="${wa(`Здравствуйте! Хочу сайт как ${c.name}.`)}" target="_blank" rel="noopener">Хочу такой же сайт →</a>
     <footer class="foot">© 2025–2026 Ахметов Ануар · Anuar Studio · <a href="${wa(`Здравствуйте! Хочу обсудить сайт.`)}" target="_blank" rel="noopener">WhatsApp</a></footer>
+    <script>const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll(".rv").forEach(el=>io.observe(el));</script>
   </body>
 </html>
 `;
