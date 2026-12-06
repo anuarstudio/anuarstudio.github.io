@@ -9,7 +9,7 @@ import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { $, $$, money, fill, az, nextDays, dayKey, toast } from '../../shared/kit.js';
-import { BOUQ, ADDONS, OCC, DELIVERY, FREE_FROM, LI, IMG } from '../gul-start/data.js';
+import { BOUQ, ADDONS, OCC, DELIVERY, FREE_FROM, LI, IMG } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const COLS = ['pink', 'white', 'red', 'mix'];

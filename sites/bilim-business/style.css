@@ -1,4 +1,4 @@
-@import '../bilim-start/style.css';
+@import './base.css';
 
 .links { display: flex; gap: 24px; }
 .links a { text-decoration: none; font-weight: 700; font-size: 14px; }

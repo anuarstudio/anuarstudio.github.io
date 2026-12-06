@@ -9,7 +9,7 @@ import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { $, $$, money, fill, busy, toast } from '../../shared/kit.js';
-import { COURSES, TEACHERS, GROUPS, LI } from '../bilim-start/data.js';
+import { COURSES, TEACHERS, GROUPS, LI } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const PERIODS = [[1, 0], [3, 0.05], [9, 0.1]];

@@ -9,7 +9,7 @@ import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { $, $$, money, fill, az, nextDays, dayKey, busy, toast } from '../../shared/kit.js';
-import { SERVICES, DOCS, CATS, LI, IMG } from '../ulybka-start/data.js';
+import { SERVICES, DOCS, CATS, LI, IMG } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const TERMS = [3, 6, 12, 24];

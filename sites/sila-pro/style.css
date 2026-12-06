@@ -1,4 +1,4 @@
-@import '../sila-business/style.css';
+@import './base.css';
 
 .logo small { font: 800 11px var(--sans); letter-spacing: 0.3em; color: var(--red); }
 .kick { color: var(--lime); }

@@ -3,150 +3,234 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Ануар — сайты, которые продают</title>
-    <meta name="description" content="Сайты для бизнеса Казахстана: меню, корзина, запись и заказ в WhatsApp. Ещё видео, бренд и боты. Первый прототип — бесплатно." />
-    <meta property="og:title" content="Ануар — сайты, которые продают" />
-    <meta property="og:description" content="Сайты для местного бизнеса: от быстрого лендинга до магазина с корзиной. Первый прототип — бесплатно." />
+    <title>Anuar Studio — сайты под ключ в Караганде и по Казахстану</title>
+    <meta name="description" content="Создаю сайты под ключ для бизнеса: лендинги, магазины, онлайн-сервисы и чат-боты с ИИ. Домен, хостинг, SEO и монтаж рилс. Караганда, весь Казахстан и СНГ." />
+    <meta property="og:title" content="Anuar Studio — сайты под ключ" />
+    <meta property="og:description" content="Сайты, магазины, чат-боты с ИИ и монтаж. Караганда, весь Казахстан и СНГ." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="./media/works/tobe-burger.webp" />
+    <meta property="og:image" content="./media/works/kilt-realty.webp" />
     <meta name="theme-color" content="#070b1d" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b1d'/%3E%3Crect x='12' y='26' width='12' height='26' fill='%23ff3b47'/%3E%3Crect x='28' y='12' width='12' height='40' fill='%23fff'/%3E%3Crect x='44' y='32' width='8' height='20' fill='%234d7cff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
-    <link rel="preload" as="image" href="./img/anuar-cut.webp" type="image/webp" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="./img/anuar-hero.webp" type="image/webp" />
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
-    <header class="nav">
-      <a href="#top" class="logo"><span class="lg-mark"><i></i><i></i><i></i></span>anuar<em>.studio</em></a>
-      <nav class="links">
-        <a href="#works" data-i18n="nav.works"></a>
-        <a href="#tiers" data-i18n="nav.tiers"></a>
-        <a href="#edit" data-i18n="nav.edit"></a>
-        <a href="#how" data-i18n="nav.how"></a>
-        <a href="./city.html" data-i18n="nav.city"></a>
-      </nav>
+    <header class="nav" id="nav">
+      <a href="#top" class="logo" aria-label="Anuar Studio"><span class="lg-mark"><i></i><i></i><i></i></span>Anuar<em>Studio</em></a>
       <div class="nav-r">
-        <div data-lang-switch></div>
-        <a class="nav-wa js-wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+        <a class="nav-wa js-wa" target="_blank" rel="noopener" href="#" data-i18n="nav.wa"></a>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" data-i18n-aria="nav.menu"><i></i><i></i><i></i></button>
       </div>
     </header>
 
+    <!-- меню -->
+    <div class="menu" id="menu" hidden>
+      <div class="menu-in">
+        <nav class="menu-links">
+          <a href="#services" data-i18n="nav.services"></a>
+          <a href="#works" data-i18n="nav.works"></a>
+          <a href="#prices" data-i18n="nav.prices"></a>
+          <a href="#trust" data-i18n="nav.trust"></a>
+          <a href="#how" data-i18n="nav.how"></a>
+          <a href="#faq" data-i18n="nav.faq"></a>
+          <a href="#blog" data-i18n="nav.blog"></a>
+        </nav>
+        <div class="menu-contacts">
+          <a class="mc js-tel" href="#"><b data-i18n="nav.call"></b><span class="js-tel-txt"></span></a>
+          <a class="mc js-wa" target="_blank" rel="noopener" href="#"><b>WhatsApp</b><span class="js-tel-txt"></span></a>
+          <a class="mc js-tg" target="_blank" rel="noopener" href="#"><b>Telegram</b><span class="js-tg-txt"></span></a>
+          <a class="btn btn-big js-wa" target="_blank" rel="noopener" href="#" data-i18n="nav.discuss"></a>
+          <div class="lang" data-lang-switch></div>
+        </div>
+      </div>
+    </div>
+
     <main id="top">
       <!-- первый экран -->
-      <section class="hero" data-bg="#070b1d">
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="grid-bg"></i></div>
+        <div class="hero-photo">
+          <img src="./img/anuar-hero.webp" alt="Ануар Ахметов" width="640" height="960" fetchpriority="high" />
+        </div>
         <div class="hero-txt">
-          <p class="kicker" data-i18n="hero.k"></p>
-          <h1 class="h1" data-i18n-html="hero.h"></h1>
-          <p class="sub" data-i18n="hero.sub"></p>
-          <div class="cta-row">
-            <a class="btn mag" href="#works" data-i18n="hero.cta1"></a>
-            <a class="btn btn-ghost mag js-wa" target="_blank" rel="noopener" href="#" data-i18n="hero.cta2"></a>
+          <p class="kicker ld" style="--d: 0.1s"><span class="dot"></span><span data-i18n="hero.k"></span></p>
+          <h1 class="h1 split" data-i18n-html="hero.h"></h1>
+          <ul class="hero-tags ld" style="--d: 0.75s">
+            <li data-i18n="hero.t1"></li>
+            <li data-i18n="hero.t2"></li>
+            <li data-i18n="hero.t3"></li>
+            <li data-i18n="hero.t4"></li>
+          </ul>
+          <div class="cta-row ld" style="--d: 0.9s">
+            <a class="btn btn-wa js-wa" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg><span data-i18n="hero.cta1"></span></a>
+            <a class="btn btn-ghost" href="#works" data-i18n="hero.cta2"></a>
           </div>
         </div>
-        <div class="hero-art" id="heroArt">
-          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
-            <defs><path id="circ" d="M100 100m-82 0a82 82 0 1 1 164 0a82 82 0 1 1-164 0" /></defs>
-            <text><textPath href="#circ" id="ringTxt"></textPath></text>
-          </svg>
-          <a class="float f1" href="./sites/tobe-burger/" aria-label="ТӨБЕ Burger"><img src="./media/works/tobe-burger.webp" alt="" /></a>
-          <a class="float f2" href="./sites/jel-wear/" aria-label="JEL"><img src="./media/works/jel-wear.webp" alt="" /></a>
-          <a class="float f3" href="./sites/tobe-case/" aria-label="Кейс ТӨБЕ"><img src="./media/works/tobe-case.webp" alt="" /></a>
-          <img class="me" src="./img/anuar-cut.webp" alt="Ануар" width="853" height="1280" />
-          <span class="badge-free" data-i18n-html="hero.free"></span>
-        </div>
-        <div class="marquee" aria-hidden="true"><div id="niches"></div></div>
-      </section>
-
-      <!-- подбор сайта под нишу -->
-      <section class="pick" id="pick" data-bg="#080d22">
-        <div class="sec-head">
-          <div>
-            <p class="kicker" data-i18n="pick.k"></p>
-            <h2 class="h2" data-i18n-html="pick.h"></h2>
-          </div>
-          <p class="sub" data-i18n="pick.sub"></p>
-        </div>
-        <div class="pick-box">
-          <div class="pick-form">
-            <p class="lbl" data-i18n="pick.step1"></p>
-            <div class="pick-niches" id="pickNiches" role="radiogroup"></div>
-            <label class="lbl" for="pickName" data-i18n="pick.step2"></label>
-            <input class="pick-name" id="pickName" type="text" maxlength="40" autocomplete="organization" data-i18n-ph="pick.ph" />
-            <a class="btn btn-big mag pick-go" id="pickGo"></a>
-            <p class="pick-note" data-i18n-html="pick.none"></p>
-          </div>
-          <a class="pick-prev" id="pickPrev" aria-hidden="true" tabindex="-1">
-            <span class="pick-bar"><i></i><i></i><i></i><b id="pickUrl"></b></span>
-            <img id="pickImg" alt="" loading="lazy" />
-            <span class="pick-tag" id="pickTag"></span>
-          </a>
+        <div class="stats ld" style="--d: 1.05s">
+          <div><b>2025</b><span data-i18n="stats.since"></span></div>
+          <div><b><span data-count="50">50</span>+</b><span data-i18n="stats.projects"></span></div>
+          <div><b>KZ · СНГ</b><span data-i18n="stats.geo"></span></div>
         </div>
       </section>
 
-      <!-- работы -->
-      <section class="works" id="works" data-bg="#080d22">
-        <div class="sec-head">
-          <h2 class="h2" data-i18n="works.h"></h2>
+      <!-- бегущая строка -->
+      <div class="ticker" aria-hidden="true"><div class="ticker-in" id="ticker"></div></div>
+
+      <!-- услуги -->
+      <section class="sec" id="services">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="services.k"></p>
+          <h2 class="h2" data-i18n-html="services.h"></h2>
+        </div>
+        <div class="svc-grid" id="svcGrid"></div>
+      </section>
+
+      <!-- портфолио -->
+      <section class="sec" id="works">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="works.k"></p>
+          <h2 class="h2" data-i18n-html="works.h"></h2>
           <p class="sub" data-i18n="works.sub"></p>
         </div>
-        <div class="feat" id="feat"></div>
-        <div class="chips" id="tierChips"></div>
-        <div class="grid" id="grid"></div>
-      </section>
-
-      <!-- уровни -->
-      <section class="tiers" id="tiers" data-bg="#070b1d">
-        <div class="sec-head">
-          <h2 class="h2" data-i18n="tiers.h"></h2>
-          <p class="sub" data-i18n="tiers.sub"></p>
-        </div>
-        <div class="tier-grid" id="tierGrid"></div>
-        <div class="terms" id="terms"></div>
-        <p class="more" data-i18n-html="tiers.more"></p>
+        <div class="works" id="worksGrid"></div>
+        <button class="btn btn-ghost more-btn" id="moreWorks" type="button"></button>
       </section>
 
       <!-- монтаж -->
-      <section class="edit" id="edit" data-bg="#080d22">
-        <div class="sec-head">
+      <section class="sec" id="edit">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="edit.k"></p>
           <h2 class="h2" data-i18n-html="edit.h"></h2>
           <p class="sub" data-i18n="edit.sub"></p>
         </div>
-        <div class="chips" id="nicheChips"></div>
-        <div class="reel-grid" id="reelGrid"></div>
-        <p class="edit-note" data-i18n="edit.note"></p>
-        <div class="own">
-          <p class="lbl" data-i18n="edit.own"></p>
-          <div class="own-row" id="ownRow"></div>
+        <div class="reels" id="reels"></div>
+        <p class="note" data-i18n="edit.note"></p>
+      </section>
+
+      <!-- цены -->
+      <section class="sec" id="prices">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="prices.k"></p>
+          <h2 class="h2" data-i18n-html="prices.h"></h2>
+          <p class="sub" data-i18n="prices.sub"></p>
+        </div>
+        <div class="price-grid" id="priceGrid"></div>
+        <div class="incl rv">
+          <h3 data-i18n="prices.inclH"></h3>
+          <ul id="incl"></ul>
+        </div>
+      </section>
+
+      <!-- почему можно доверять -->
+      <section class="sec" id="trust">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="trust.k"></p>
+          <h2 class="h2" data-i18n-html="trust.h"></h2>
+        </div>
+        <div class="trust-grid" id="trustGrid"></div>
+      </section>
+
+      <!-- обо мне -->
+      <section class="sec about" id="about">
+        <div class="about-card rv">
+          <div class="about-photo"><img src="./img/anuar-hero.webp" alt="" width="640" height="960" loading="lazy" /></div>
+          <div class="about-txt">
+            <p class="eyebrow" data-i18n="about.k"></p>
+            <h2 class="h2" data-i18n-html="about.h"></h2>
+            <p data-i18n="about.p1"></p>
+            <p data-i18n="about.p2"></p>
+            <a class="btn js-wa" target="_blank" rel="noopener" href="#" data-i18n="about.cta"></a>
+          </div>
         </div>
       </section>
 
       <!-- как работаю -->
-      <section class="how" id="how" data-bg="#070b1d">
-        <h2 class="h2" data-i18n="how.h"></h2>
-        <ol class="steps">
-          <li><b>1</b><h3 data-i18n="how.s1"></h3><p data-i18n="how.s1t"></p></li>
-          <li><b>2</b><h3 data-i18n="how.s2"></h3><p data-i18n="how.s2t"></p></li>
-          <li><b>3</b><h3 data-i18n="how.s3"></h3><p data-i18n="how.s3t"></p></li>
-        </ol>
-        <div class="also">
-          <p class="lbl" data-i18n="how.also"></p>
-          <div class="also-row" id="also"></div>
+      <section class="sec" id="how">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="how.k"></p>
+          <h2 class="h2" data-i18n-html="how.h"></h2>
         </div>
+        <ol class="steps" id="steps"></ol>
+      </section>
+
+      <!-- вопросы -->
+      <section class="sec" id="faq">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="faq.k"></p>
+          <h2 class="h2" data-i18n-html="faq.h"></h2>
+        </div>
+        <div class="faq" id="faqList"></div>
+      </section>
+
+      <!-- полезно для бизнеса -->
+      <section class="sec" id="blog">
+        <div class="sec-head rv">
+          <p class="eyebrow" data-i18n="blog.k"></p>
+          <h2 class="h2" data-i18n-html="blog.h"></h2>
+        </div>
+        <div class="blog-grid" id="blogGrid"></div>
       </section>
 
       <!-- контакт -->
-      <section class="contact" id="contact" data-bg="#05081a">
-        <h2 class="giant" data-i18n-html="contact.h"></h2>
-        <p class="sub" data-i18n="contact.sub"></p>
-        <a class="btn btn-big mag js-wa" target="_blank" rel="noopener" href="#" data-i18n="contact.cta"></a>
-        <footer class="foot">
-          <span>© Ануар · Казахстан</span>
-          <a href="./city.html" data-i18n="nav.city"></a>
-        </footer>
+      <section class="cta-end" id="contact">
+        <div class="rv">
+          <h2 class="giant" data-i18n-html="cta.h"></h2>
+          <p class="sub" data-i18n="cta.sub"></p>
+          <div class="cta-row center">
+            <a class="btn btn-wa btn-big js-wa" target="_blank" rel="noopener" href="#" data-i18n="cta.wa"></a>
+            <a class="btn btn-ghost btn-big js-tg" target="_blank" rel="noopener" href="#">Telegram</a>
+          </div>
+        </div>
       </section>
     </main>
+
+    <footer class="foot">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a href="#top" class="logo"><span class="lg-mark"><i></i><i></i><i></i></span>Anuar<em>Studio</em></a>
+          <p data-i18n="foot.about"></p>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="foot.contacts"></h4>
+          <a class="js-tel" href="#"><span class="js-tel-txt"></span></a>
+          <a class="js-wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+          <a class="js-tg" target="_blank" rel="noopener" href="#">Telegram</a>
+          <a class="js-mail" href="#"><span class="js-mail-txt"></span></a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="foot.services"></h4>
+          <a href="#prices" data-i18n="foot.s1"></a>
+          <a href="#prices" data-i18n="foot.s2"></a>
+          <a href="#prices" data-i18n="foot.s3"></a>
+          <a href="#prices" data-i18n="foot.s4"></a>
+          <a href="#edit" data-i18n="foot.s5"></a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="foot.sections"></h4>
+          <a href="#works" data-i18n="nav.works"></a>
+          <a href="#prices" data-i18n="nav.prices"></a>
+          <a href="#how" data-i18n="nav.how"></a>
+          <a href="#faq" data-i18n="nav.faq"></a>
+          <a href="#blog" data-i18n="nav.blog"></a>
+        </div>
+        <div class="foot-col">
+          <h4 data-i18n="foot.cities"></h4>
+          <p data-i18n="foot.citiesTxt"></p>
+        </div>
+      </div>
+      <div class="foot-bot">
+        <span data-i18n="foot.copy"></span>
+        <a href="./privacy.html" data-i18n="foot.privacy"></a>
+      </div>
+    </footer>
+
+    <!-- просмотр ролика -->
+    <div class="player" id="player" hidden>
+      <button class="player-x" id="playerX" type="button" aria-label="×">×</button>
+      <video id="playerVid" playsinline controls preload="none"></video>
+    </div>
 
     <script type="module" src="./src/home/main.js"></script>
   </body>

@@ -1,18 +1,7 @@
 // Переключатель «Старт · Бизнес · Премиум» на концепт-сайтах: один бизнес в трёх уровнях сайта.
 // Использование: levelBar(i18n, 'tobe', 'start') — бренд из FAMILIES, текущий уровень.
-export const FAMILIES = {
-  tobe: { start: 'tobe-start', business: 'tobe-business', premium: 'tobe-burger' },
-  jel: { start: 'jel-start', business: 'jel-business', premium: 'jel-wear' },
-  kezek: { start: 'kezek-barber', business: 'kezek-business', premium: 'kezek-club' },
-  utro: { start: 'utro-start', business: 'utro-business', premium: 'utro-lab' },
-  sila: { start: 'sila-start', business: 'sila-business', premium: 'sila-pro' },
-  ulybka: { start: 'ulybka-start', business: 'ulybka-business', premium: 'ulybka-pro' },
-  blesk: { start: 'blesk-start', business: 'blesk-business', premium: 'blesk-pro' },
-  gul: { start: 'gul-start', business: 'gul-business', premium: 'gul-atelier' },
-  sheber: { start: 'sheber-start', business: 'sheber-business', premium: 'sheber-pro' },
-  bilim: { start: 'bilim-start', business: 'bilim-business', premium: 'bilim-academy' },
-  arai: { start: 'arai-start', business: 'arai-business', premium: 'arai-atelier' },
-};
+// Уровни сайтов убраны с портфолио 07.12.2026: в каждом бренде остался один сайт, переключатель не показывается.
+export const FAMILIES = {};
 // Название бренда для примеров на главной
 export const BRANDS = { tobe: 'ТӨБЕ', jel: 'JEL', kezek: 'KEZEK', utro: 'Утро', sila: 'Сила', ulybka: 'Улыбка', blesk: 'Блеск', gul: 'GÜL', sheber: 'ШЕБЕР', bilim: 'BILIM', arai: 'ARAI' };
 const NAMES = {

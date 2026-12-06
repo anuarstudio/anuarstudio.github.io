@@ -1,4 +1,4 @@
-@import '../utro-start/style.css';
+@import './base.css';
 
 .btn.sm { padding: 9px 16px; font-size: 13px; }
 .btn.full { width: 100%; }

@@ -1,4 +1,4 @@
-@import '../ulybka-start/style.css';
+@import './base.css';
 
 .links { display: flex; gap: 24px; }
 .links a { text-decoration: none; font-weight: 800; font-size: 15px; }

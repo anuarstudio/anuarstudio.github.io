@@ -68,6 +68,10 @@ function personalize(brand, name) {
 }
 
 export function protoBanner(i18n, brand, portfolioHref = '../../') {
+  // ничего не торчит вбок: иначе на телефоне после pinch-zoom страница «разъезжается» шире экрана
+  const ox = document.createElement('style');
+  ox.textContent = 'html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}';
+  document.head.append(ox);
   const lead = leadName();
   const shown = lead || brand;
   const bar = document.createElement('div');

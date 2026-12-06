@@ -9,7 +9,7 @@ import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { $, $$, money, fill, az, toast } from '../../shared/kit.js';
-import { MENU, CATS, LI, IMG } from '../utro-start/data.js';
+import { MENU, CATS, LI, IMG } from './data.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const SIZE = [['s', 0], ['m', 300], ['l', 500]];

@@ -11,7 +11,7 @@ import { protoBanner } from '../../shared/proto.js';
 import { levelBar } from '../../shared/levels.js';
 import { wa, CONTACT } from '../../shared/config.js';
 import { $, $$, money, fill, az, nextDays, dayKey, busy, toast } from '../../shared/kit.js';
-import { DIRS, COACHES, WEEK, PASSES, LI } from '../sila-start/data.js';
+import { DIRS, COACHES, WEEK, PASSES, LI } from './data.js';
 import { drawBody } from './body.js';
 
 gsap.registerPlugin(ScrollTrigger);

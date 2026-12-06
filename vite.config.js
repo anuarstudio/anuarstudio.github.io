@@ -17,7 +17,12 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 900,
     rollupOptions: {
-      input: { main: r('./index.html'), city: r('./city.html'), ...sites },
+      input: {
+        main: r('./index.html'),
+        privacy: r('./privacy.html'),
+        ...Object.fromEntries(readdirSync(r('./blog')).filter((f) => f.endsWith('.html')).map((f) => ['blog-' + f.slice(0, -5), r('./blog/' + f)])),
+        ...sites,
+      },
     },
   },
 });

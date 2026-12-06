@@ -1,577 +1,553 @@
-// Главная портфолио: первый экран, работы, уровни сайтов, монтаж, как работаю, контакт.
-import '../../shared/base.css';
+// Главная Anuar Studio: первый экран, услуги, лучшие проекты, монтаж, цены, доверие, обо мне, этапы, вопросы, статьи.
+// Лёгкая: без 3D и библиотек — только CSS-анимации и IntersectionObserver.
 import './style.css';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { createI18n } from '../../shared/i18n.js';
-import { wa, CONTACT, PRICES, SERVICE_PRICES } from '../../shared/config.js';
-import { PROJECTS } from '../../shared/projects.js';
-import { guard } from '../../shared/guard.js';
-guard();
-import { FAMILIES, BRANDS } from '../../shared/levels.js';
+import { wa, CONTACT, HOME_PRICES as P } from '../../shared/config.js';
 
-gsap.registerPlugin(ScrollTrigger);
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const mobile = matchMedia('(max-width: 900px), (pointer: coarse)').matches;
-const showAll = new URLSearchParams(location.search).has('all');
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// ===== ЛУЧШИЕ ПРОЕКТЫ: папка в sites/ и скрин в public/media/works/<папка>.webp =====
+// first — какие показывать сразу (остальные по кнопке «Показать все»).
+const WORKS = [
+  { id: 'kilt-realty', name: 'KILT', n: 'realty', big: true },
+  { id: 'jel-wear', name: 'JEL', n: 'wear' },
+  { id: 'tobe-burger', name: 'ТӨБЕ', n: 'burger' },
+  { id: 'kezek-barber', name: 'KEZEK', n: 'barber' },
+  { id: 'rul-auto', name: 'RUL', n: 'auto', big: true },
+  { id: 'sila-pro', name: 'Сила', n: 'fit' },
+  { id: 'komir-grill', name: 'KÖMIR', n: 'grill' },
+  { id: 'utro-business', name: 'Утро', n: 'coffee' },
+  { id: 'blesk-start', name: 'Блеск', n: 'detail' },
+  { id: 'dos-vet', name: 'DOS', n: 'vet' },
+  { id: 'fix-point', name: 'FIX point', n: 'fix' },
+  { id: 'aru-skin', name: 'ARU skin', n: 'skin' },
+  { id: 'ulybka-business', name: 'Улыбка', n: 'dent' },
+  { id: 'gul-business', name: 'GÜL', n: 'flowers' },
+  { id: 'sheber-start', name: 'ШЕБЕР', n: 'repair' },
+  { id: 'bilim-business', name: 'BILIM', n: 'courses' },
+  { id: 'arai-start', name: 'ARAI', n: 'beauty' },
+];
+const FIRST = 8;
+
+// ===== ОБРАЗЦЫ МОНТАЖА: public/media/video/<id>.prev.mp4 (превью), .mp4 (полный), .jpg (обложка) =====
+const REELS = ['reel-coffee-premium', 'reel-barber-premium', 'reel-fitness-premium', 'reel-beauty-premium', 'reel-auto-premium', 'reel-clinic-premium', 'motion-brand', '2d-explainer'];
+
+// ===== ОТЗЫВЫ: только настоящие. Пока массив пуст — секция не показывается.
+// Пример: { name: 'Имя, бизнес', text: 'Текст отзыва', src: 'WhatsApp' }
+const REVIEWS = [];
+
+// ===== СТАТЬИ: файлы blog/<slug>.html =====
+const BLOG = ['sayt-ili-instagram', 'skolko-stoit-sayt', 'kak-popast-v-2gis-i-google', 'zayavki-v-whatsapp'];
+
+const money = (v, l) => {
+  const f = (n) => n.toLocaleString('ru-RU').replace(/ /g, ' ');
+  const from = { ru: 'от', kz: '', en: 'from' }[l];
+  const tail = { ru: '', kz: ' бастап', en: '' }[l];
+  if (Array.isArray(v)) return `${f(v[0])}–${f(v[1])} ₸`;
+  return l === 'kz' ? `${f(v)} ₸${tail}` : `${from} ${f(v)} ₸`;
+};
 
 const T = {
   ru: {
-    meta: { title: 'Ануар — сайты, которые продают' },
-    nav: { works: 'Работы', tiers: 'Уровни', edit: 'Монтаж', how: 'Как работаю', city: '3D-город' },
+    meta: { title: 'Anuar Studio — сайты под ключ в Караганде и по Казахстану' },
+    nav: { wa: 'WhatsApp', menu: 'Меню', services: 'Услуги', works: 'Портфолио', prices: 'Цены', trust: 'Гарантии', how: 'Как я работаю', faq: 'Вопросы', blog: 'Полезное', call: 'Позвонить', discuss: 'Обсудить проект' },
     hero: {
-      k: 'Ануар · сайты по всему Казахстану',
-      h: 'Сайты, которые <em>продают</em>',
-      sub: 'Для бизнеса Казахстана: меню, каталог, запись и заказ прямо в WhatsApp. Ещё видео, бренд и боты.',
-      cta1: 'Смотреть работы',
-      cta2: 'Написать в WhatsApp',
-      free: 'Прототип<br><b>бесплатно</b>',
-      ring: 'БЕСПЛАТНЫЙ ПРОТОТИП · САЙТЫ · ВИДЕО · БОТЫ · ',
+      k: 'Anuar Studio · Караганда и весь Казахстан',
+      h: 'Создаю сайты <em>под ключ</em>',
+      t1: 'Сайты и магазины', t2: 'Монтаж рилс', t3: 'Домен и хостинг', t4: 'SEO',
+      cta1: 'Написать в WhatsApp', cta2: 'Смотреть портфолио',
     },
-    pick: {
-      k: '17 готовых решений для ниш',
-      h: 'Сайт <em>под ваш бизнес</em> — за 10 секунд',
-      sub: 'Выберите нишу и впишите название: откроется готовый концепт уже с вашим именем. Прототип с вашими ценами и фото соберу бесплатно.',
-      step1: '1 · Ваша ниша', step2: '2 · Название бизнеса', ph: 'Например, Aru Beauty',
-      go: 'Открыть мой сайт', choose: 'Сначала выберите нишу', you: 'Ваш бизнес',
-      none: 'Нет вашей ниши? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — соберу прототип под вас.',
+    stats: { since: 'год старта', projects: 'проектов: сайты, рилсы, боты', geo: 'работаю онлайн' },
+    ticker: ['Лендинги', 'Интернет-магазины', 'Чат-боты с ИИ', 'Монтаж рилс', 'Домен и хостинг', 'SEO', 'Заявки в WhatsApp'],
+    services: {
+      k: 'Услуги', h: 'Всё, чтобы бизнес <em>появился в сети</em>',
+      list: [
+        ['Сайты и лендинги', 'Одностраничник или большой сайт: дизайн, тексты, адаптация под телефон.'],
+        ['Интернет-магазины', 'Каталог, корзина и заказ сразу в WhatsApp или Telegram.'],
+        ['Онлайн-сервисы', 'Запись, бронь, личный кабинет, своя мини-CRM.'],
+        ['Чат-боты с ИИ', 'Отвечает клиентам 24/7, собирает заявки, знает ваши цены.'],
+        ['Монтаж рилс', 'Динамичные ролики для Instagram и TikTok с субтитрами.'],
+        ['Домен, хостинг, SEO', 'Подключу домен .kz, настрою SSL, выведу в Google и 2ГИС.'],
+      ],
     },
-    works: { h: 'Работы', sub: 'Концепты открыты всем. Прототипы для реальных бизнесов — без названий, пока владелец не разрешил.', all: 'Все', open: 'Открыть сайт', case: 'Кейс', hidden: 'Название скрыто', ask: 'Покажу в WhatsApp', concept: 'Концепт', city: 'Все работы — в 3D-городе', cityT: 'Кварталы сайтов, видео, бренда и ботов. Можно погулять.', cityGo: 'Открыть город' },
-    tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
-    tiers: {
-      h: 'Три уровня',
-      sub: 'Выбираете по задаче. Уровень можно поднять потом — сайт не переделывается с нуля.',
-      price: 'Цена — после прототипа',
-      termsH: 'Как платите',
-      terms: [['Прототип — 0 ₸', 'Собираю главную под вас. Не понравилось — ничего не должны.'], ['50% — после «да»', 'Одобрили прототип — начинаю полный сайт.'], ['50% — после запуска', 'Сайт на вашем домене, заявки идут в WhatsApp. Срок называю до старта, обычно около недели.'], ['Месяц правок — бесплатно', 'Дальше по желанию поддержка от 5 000 ₸/мес: хостинг, домен, цены, мелкие правки.']],
-      ex: 'Один бизнес — три уровня, сравните',
-      cta: 'Хочу такой',
-      more: 'Не знаете, какой нужен? <a class="js-wa" target="_blank" rel="noopener" href="#">Напишите</a> — подскажу за пару минут.',
-      list: {
-        start: ['Быстро и понятно', ['Одна страница: услуги, цены, фото', 'Удобно открывается с телефона', 'Кнопка WhatsApp и карта 2ГИС', 'Плавные анимации при скролле']],
-        business: ['Свой дизайн и вау-эффект', ['Дизайн с нуля под ваш бренд', '3D-сцена или интерактив под нишу', 'Запись или заказ в WhatsApp', 'Три языка: RU · KZ · EN']],
-        premium: ['Сайт, который продаёт сам', ['Меню или каталог с корзиной', 'Допы, размеры, акции, расчёт цены', 'Заказ приходит готовым списком', 'Фото-продукт, фирменный стиль, бот']],
-      },
+    works: {
+      k: 'Портфолио', h: 'Лучшие <em>проекты</em>',
+      sub: 'Концепты сайтов для разных ниш — с анимацией, корзиной и записью. Нажмите, чтобы открыть живой сайт.',
+      tag: 'Концепт', open: 'Открыть сайт', more: 'Показать все проекты', less: 'Свернуть',
+      n: { realty: 'Недвижимость', wear: 'Магазин одежды', burger: 'Бургерная с корзиной', barber: 'Барбершоп, онлайн-запись', auto: 'Автошкола', fit: 'Фитнес-клуб', grill: 'Доставка шашлыка', coffee: 'Кофейня, предзаказ', detail: 'Детейлинг', vet: 'Ветклиника 24/7', fix: 'Ремонт телефонов', skin: 'Косметика с доставкой', dent: 'Стоматология', flowers: 'Цветы и подарки', repair: 'Ремонт квартир', courses: 'Курсы и обучение', beauty: 'Салон красоты' },
     },
     edit: {
-      h: 'Монтаж <em>рилсов</em>',
-      sub: 'Один и тот же материал в трёх уровнях монтажа, 10–15 секунд. Выберите нишу и сравните.',
-      niche: { coffee: 'Кофейня', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг', barber: 'Барбершоп', beauty: 'Салон красоты', flowers: 'Цветы', renovation: 'Ремонт', courses: 'Курсы' },
+      k: 'Монтаж', h: 'Рилсы, которые <em>смотрят до конца</em>',
+      sub: 'Образцы монтажа: ритм, субтитры, графика. Нажмите, чтобы посмотреть со звуком.',
+      note: 'Образцы собраны на стоковых кадрах, бренды в роликах вымышленные.',
+      n: { 'reel-coffee-premium': 'Кофейня', 'reel-barber-premium': 'Барбершоп', 'reel-fitness-premium': 'Фитнес', 'reel-beauty-premium': 'Салон красоты', 'reel-auto-premium': 'Автосервис', 'reel-clinic-premium': 'Клиника', 'motion-brand': 'Моушн-дизайн', '2d-explainer': '2D-анимация' },
+    },
+    prices: {
+      k: 'Цены', h: 'Прозрачные <em>цены</em>', sub: 'Точная сумма — после короткого разговора о задаче. Цены в тенге.',
+      per: { support: '/ мес', reel: 'за ролик' },
       list: {
-        start: ['Склейка и музыка', ['Хук-плашка в первую секунду', 'Спокойные склейки под музыку', 'Подписи и призыв в конце', 'Своя музыка, без проблем с правами']],
-        business: ['Ролик в цветах бренда', ['Хук сразу, без заставок', 'Смена ритма, переходы в движении', 'Шторка «до/после», живые субтитры', 'Плашка цены и кнопка-призыв']],
-        premium: ['Моушн и звук', ['Всё из «Бизнеса»', 'Сплит-экран или «до/после» на старте', 'Склейки в бит, слова по одному', 'Наклейка цены, свет, зерно, частицы', 'Звук на каждой склейке']],
+        landing: ['Лендинг / визитка', 'Одностраничный сайт: услуги, цены, фото, кнопка заявки.'],
+        multi: ['Многостраничный сайт', 'Несколько страниц: услуги, о компании, портфолио, контакты.'],
+        shop: ['Интернет-магазин', 'Каталог, фильтры, корзина, заказы в WhatsApp/Telegram.'],
+        service: ['Онлайн-сервис', 'Запись, бронирование, личный кабинет, админка.'],
+        aibot: ['Чат-бот с ИИ', 'Бот в Telegram или WhatsApp, отвечает по вашим данным.'],
+        support: ['Поддержка и доработки', 'Правки, новые блоки, обновление цен и фото.'],
+        reel: ['Монтаж рилс', 'Ролик до 60 секунд с субтитрами и музыкой.'],
       },
-      base: 'за ролик, цена по длине',
-      extra: '+200–500 ₸ за моушн-графику',
-      note: 'Бренды в роликах вымышленные — это образцы на стоковых кадрах Pexels. Ваш ролик соберу из ваших съёмок.',
-      own: 'Мои ролики · NoCapTeam',
-      cta: 'Хочу такой ролик',
-      sound: 'Звук',
+      inclH: 'Что входит в каждый сайт',
+      incl: ['Адаптация под все устройства', 'Базовое SEO', 'SSL и быстрая загрузка', 'Заявки в WhatsApp и Telegram', 'Домен и хостинг на год', 'Наполнение текстами и фото', 'Месяц поддержки бесплатно'],
+      cta: 'Обсудить',
+    },
+    trust: {
+      k: 'Гарантии', h: 'Почему со мной <em>спокойно</em>',
+      list: [
+        ['Оплата по этапам', 'Предоплата 50%, остальное — после запуска сайта.'],
+        ['Правки включены', 'Дорабатываю, пока дизайн и тексты не устроят.'],
+        ['Всё оформлено на вас', 'Домен и доступы — ваши, сайт не «заложник» разработчика.'],
+        ['Встреча вживую', 'В Караганде можно встретиться лично, по стране — созвон.'],
+      ],
+    },
+    reviews: { k: 'Отзывы', h: 'Что говорят <em>клиенты</em>' },
+    about: {
+      k: 'Обо мне', h: 'Привет, я <em>Ануар Ахметов</em>',
+      p1: 'Делаю сайты, ботов и монтаж с 2025 года — за это время больше 50 проектов. Сам веду каждый проект: от идеи и текстов до запуска и поддержки.',
+      p2: 'Живу в Караганде — здесь можно встретиться лично. По всему Казахстану и СНГ работаю онлайн.',
+      cta: 'Написать мне',
     },
     how: {
-      h: 'Как работаю',
-      s1: 'Пишете в WhatsApp', s1t: 'Ниша и пара слов о бизнесе — этого хватит.',
-      s2: 'Бесплатный прототип', s2t: 'Собираю главную под вас. Смотрите и решаете.',
-      s3: 'Правки и запуск', s3t: 'Домен, хостинг, заявки в WhatsApp. Помогаю после запуска.',
-      also: 'Ещё делаю',
-      srv: { reel: ['Рилс', 'за ролик, цена зависит от длины'], video: ['Видео и реклама', 'ролик до 3 минут'], anim: ['2D-анимация', 'анимированный логотип или короткий ролик'], brand: ['Логотип и бренд', 'логотип, цвета, аватарка'], bot: ['Бот для заявок', 'Telegram или WhatsApp'] },
+      k: 'Этапы', h: 'Как я <em>работаю</em>',
+      list: [
+        ['Заявка', 'Пишете в WhatsApp или Telegram — коротко о бизнесе.'],
+        ['Обсуждение', 'Созвон 15 минут: задача, сроки, точная цена.'],
+        ['Дизайн и разработка', 'Показываю результат по ходу, вносим правки.'],
+        ['Запуск', 'Домен, хостинг, SEO, заявки — всё подключаю сам.'],
+        ['Поддержка', 'Месяц бесплатно, дальше — по желанию.'],
+      ],
     },
-    contact: { h: 'Давайте<br>сделаем', sub: 'Расскажите о бизнесе — соберу прототип бесплатно и без обязательств.', cta: 'Написать в WhatsApp' },
-    wa: { hi: 'Здравствуйте, Ануар! Хочу сайт.', tier: 'Здравствуйте, Ануар! Интересует сайт уровня ', niche: 'Здравствуйте, Ануар! Покажите прототип для ниши: ', reel: 'Здравствуйте, Ануар! Хочу рилс уровня ' },
+    faq: {
+      k: 'Вопросы', h: 'Частые <em>вопросы</em>',
+      list: [
+        ['Сколько делается сайт?', 'Лендинг — обычно 5–7 дней. Магазин или сервис — от 2 до 4 недель, зависит от объёма.'],
+        ['Что нужно от меня?', 'Название, услуги, цены, контакты и фото, если есть. Тексты могу написать сам, недостающие фото — подобрать.'],
+        ['Домен и хостинг входят в цену?', 'Да, на первый год. Потом продление — по цене регистратора, без моей наценки.'],
+        ['Смогу ли я сам менять цены и фото?', 'Да, если нужна админка — сделаю. Или просто напишите мне, поправлю.'],
+        ['Работаете с другими городами?', 'Да, по всему Казахстану и СНГ — онлайн. В Караганде можно встретиться.'],
+        ['Как оплачивать?', 'Kaspi или перевод: 50% перед стартом, 50% после запуска.'],
+      ],
+    },
+    blog: {
+      k: 'Полезно для бизнеса', h: 'Короткие <em>советы</em>', read: 'Читать',
+      list: {
+        'sayt-ili-instagram': ['Сайт или Instagram: что нужно бизнесу', 'Почему одной страницы в соцсетях мало и когда сайт окупается.'],
+        'skolko-stoit-sayt': ['Сколько стоит сайт в Казахстане', 'Из чего складывается цена и за что не стоит переплачивать.'],
+        'kak-popast-v-2gis-i-google': ['Как попасть в 2ГИС и Google Карты', 'Пошагово: карточка компании, фото, отзывы и ссылка на сайт.'],
+        'zayavki-v-whatsapp': ['Заявки с сайта прямо в WhatsApp', 'Как сделать, чтобы клиент оставлял заказ в пару касаний.'],
+      },
+    },
+    cta: { h: 'Обсудим <em>ваш проект?</em>', sub: 'Напишите пару слов о бизнесе — отвечу в течение дня и назову цену.', wa: 'Написать в WhatsApp' },
+    foot: {
+      about: 'Сайты, боты и монтаж под ключ в Караганде, по Казахстану и СНГ.',
+      contacts: 'Контакты', services: 'Услуги', sections: 'Разделы', cities: 'Города',
+      s1: 'Лендинги', s2: 'Интернет-магазины', s3: 'Чат-боты с ИИ', s4: 'Домен, хостинг, SEO', s5: 'Монтаж рилс',
+      citiesTxt: 'Караганда — лично. Астана, Алматы, Шымкент и весь Казахстан, СНГ — онлайн.',
+      copy: '© 2025–2026 Ахметов Ануар · Anuar Studio', privacy: 'Политика конфиденциальности',
+    },
+    waText: 'Здравствуйте! Хочу обсудить сайт.',
   },
+
   kz: {
-    meta: { title: 'Ануар — сататын сайттар' },
-    nav: { works: 'Жұмыстар', tiers: 'Деңгейлер', edit: 'Монтаж', how: 'Қалай жұмыс істеймін', city: '3D-қала' },
+    meta: { title: 'Anuar Studio — Қарағанды мен бүкіл Қазақстанда сайттар' },
+    nav: { wa: 'WhatsApp', menu: 'Мәзір', services: 'Қызметтер', works: 'Портфолио', prices: 'Бағалар', trust: 'Кепілдіктер', how: 'Қалай жұмыс істеймін', faq: 'Сұрақтар', blog: 'Пайдалы', call: 'Қоңырау шалу', discuss: 'Жобаны талқылау' },
     hero: {
-      k: 'Ануар · бүкіл Қазақстан бойынша сайттар',
-      h: '<em>Сататын</em> сайттар',
-      sub: 'Қазақстан бизнесіне: мәзір, каталог, жазылу және WhatsApp арқылы тапсырыс. Сондай-ақ видео, бренд және боттар.',
-      cta1: 'Жұмыстарды көру',
-      cta2: 'WhatsApp-қа жазу',
-      free: 'Прототип<br><b>тегін</b>',
-      ring: 'ТЕГІН ПРОТОТИП · САЙТТАР · ВИДЕО · БОТТАР · ',
+      k: 'Anuar Studio · Қарағанды және бүкіл Қазақстан',
+      h: 'Сайттарды <em>толық дайын</em> етіп жасаймын',
+      t1: 'Сайттар мен дүкендер', t2: 'Рилс монтажы', t3: 'Домен және хостинг', t4: 'SEO',
+      cta1: 'WhatsApp-қа жазу', cta2: 'Портфолионы көру',
     },
-    pick: {
-      k: 'Салаларға арналған 17 дайын шешім',
-      h: 'Сайт <em>сіздің бизнесіңізге</em> — 10 секундта',
-      sub: 'Салаңызды таңдап, атауын жазыңыз: дайын концепт бірден сіздің атыңызбен ашылады. Бағаларыңыз бен фотоларыңызбен прототипті тегін жинаймын.',
-      step1: '1 · Салаңыз', step2: '2 · Бизнес атауы', ph: 'Мысалы, Aru Beauty',
-      go: 'Менің сайтымды ашу', choose: 'Алдымен саланы таңдаңыз', you: 'Сіздің бизнесіңіз',
-      none: 'Салаңыз жоқ па? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — сізге арнап прототип жинаймын.',
+    stats: { since: 'бастаған жыл', projects: 'жоба: сайт, рилс, бот', geo: 'онлайн жұмыс' },
+    ticker: ['Лендингтер', 'Интернет-дүкендер', 'ЖИ чат-боттары', 'Рилс монтажы', 'Домен және хостинг', 'SEO', 'WhatsApp-қа өтінімдер'],
+    services: {
+      k: 'Қызметтер', h: 'Бизнесіңіз <em>интернетте</em> болуы үшін',
+      list: [
+        ['Сайттар мен лендингтер', 'Бір беттік немесе үлкен сайт: дизайн, мәтін, телефонға бейімдеу.'],
+        ['Интернет-дүкендер', 'Каталог, себет және тапсырыс бірден WhatsApp не Telegram-ға.'],
+        ['Онлайн-сервистер', 'Жазылу, брондау, жеке кабинет, шағын CRM.'],
+        ['ЖИ чат-боттары', 'Клиенттерге 24/7 жауап береді, өтінім жинайды.'],
+        ['Рилс монтажы', 'Instagram мен TikTok үшін субтитрі бар серпінді роликтер.'],
+        ['Домен, хостинг, SEO', '.kz домен, SSL, Google мен 2ГИС-ке шығару.'],
+      ],
     },
-    works: { h: 'Жұмыстар', sub: 'Концепттер бәріне ашық. Нақты бизнеске арналған прототиптер — иесі рұқсат бергенше атаусыз.', all: 'Барлығы', open: 'Сайтты ашу', case: 'Кейс', hidden: 'Атауы жасырын', ask: 'WhatsApp-та көрсетемін', concept: 'Концепт', city: 'Барлық жұмыс — 3D-қалада', cityT: 'Сайт, видео, бренд және бот орамдары. Серуендеуге болады.', cityGo: 'Қаланы ашу' },
-    tier: { start: 'Старт', business: 'Бизнес', premium: 'Премиум' },
-    tiers: {
-      h: 'Үш деңгей',
-      sub: 'Міндетке қарай таңдайсыз. Деңгейді кейін көтеруге болады — сайт нөлден қайта жасалмайды.',
-      price: 'Бағасы — прототиптен кейін',
-      termsH: 'Қалай төлейсіз',
-      terms: [['Прототип — 0 ₸', 'Басты бетті сізге арнап жинаймын. Ұнамаса — ештеңе төлемейсіз.'], ['50% — «иә» деген соң', 'Прототипті мақұлдасаңыз — толық сайтты бастаймын.'], ['50% — іске қосқан соң', 'Сайт өз доменіңізде, өтінімдер WhatsApp-қа келеді. Мерзімін бастамас бұрын айтамын, әдетте бір аптадай.'], ['Бір ай түзету — тегін', 'Кейін қаласаңыз, қолдау айына 5 000 ₸-ден: хостинг, домен, бағалар, ұсақ түзетулер.']],
-      ex: 'Бір бизнес — үш деңгей, салыстырыңыз',
-      cta: 'Маған да осындай',
-      more: 'Қайсысы керек екенін білмейсіз бе? <a class="js-wa" target="_blank" rel="noopener" href="#">Жазыңыз</a> — бірнеше минутта айтамын.',
-      list: {
-        start: ['Жылдам әрі түсінікті', ['Бір бет: қызметтер, бағалар, фото', 'Телефоннан ыңғайлы ашылады', 'WhatsApp батырмасы және 2ГИС картасы', 'Скроллдағы жайлы анимациялар']],
-        business: ['Өз дизайныңыз және вау-эффект', ['Брендіңізге нөлден дизайн', 'Салаға арналған 3D-сахна не интерактив', 'WhatsApp арқылы жазылу не тапсырыс', 'Үш тіл: RU · KZ · EN']],
-        premium: ['Өзі сататын сайт', ['Себеті бар мәзір не каталог', 'Қосымшалар, өлшемдер, акциялар, баға есебі', 'Тапсырыс дайын тізіммен келеді', 'Фото-өнім, фирмалық стиль, бот']],
-      },
+    works: {
+      k: 'Портфолио', h: 'Үздік <em>жобалар</em>',
+      sub: 'Әр салаға арналған сайт концептері — анимация, себет, жазылу. Ашу үшін басыңыз.',
+      tag: 'Концепт', open: 'Сайтты ашу', more: 'Барлық жобалар', less: 'Жасыру',
+      n: { realty: 'Жылжымайтын мүлік', wear: 'Киім дүкені', burger: 'Себеті бар бургерхана', barber: 'Барбершоп, онлайн жазылу', auto: 'Автомектеп', fit: 'Фитнес-клуб', grill: 'Шашлық жеткізу', coffee: 'Кофехана, алдын ала тапсырыс', detail: 'Детейлинг', vet: 'Ветклиника 24/7', fix: 'Телефон жөндеу', skin: 'Косметика жеткізу', dent: 'Стоматология', flowers: 'Гүлдер мен сыйлықтар', repair: 'Пәтер жөндеу', courses: 'Курстар', beauty: 'Сұлулық салоны' },
     },
     edit: {
-      h: 'Рилс <em>монтажы</em>',
-      sub: 'Бір материал — монтаждың үш деңгейінде, 10–15 секунд. Саланы таңдап, салыстырыңыз.',
-      niche: { coffee: 'Кофехана', fitness: 'Фитнес', clinic: 'Стоматология', auto: 'Детейлинг', barber: 'Барбершоп', beauty: 'Сұлулық салоны', flowers: 'Гүлдер', renovation: 'Жөндеу', courses: 'Курстар' },
+      k: 'Монтаж', h: 'Соңына дейін <em>көретін</em> рилстер',
+      sub: 'Монтаж үлгілері: ырғақ, субтитр, графика. Дыбыспен көру үшін басыңыз.',
+      note: 'Үлгілер стоктық кадрлардан жиналған, брендтер ойдан алынған.',
+      n: { 'reel-coffee-premium': 'Кофехана', 'reel-barber-premium': 'Барбершоп', 'reel-fitness-premium': 'Фитнес', 'reel-beauty-premium': 'Сұлулық салоны', 'reel-auto-premium': 'Автосервис', 'reel-clinic-premium': 'Клиника', 'motion-brand': 'Моушн-дизайн', '2d-explainer': '2D анимация' },
+    },
+    prices: {
+      k: 'Бағалар', h: 'Ашық <em>бағалар</em>', sub: 'Нақты баға — тапсырманы қысқа талқылағаннан кейін. Бағалар теңгемен.',
+      per: { support: '/ ай', reel: 'бір ролик' },
       list: {
-        start: ['Желімдеу және музыка', ['Бірінші секундта хук-плашка', 'Музыкамен сабырлы желімдеу', 'Жазулар және соңында шақыру', 'Өз музыкам, авторлық құқық мәселесі жоқ']],
-        business: ['Бренд түстеріндегі ролик', ['Хук бірден, заставкасыз', 'Ырғақ ауысуы, қозғалыстағы ауысулар', '«Дейін/кейін» шторкасы, жанды субтитрлер', 'Баға плашкасы және шақыру батырмасы']],
-        premium: ['Моушн және дыбыс', ['«Бизнестегі» бәрі', 'Басында сплит-экран не «дейін/кейін»', 'Бит бойынша желімдеу, сөздер бір-бірлеп', 'Баға жапсырмасы, жарық, түйір, бөлшектер', 'Әр желімдеуде дыбыс']],
+        landing: ['Лендинг / визитка', 'Бір беттік сайт: қызметтер, бағалар, фото, өтінім батырмасы.'],
+        multi: ['Көп беттік сайт', 'Бірнеше бет: қызметтер, компания туралы, портфолио, байланыс.'],
+        shop: ['Интернет-дүкен', 'Каталог, сүзгі, себет, тапсырыстар WhatsApp/Telegram-ға.'],
+        service: ['Онлайн-сервис', 'Жазылу, брондау, жеке кабинет, админка.'],
+        aibot: ['ЖИ чат-боты', 'Telegram не WhatsApp боты, сіздің деректеріңіз бойынша жауап береді.'],
+        support: ['Қолдау және жетілдіру', 'Түзетулер, жаңа блоктар, бағалар мен фотоны жаңарту.'],
+        reel: ['Рилс монтажы', '60 секундқа дейінгі ролик, субтитр мен музыка.'],
       },
-      base: 'бір ролик, бағасы ұзақтығына қарай',
-      extra: 'моушн-графика үшін +200–500 ₸',
-      note: 'Роликтердегі брендтер ойдан шығарылған — бұл Pexels стоктық кадрларындағы үлгілер. Сіздің роликті өз түсірілімдеріңізден жинаймын.',
-      own: 'Менің роликтерім · NoCapTeam',
-      cta: 'Маған осындай ролик',
-      sound: 'Дыбыс',
+      inclH: 'Әр сайтқа не кіреді',
+      incl: ['Барлық құрылғыларға бейімдеу', 'Базалық SEO', 'SSL және жылдам жүктелу', 'WhatsApp пен Telegram-ға өтінімдер', 'Бір жылға домен мен хостинг', 'Мәтін мен фотомен толтыру', 'Бір ай тегін қолдау'],
+      cta: 'Талқылау',
+    },
+    trust: {
+      k: 'Кепілдіктер', h: 'Менімен <em>тыныш</em>',
+      list: [
+        ['Кезеңмен төлеу', '50% алдын ала, қалғаны — сайт іске қосылғаннан кейін.'],
+        ['Түзетулер кіреді', 'Дизайн мен мәтін ұнағанша жетілдіремін.'],
+        ['Бәрі сіздің атыңызда', 'Домен мен қолжетімділік — сіздікі.'],
+        ['Жүзбе-жүз кездесу', 'Қарағандыда кездесуге болады, басқа қалалармен — қоңырау.'],
+      ],
+    },
+    reviews: { k: 'Пікірлер', h: 'Клиенттер <em>не дейді</em>' },
+    about: {
+      k: 'Мен туралы', h: 'Сәлем, мен <em>Ануар Ахметов</em>',
+      p1: '2025 жылдан бері сайт, бот және монтаж жасаймын — осы уақытта 50-ден астам жоба. Әр жобаны өзім жүргіземін: идеядан бастап іске қосу мен қолдауға дейін.',
+      p2: 'Қарағандыда тұрамын — мұнда жүзбе-жүз кездесуге болады. Бүкіл Қазақстан мен ТМД бойынша онлайн жұмыс істеймін.',
+      cta: 'Маған жазу',
     },
     how: {
-      h: 'Қалай жұмыс істеймін',
-      s1: 'WhatsApp-қа жазасыз', s1t: 'Салаңыз бен бизнес туралы бірер сөз жеткілікті.',
-      s2: 'Тегін прототип', s2t: 'Сізге басты бетті жинаймын. Көріп, шешесіз.',
-      s3: 'Түзетулер және іске қосу', s3t: 'Домен, хостинг, WhatsApp-қа өтінімдер. Іске қосқаннан кейін де көмектесемін.',
-      also: 'Тағы жасаймын',
-      srv: { reel: ['Рилс', 'бір ролик, бағасы ұзақтығына байланысты'], video: ['Видео және жарнама', '3 минутқа дейінгі ролик'], anim: ['2D-анимация', 'анимациялық логотип не қысқа ролик'], brand: ['Логотип және бренд', 'логотип, түстер, аватарка'], bot: ['Өтінім боты', 'Telegram не WhatsApp'] },
+      k: 'Кезеңдер', h: 'Қалай <em>жұмыс істеймін</em>',
+      list: [
+        ['Өтінім', 'WhatsApp не Telegram-ға бизнес туралы қысқаша жазасыз.'],
+        ['Талқылау', '15 минуттық қоңырау: міндет, мерзім, нақты баға.'],
+        ['Дизайн және әзірлеу', 'Нәтижені барысында көрсетемін, түзетулер енгіземіз.'],
+        ['Іске қосу', 'Домен, хостинг, SEO, өтінімдер — бәрін өзім қосамын.'],
+        ['Қолдау', 'Бір ай тегін, кейін — қалауыңызша.'],
+      ],
     },
-    contact: { h: 'Бірге<br>жасайық', sub: 'Бизнесіңіз туралы айтыңыз — прототипті тегін әрі міндетсіз жинаймын.', cta: 'WhatsApp-қа жазу' },
-    wa: { hi: 'Сәлеметсіз бе, Ануар! Сайт керек.', tier: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі сайт қызықтырады: ', niche: 'Сәлеметсіз бе, Ануар! Мына салаға прототипті көрсетіңізші: ', reel: 'Сәлеметсіз бе, Ануар! Мына деңгейдегі рилс керек: ' },
+    faq: {
+      k: 'Сұрақтар', h: 'Жиі қойылатын <em>сұрақтар</em>',
+      list: [
+        ['Сайт қанша уақытта жасалады?', 'Лендинг — әдетте 5–7 күн. Дүкен не сервис — 2–4 апта, көлеміне байланысты.'],
+        ['Менен не керек?', 'Атауы, қызметтер, бағалар, байланыс және бар болса фото. Мәтінді өзім жаза аламын.'],
+        ['Домен мен хостинг бағаға кіре ме?', 'Иә, бірінші жылға. Кейін ұзарту — тіркеушінің бағасымен, үстемесіз.'],
+        ['Бағалар мен фотоны өзім өзгерте аламын ба?', 'Иә, админка керек болса — жасаймын. Немесе маған жазыңыз, түзетемін.'],
+        ['Басқа қалалармен жұмыс істейсіз бе?', 'Иә, бүкіл Қазақстан мен ТМД — онлайн. Қарағандыда кездесуге болады.'],
+        ['Қалай төлеймін?', 'Kaspi не аударым: 50% бастар алдында, 50% іске қосқаннан кейін.'],
+      ],
+    },
+    blog: {
+      k: 'Бизнеске пайдалы', h: 'Қысқа <em>кеңестер</em>', read: 'Оқу',
+      list: {
+        'sayt-ili-instagram': ['Сайт па, Instagram ба?', 'Неге әлеуметтік желідегі парақша жеткіліксіз.'],
+        'skolko-stoit-sayt': ['Қазақстанда сайт қанша тұрады', 'Баға неден құралады және неге артық төлемеу керек.'],
+        'kak-popast-v-2gis-i-google': ['2ГИС пен Google Картаға қалай шығу', 'Қадамдап: компания картасы, фото, пікірлер.'],
+        'zayavki-v-whatsapp': ['Сайттан өтінім тікелей WhatsApp-қа', 'Клиент тапсырысты екі рет басып қалдыратындай.'],
+      },
+    },
+    cta: { h: 'Жобаңызды <em>талқылайық па?</em>', sub: 'Бизнесіңіз туралы бірер сөз жазыңыз — бір күн ішінде жауап беріп, бағасын айтамын.', wa: 'WhatsApp-қа жазу' },
+    foot: {
+      about: 'Қарағанды, бүкіл Қазақстан және ТМД бойынша сайт, бот және монтаж.',
+      contacts: 'Байланыс', services: 'Қызметтер', sections: 'Бөлімдер', cities: 'Қалалар',
+      s1: 'Лендингтер', s2: 'Интернет-дүкендер', s3: 'ЖИ чат-боттары', s4: 'Домен, хостинг, SEO', s5: 'Рилс монтажы',
+      citiesTxt: 'Қарағанды — жүзбе-жүз. Астана, Алматы, Шымкент, бүкіл Қазақстан мен ТМД — онлайн.',
+      copy: '© 2025–2026 Ахметов Ануар · Anuar Studio', privacy: 'Құпиялылық саясаты',
+    },
+    waText: 'Сәлеметсіз бе! Сайт туралы сөйлескім келеді.',
   },
+
   en: {
-    meta: { title: 'Anuar — websites that sell' },
-    nav: { works: 'Work', tiers: 'Levels', edit: 'Editing', how: 'How I work', city: '3D city' },
+    meta: { title: 'Anuar Studio — turnkey websites in Kazakhstan' },
+    nav: { wa: 'WhatsApp', menu: 'Menu', services: 'Services', works: 'Portfolio', prices: 'Prices', trust: 'Guarantees', how: 'How I work', faq: 'FAQ', blog: 'Insights', call: 'Call', discuss: 'Discuss a project' },
     hero: {
-      k: 'Anuar · websites across Kazakhstan',
-      h: 'Websites that <em>sell</em>',
-      sub: 'For businesses in Kazakhstan: menus, catalogues, booking and orders straight to WhatsApp. Also video, branding and bots.',
-      cta1: 'See the work',
-      cta2: 'Message on WhatsApp',
-      free: 'Prototype<br><b>for free</b>',
-      ring: 'FREE PROTOTYPE · WEBSITES · VIDEO · BOTS · ',
+      k: 'Anuar Studio · Karaganda and all of Kazakhstan',
+      h: 'I build <em>turnkey</em> websites',
+      t1: 'Websites & stores', t2: 'Reels editing', t3: 'Domain & hosting', t4: 'SEO',
+      cta1: 'Message on WhatsApp', cta2: 'See portfolio',
     },
-    pick: {
-      k: '17 ready-made solutions by niche',
-      h: 'A site <em>for your business</em> in 10 seconds',
-      sub: 'Pick your niche and type your business name: a ready concept opens with your name already in it. I’ll build a prototype with your prices and photos for free.',
-      step1: '1 · Your niche', step2: '2 · Business name', ph: 'e.g. Aru Beauty',
-      go: 'Open my site', choose: 'Pick a niche first', you: 'Your business',
-      none: 'Don’t see your niche? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll build a prototype for you.',
+    stats: { since: 'started in', projects: 'projects: sites, reels, bots', geo: 'working online' },
+    ticker: ['Landing pages', 'Online stores', 'AI chatbots', 'Reels editing', 'Domain & hosting', 'SEO', 'Leads to WhatsApp'],
+    services: {
+      k: 'Services', h: 'Everything to get your business <em>online</em>',
+      list: [
+        ['Websites & landings', 'One page or a full site: design, copy, mobile-first.'],
+        ['Online stores', 'Catalog, cart and orders straight to WhatsApp or Telegram.'],
+        ['Online services', 'Booking, reservations, client accounts, a mini CRM.'],
+        ['AI chatbots', 'Answers clients 24/7, collects leads, knows your prices.'],
+        ['Reels editing', 'Punchy videos for Instagram and TikTok with captions.'],
+        ['Domain, hosting, SEO', '.kz domain, SSL, Google and 2GIS listing.'],
+      ],
     },
-    works: { h: 'Work', sub: 'Concepts are open to everyone. Prototypes for real businesses stay unnamed until the owner agrees.', all: 'All', open: 'Open site', case: 'Case study', hidden: 'Name hidden', ask: 'I’ll show it on WhatsApp', concept: 'Concept', city: 'All the work — in the 3D city', cityT: 'Districts for sites, video, branding and bots. Take a walk.', cityGo: 'Open the city' },
-    tier: { start: 'Start', business: 'Business', premium: 'Premium' },
-    tiers: {
-      h: 'Three levels',
-      sub: 'Pick by the job. You can level up later — the site isn’t rebuilt from scratch.',
-      price: 'Price after the prototype',
-      termsH: 'How you pay',
-      terms: [['Prototype — 0 ₸', 'I build your home page first. Don’t like it — you owe nothing.'], ['50% after your “yes”', 'Approve the prototype and I start the full site.'], ['50% after launch', 'Your own domain, requests go to WhatsApp. I name the timeline before we start, usually about a week.'], ['First month of edits — free', 'Then optional support from 5,000 ₸/month: hosting, domain, prices, small edits.']],
-      ex: 'One business, three levels — compare',
-      cta: 'I want this',
-      more: 'Not sure which one? <a class="js-wa" target="_blank" rel="noopener" href="#">Message me</a> — I’ll tell you in a couple of minutes.',
-      list: {
-        start: ['Quick and clear', ['One page: services, prices, photos', 'Opens nicely on phones', 'WhatsApp button and 2GIS map', 'Smooth scroll animations']],
-        business: ['Your own design and a wow moment', ['Design from scratch for your brand', 'A 3D scene or interactive for your niche', 'Booking or orders via WhatsApp', 'Three languages: RU · KZ · EN']],
-        premium: ['A site that sells by itself', ['Menu or catalogue with a cart', 'Add-ons, sizes, deals, live price', 'Orders arrive as a ready list', 'Product photos, brand identity, bot']],
-      },
+    works: {
+      k: 'Portfolio', h: 'Best <em>projects</em>',
+      sub: 'Website concepts for different niches — with animation, carts and booking. Tap to open the live site.',
+      tag: 'Concept', open: 'Open site', more: 'Show all projects', less: 'Show less',
+      n: { realty: 'Real estate', wear: 'Clothing store', burger: 'Burger place with cart', barber: 'Barbershop, booking', auto: 'Driving school', fit: 'Fitness club', grill: 'BBQ delivery', coffee: 'Coffee shop, pre-order', detail: 'Car detailing', vet: 'Vet clinic 24/7', fix: 'Phone repair', skin: 'Skincare delivery', dent: 'Dental clinic', flowers: 'Flowers & gifts', repair: 'Renovation', courses: 'Courses', beauty: 'Beauty salon' },
     },
     edit: {
-      h: 'Reel <em>editing</em>',
-      sub: 'The same footage at three levels of editing, 10–15 seconds. Pick a niche and compare.',
-      niche: { coffee: 'Coffee shop', fitness: 'Gym', clinic: 'Dental clinic', auto: 'Car detailing', barber: 'Barbershop', beauty: 'Beauty salon', flowers: 'Flowers', renovation: 'Renovation', courses: 'Courses' },
+      k: 'Editing', h: 'Reels people <em>watch to the end</em>',
+      sub: 'Editing samples: rhythm, captions, graphics. Tap to watch with sound.',
+      note: 'Samples are made from stock footage; brands in the videos are fictional.',
+      n: { 'reel-coffee-premium': 'Coffee shop', 'reel-barber-premium': 'Barbershop', 'reel-fitness-premium': 'Fitness', 'reel-beauty-premium': 'Beauty salon', 'reel-auto-premium': 'Car service', 'reel-clinic-premium': 'Clinic', 'motion-brand': 'Motion design', '2d-explainer': '2D animation' },
+    },
+    prices: {
+      k: 'Prices', h: 'Clear <em>prices</em>', sub: 'The exact quote comes after a short chat about your task. Prices in tenge.',
+      per: { support: '/ mo', reel: 'per video' },
       list: {
-        start: ['Cuts and music', ['A hook label in the first second', 'Calm cuts to the music', 'Captions and a call to action', 'Own music, no copyright issues']],
-        business: ['A reel in your brand colours', ['Hook first, no intro screen', 'Rhythm changes, in-motion transitions', 'Before/after wipe, live captions', 'Price label and a call-to-action button']],
-        premium: ['Motion and sound', ['Everything in Business', 'Split screen or before/after opening', 'Cuts on the beat, one word at a time', 'Price sticker, light leaks, grain, particles', 'Sound on every cut']],
+        landing: ['Landing / business card', 'One-page site: services, prices, photos, lead button.'],
+        multi: ['Multi-page website', 'Several pages: services, about, portfolio, contacts.'],
+        shop: ['Online store', 'Catalog, filters, cart, orders to WhatsApp/Telegram.'],
+        service: ['Online service', 'Booking, reservations, client accounts, admin panel.'],
+        aibot: ['AI chatbot', 'Telegram or WhatsApp bot that answers from your data.'],
+        support: ['Support & updates', 'Edits, new sections, price and photo updates.'],
+        reel: ['Reels editing', 'Up to 60 seconds with captions and music.'],
       },
-      base: 'per reel, price depends on length',
-      extra: '+200–500 ₸ for motion graphics',
-      note: 'The brands in these reels are fictional — samples made from Pexels stock footage. Yours will be cut from your own shots.',
-      own: 'My own reels · NoCapTeam',
-      cta: 'I want a reel like this',
-      sound: 'Sound',
+      inclH: 'Included in every website',
+      incl: ['Works on every device', 'Basic SEO', 'SSL and fast loading', 'Leads to WhatsApp and Telegram', 'Domain and hosting for a year', 'Copy and photos filled in', 'One month of free support'],
+      cta: 'Discuss',
+    },
+    trust: {
+      k: 'Guarantees', h: 'Why it’s <em>safe</em> to work with me',
+      list: [
+        ['Pay in stages', '50% upfront, the rest after launch.'],
+        ['Edits included', 'I refine until the design and copy suit you.'],
+        ['Everything is yours', 'Domain and access are in your name.'],
+        ['Meet in person', 'In Karaganda we can meet; elsewhere — a call.'],
+      ],
+    },
+    reviews: { k: 'Reviews', h: 'What <em>clients say</em>' },
+    about: {
+      k: 'About', h: 'Hi, I’m <em>Anuar Akhmetov</em>',
+      p1: 'I’ve been building websites, bots and editing videos since 2025 — 50+ projects so far. I run every project myself, from idea and copy to launch and support.',
+      p2: 'I live in Karaganda — we can meet in person. Across Kazakhstan and the CIS I work online.',
+      cta: 'Message me',
     },
     how: {
-      h: 'How I work',
-      s1: 'You message me', s1t: 'Your niche and a few words about the business — that’s enough.',
-      s2: 'Free prototype', s2t: 'I build a home page for you. You look and decide.',
-      s3: 'Edits and launch', s3t: 'Domain, hosting, leads to WhatsApp. I help after launch too.',
-      also: 'I also do',
-      srv: { reel: ['Reel', 'per video, price depends on length'], video: ['Video & ads', 'a video up to 3 minutes'], anim: ['2D animation', 'animated logo or a short clip'], brand: ['Logo & branding', 'logo, colours, avatar'], bot: ['Lead bot', 'Telegram or WhatsApp'] },
+      k: 'Process', h: 'How I <em>work</em>',
+      list: [
+        ['Request', 'Message me on WhatsApp or Telegram about your business.'],
+        ['Discussion', 'A 15-minute call: task, timing, exact price.'],
+        ['Design & build', 'I show progress as I go, we make edits.'],
+        ['Launch', 'Domain, hosting, SEO, lead forms — all set up by me.'],
+        ['Support', 'One month free, then as you wish.'],
+      ],
     },
-    contact: { h: 'Let’s<br>build it', sub: 'Tell me about your business — I’ll build a prototype for free, no strings attached.', cta: 'Message on WhatsApp' },
-    wa: { hi: 'Hi Anuar! I need a website.', tier: 'Hi Anuar! I’m interested in a website, level: ', niche: 'Hi Anuar! Could you show the prototype for: ', reel: 'Hi Anuar! I want a reel, level: ' },
+    faq: {
+      k: 'FAQ', h: 'Frequent <em>questions</em>',
+      list: [
+        ['How long does a website take?', 'A landing page usually takes 5–7 days. A store or service — 2 to 4 weeks.'],
+        ['What do you need from me?', 'Name, services, prices, contacts and photos if you have them. I can write the copy.'],
+        ['Are domain and hosting included?', 'Yes, for the first year. Renewal is at the registrar’s price, no markup.'],
+        ['Can I edit prices and photos myself?', 'Yes, I can add an admin panel. Or just message me and I’ll update it.'],
+        ['Do you work with other cities?', 'Yes, all of Kazakhstan and the CIS online. In Karaganda we can meet.'],
+        ['How do I pay?', 'Kaspi or bank transfer: 50% before start, 50% after launch.'],
+      ],
+    },
+    blog: {
+      k: 'Useful for business', h: 'Short <em>tips</em>', read: 'Read',
+      list: {
+        'sayt-ili-instagram': ['Website or Instagram?', 'Why a social page is not enough (in Russian).'],
+        'skolko-stoit-sayt': ['How much a website costs in Kazakhstan', 'What the price is made of (in Russian).'],
+        'kak-popast-v-2gis-i-google': ['Getting listed on 2GIS and Google Maps', 'Step by step (in Russian).'],
+        'zayavki-v-whatsapp': ['Website leads straight to WhatsApp', 'Orders in a couple of taps (in Russian).'],
+      },
+    },
+    cta: { h: 'Let’s discuss <em>your project?</em>', sub: 'Write a few words about your business — I’ll reply within a day with a price.', wa: 'Message on WhatsApp' },
+    foot: {
+      about: 'Turnkey websites, bots and video editing in Karaganda, across Kazakhstan and the CIS.',
+      contacts: 'Contacts', services: 'Services', sections: 'Sections', cities: 'Cities',
+      s1: 'Landing pages', s2: 'Online stores', s3: 'AI chatbots', s4: 'Domain, hosting, SEO', s5: 'Reels editing',
+      citiesTxt: 'Karaganda — in person. Astana, Almaty, Shymkent, all of Kazakhstan and the CIS — online.',
+      copy: '© 2025–2026 Anuar Akhmetov · Anuar Studio', privacy: 'Privacy policy',
+    },
+    waText: 'Hello! I’d like to discuss a website.',
   },
 };
+
 const i18n = createI18n(T);
-const tt = () => T[i18n.lang];
-const L = () => i18n.lang;
+const t = i18n.t;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const phoneTxt = CONTACT.phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 $1 $2 $3 $4');
 
-const REAL = PROJECTS.filter((p) => !p.soon && p.path);
-const BY = Object.fromEntries(REAL.map((p) => [p.id, p]));
-const open = (p) => p.public || showAll;
-const TIERS = ['start', 'business', 'premium'];
-// примеры уровней: один и тот же концепт-бизнес на трёх уровнях (переключатель уровней есть на самих сайтах)
-const EX = Object.fromEntries(TIERS.map((k) => [k, Object.keys(FAMILIES).map((f) => [BRANDS[f], `sites/${FAMILIES[f][k]}/`, FAMILIES[f][k]])]));
-let tierFilter = 'all';
-
-function card(p, big = false) {
-  const t = tt();
-  const o = open(p);
-  const name = o ? p.brand : p.niche[L()];
-  const tag = `<span class="tier-tag t-${p.tier}">${t.tier[p.tier]}</span>${p.concept ? `<span class="tier-tag ghost">${t.works.concept}</span>` : ''}`;
-  const href = o ? p.path : wa(CONTACT.whatsapp, t.wa.niche + p.niche[L()]);
-  const ext = o ? '' : 'target="_blank" rel="noopener"';
-  const caseBtn = p.case ? `<a class="mini" href="${p.case}">${t.works.case} →</a>` : '';
-  return `<article class="card ${big ? 'big' : ''} ${o ? '' : 'locked'}" style="--c:${p.color}">
-    <a class="shot" href="${href}" ${ext} aria-label="${name}"><img src="${p.shot}" alt="" loading="lazy" />${o ? '' : `<span class="lock"><b>🔒 ${t.works.hidden}</b><small>${t.works.ask}</small></span>`}</a>
-    <div class="meta"><div class="tags">${tag}</div>
-      <h3>${name}</h3>
-      ${o ? `<p>${p.desc[L()]}</p>` : `<p class="niche">${p.niche[L()]}</p>`}
-      <div class="row">${o ? `<a class="mini on" href="${p.path}">${t.works.open} →</a>` : ''}${caseBtn}</div>
-    </div>
-  </article>`;
+// ===== контакты =====
+function links() {
+  $$('.js-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, t('waText'))));
+  $$('.js-tg').forEach((a) => (a.href = `https://t.me/${CONTACT.telegram}`));
+  $$('.js-tel').forEach((a) => (a.href = `tel:${CONTACT.phone}`));
+  $$('.js-mail').forEach((a) => (a.href = `mailto:${CONTACT.email}`));
+  $$('.js-tel-txt').forEach((s) => (s.textContent = phoneTxt));
+  $$('.js-tg-txt').forEach((s) => (s.textContent = `@${CONTACT.telegram}`));
+  $$('.js-mail-txt').forEach((s) => (s.textContent = CONTACT.email));
+  $$('[data-i18n-aria]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
 }
-function renderWorks() {
-  const t = tt();
-  $('#feat').innerHTML = ['tobe', 'jel'].map((id) => card(BY[id], true)).join('');
-  $('#tierChips').innerHTML = ['all', ...TIERS].map((k) => `<button type="button" data-t="${k}" class="${k === tierFilter ? 'on' : ''}">${k === 'all' ? t.works.all : t.tier[k]}</button>`).join('');
-  const rest = REAL.filter((p) => !['tobe', 'jel'].includes(p.id) && (tierFilter === 'all' || p.tier === tierFilter));
-  $('#grid').innerHTML = rest.map((p) => card(p)).join('') +
-    `<a class="card city" href="./city.html"><div class="city-art" aria-hidden="true">${'<i></i>'.repeat(14)}</div><div class="meta"><h3>${t.works.city}</h3><p>${t.works.cityT}</p><span class="mini on">${t.works.cityGo} →</span></div></a>`;
-  tilt();
-}
-$('#tierChips').addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b || b.dataset.t === tierFilter) return;
-  tierFilter = b.dataset.t;
-  gsap.to('#grid .card', {
-    y: 30, opacity: 0, duration: 0.2, stagger: 0.02,
-    onComplete: () => {
-      renderWorks();
-      gsap.from('#grid .card', { y: 40, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'expo.out' });
-      ScrollTrigger.refresh();
-      measure();
-    },
-  });
-});
 
-const priceTxt = (n) => { const v = n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₸'; return { ru: 'от ' + v, kz: v + '-ден бастап', en: 'from ' + v }[L()]; };
-function renderTiers() {
-  const t = tt();
-  $('#tierGrid').innerHTML = TIERS.map((k, i) => {
-    const [lead, items] = t.tiers.list[k];
-    const exHtml = EX[k].map(([n, href, shot]) => `<a class="ex" href="./${href}"><img src="./media/works/${shot}.webp" alt="" loading="lazy" /><span>${n} →</span></a>`).join('');
-    return `<article class="tier tier-${k}">
-      <div class="tier-top"><span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p></div>
-      <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p class="price">${PRICES[k] ? priceTxt(PRICES[k]) : t.tiers.price}</p>
-      <p class="lbl">${t.tiers.ex}</p><div class="exs">${exHtml}</div>
-      <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.tier + t.tier[k])}">${t.tiers.cta}</a>
+// ===== заголовок первого экрана: слова выезжают по очереди =====
+function splitWords(el) {
+  let i = 0;
+  const walk = (node) => {
+    [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.nodeValue.split(/(\s+)/).forEach((w) => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) return frag.append(' ');
+          const o = document.createElement('span');
+          o.className = 'w';
+          const s = document.createElement('span');
+          s.textContent = w;
+          s.style.setProperty('--i', i++);
+          o.append(s);
+          frag.append(o);
+        });
+        n.replaceWith(frag);
+      } else walk(n);
+    });
+  };
+  walk(el);
+}
+
+// ===== блоки =====
+function render(l) {
+  $('#ticker').innerHTML = [0, 1].map(() => t('ticker').map((x) => `<span>${esc(x)}</span><i>✦</i>`).join('')).join('');
+
+  const ico = ['◧', '⌂', '◷', '✦', '▶', '◎'];
+  $('#svcGrid').innerHTML = t('services.list').map(([h, p], i) => `<article class="svc rv" style="--d:${i * 0.06}s"><span class="svc-i">${ico[i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
+
+  const open = $('#worksGrid').classList.contains('all');
+  $('#worksGrid').innerHTML = WORKS.map((w, i) => `
+    <a class="work rv${w.big ? ' big' : ''}${i >= FIRST ? ' extra' : ''}" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 4) * 0.06}s">
+      <span class="work-img"><img src="./media/works/${w.id}.webp" alt="${esc(w.name)} — ${esc(t(`works.n.${w.n}`))}" loading="lazy" width="960" height="600" /></span>
+      <span class="work-tag">${esc(t('works.tag'))}</span>
+      <span class="work-meta"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span><em>${esc(t('works.open'))} ↗</em></span>
+    </a>`).join('');
+  $('#moreWorks').textContent = open ? t('works.less') : `${t('works.more')} · ${WORKS.length}`;
+
+  $('#reels').innerHTML = REELS.map((id) => `
+    <button class="reel" type="button" data-id="${id}">
+      <video muted loop playsinline preload="none" poster="./media/video/${id}.jpg" data-src="./media/video/${id}.prev.mp4"></video>
+      <span class="reel-play" aria-hidden="true">▶</span>
+      <span class="reel-name">${esc(t(`edit.n.${id}`))}</span>
+    </button>`).join('');
+
+  const order = ['landing', 'multi', 'shop', 'service', 'aibot', 'support', 'reel'];
+  $('#priceGrid').innerHTML = order.map((k, i) => {
+    const [h, p] = t(`prices.list.${k}`);
+    const per = t('prices.per')[k] || '';
+    return `<article class="price rv${k === 'landing' ? ' hot' : ''}" style="--d:${(i % 4) * 0.06}s">
+      <h3>${esc(h)}</h3><p>${esc(p)}</p>
+      <div class="price-sum"><b>${money(P[k], l)}</b>${per ? `<span>${esc(per)}</span>` : ''}</div>
+      <a class="price-go js-wa" target="_blank" rel="noopener" href="#">${esc(t('prices.cta'))} →</a>
     </article>`;
   }).join('');
-  $('#terms').innerHTML = `<p class="lbl">${t.tiers.termsH}</p><ol>${t.tiers.terms.map(([h, x]) => `<li><b>${h}</b><span>${x}</span></li>`).join('')}</ol>`;
-}
+  $('#incl').innerHTML = t('prices.incl').map((x) => `<li>${esc(x)}</li>`).join('');
 
-// ===== монтаж: рилсы по уровням (видео — public/media/video, см. manifest.json) =====
-const money = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const REEL_NICHES = ['coffee', 'fitness', 'clinic', 'auto', 'barber', 'beauty', 'flowers', 'renovation', 'courses'];
-const OWN = [
-  ['nocap-r26', { ru: 'Ролик r26', kz: 'r26 ролигі', en: 'Reel r26' }],
-  ['nocap-r25', { ru: 'Разбор Shorts', kz: 'Shorts талдауы', en: 'Shorts breakdown' }],
-  ['nocap-promo', { ru: 'Промо канала', kz: 'Арна промосы', en: 'Channel promo' }],
-];
-const VDIR = './media/video/';
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let reelNiche = 'coffee';
-const SND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-const vid = (id, label) => `<figure class="vid" data-id="${id}"><video src="${VDIR}${id}.mp4" poster="${VDIR}${id}.jpg" muted loop playsinline preload="none"></video><button class="snd" type="button" aria-label="${label}" aria-pressed="false">${SND}</button></figure>`;
-const reelPrice = (k) => {
-  const [a, b] = SERVICE_PRICES.reel;
-  return k === 'premium' ? `${money(a + 200)}–${money(b + 500)} ₸` : `${money(a)}–${money(b)} ₸`;
-};
-const vio = new IntersectionObserver((es) => es.forEach((e) => {
-  const v = e.target;
-  if (e.isIntersecting && !reduced) v.play().catch(() => {});
-  else if (!e.isIntersecting) v.pause();
-}), { threshold: 0.6 });
-function watch(root) { root.querySelectorAll('video').forEach((v) => vio.observe(v)); }
-function renderEdit() {
-  const t = tt();
-  const e = t.edit;
-  $('#nicheChips').innerHTML = REEL_NICHES.map((k) => `<button type="button" data-n="${k}" class="${k === reelNiche ? 'on' : ''}">${e.niche[k]}</button>`).join('');
-  $('#reelGrid').innerHTML = TIERS.map((k, i) => {
-    const [lead, items] = e.list[k];
-    return `<article class="reel reel-${k}">
-      ${vid(`reel-${reelNiche}-${k}`, e.sound)}
-      <div class="reel-meta">
-        <span class="num">0${i + 1}</span><h3>${t.tier[k]}</h3><p class="lead">${lead}</p>
-        <ul>${items.map((x) => `<li>${x}</li>`).join('')}</ul>
-        <p class="price">${reelPrice(k)}</p>
-        <p class="price-note">${e.base}${k === 'premium' ? ` · ${e.extra}` : ''}</p>
-        <a class="btn mag" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t.wa.reel + t.tier[k])}">${e.cta}</a>
-      </div>
-    </article>`;
+  $('#trustGrid').innerHTML = t('trust.list').map(([h, p], i) => `<article class="tr rv" style="--d:${i * 0.06}s"><b>0${i + 1}</b><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('')
+    + (REVIEWS.length ? `<div class="reviews">${REVIEWS.map((r) => `<blockquote class="rev rv"><p>${esc(r.text)}</p><cite>${esc(r.name)}${r.src ? ` · ${esc(r.src)}` : ''}</cite></blockquote>`).join('')}</div>` : '');
+
+  $('#steps').innerHTML = t('how.list').map(([h, p], i) => `<li class="rv" style="--d:${i * 0.06}s"><b>${i + 1}</b><div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></li>`).join('');
+
+  $('#faqList').innerHTML = t('faq.list').map(([q, a]) => `<details class="rv"><summary>${esc(q)}<i></i></summary><p>${esc(a)}</p></details>`).join('');
+
+  $('#blogGrid').innerHTML = BLOG.map((s, i) => {
+    const [h, p] = t(`blog.list.${s}`);
+    return `<a class="post rv" href="./blog/${s}.html" style="--d:${i * 0.06}s"><span class="post-n">0${i + 1}</span><h3>${esc(h)}</h3><p>${esc(p)}</p><em>${esc(t('blog.read'))} →</em></a>`;
   }).join('');
-  $('#ownRow').innerHTML = OWN.map(([id, n]) => `<div class="own-item">${vid(id, e.sound)}<span>${n[L()]}</span></div>`).join('');
-  watch($('#edit'));
-}
-$('#nicheChips').addEventListener('click', (ev) => {
-  const b = ev.target.closest('button');
-  if (!b || b.dataset.n === reelNiche) return;
-  reelNiche = b.dataset.n;
-  $$('#nicheChips button').forEach((x) => x.classList.toggle('on', x === b));
-  $$('#reelGrid .vid').forEach((f, i) => {
-    const id = `reel-${reelNiche}-${TIERS[i]}`;
-    const v = f.querySelector('video');
-    const live = !v.paused;
-    f.dataset.id = id;
-    v.poster = VDIR + id + '.jpg';
-    v.src = VDIR + id + '.mp4';
-    if (live) v.play().catch(() => {});
-  });
-});
-// тап по ролику — звук только у него (с reduced-motion — ещё и запуск)
-$('#edit').addEventListener('click', (ev) => {
-  const f = ev.target.closest('.vid');
-  if (!f) return;
-  const v = f.querySelector('video');
-  const on = v.muted || v.paused;
-  $$('#edit .vid').forEach((x) => {
-    const xv = x.querySelector('video');
-    xv.muted = true;
-    x.classList.remove('loud');
-    x.querySelector('.snd').setAttribute('aria-pressed', 'false');
-    if (reduced && x !== f) xv.pause();
-  });
-  if (on) {
-    v.muted = false;
-    f.classList.add('loud');
-    f.querySelector('.snd').setAttribute('aria-pressed', 'true');
-    v.play().catch(() => {});
-  } else if (reduced) v.pause();
-});
 
-function renderMisc() {
-  const t = tt();
-  const niches = [...new Set(REAL.map((p) => p.niche[L()]))];
-  const line = niches.map((n) => `<span>${n}</span><i>✦</i>`).join('');
-  $('#niches').innerHTML = line + line;
-  $('#ringTxt').textContent = t.hero.ring.repeat(2);
-  const sp = (p) => (Array.isArray(p) ? `${money(p[0])}–${money(p[1])} ₸` : priceTxt(p));
-  $('#also').innerHTML = Object.entries(t.how.srv).map(([k, [n, note]], i) => `<a href="./city.html" style="--i:${i}"><span>${n} →</span><b>${sp(SERVICE_PRICES[k])}</b><small>${note}</small></a>`).join('');
-  $$('.js-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, t.wa.hi)));
+  links();
+  splitWords($('.split'));
+  reveal();
+  watchReels();
 }
 
-// наклон карточек за курсором
-function tilt() {
-  if (mobile) return;
-  $$('.card .shot, .ex').forEach((el) => {
-    if (el.dataset.tl) return;
-    el.dataset.tl = 1;
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5;
-      const y = (e.clientY - r.top) / r.height - 0.5;
-      gsap.to(el, { rotateY: x * 8, rotateX: -y * 8, duration: 0.4, ease: 'power2.out', transformPerspective: 900 });
-    });
-    el.addEventListener('pointerleave', () => gsap.to(el, { rotateY: 0, rotateX: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' }));
-  });
-}
-// магнитные кнопки
-function magnet() {
-  if (mobile) return;
-  document.addEventListener('pointermove', (e) => {
-    const b = e.target.closest?.('.mag');
-    $$('.mag.pull').forEach((x) => x !== b && (x.classList.remove('pull'), gsap.to(x, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' })));
-    if (!b) return;
-    const r = b.getBoundingClientRect();
-    b.classList.add('pull');
-    gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * 0.25, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.3 });
-  });
-}
-
-// ===== фон по секциям (как в ТӨБЕ) =====
-let zones = [];
-const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
-function measure() {
-  zones = $$('[data-bg]').map((s) => {
-    const r = s.getBoundingClientRect();
-    return { a: r.top + scrollY, b: r.bottom + scrollY, c: hex(s.dataset.bg) };
-  });
-}
-const smooth = (x) => x * x * (3 - 2 * x);
-function bgAt(y) {
-  const band = innerHeight * 0.5;
-  for (let i = 0; i < zones.length; i++) {
-    const z = zones[i];
-    const n = zones[i + 1];
-    if (y < z.b || !n) {
-      if (n && y > z.b - band / 2) {
-        const k = smooth(Math.min(1, (y - (z.b - band / 2)) / band));
-        return z.c.map((v, j) => v + (n.c[j] - v) * k);
-      }
-      return z.c;
-    }
-  }
-  return zones[0]?.c || [7, 11, 29];
-}
-
-const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9 });
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((x) => lenis.raf(x * 1000));
-gsap.ticker.lagSmoothing(0);
-$$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-  const id = a.getAttribute('href');
-  if (!id || id.length < 2 || id[0] !== '#') return;
-  e.preventDefault();
-  lenis.scrollTo(id === '#top' ? 0 : id, { offset: -60, duration: 1.3 });
-}));
-
-const nav = $('.nav');
-let mx = 0, my = 0, tmx = 0, tmy = 0;
-addEventListener('pointermove', (e) => {
-  tmx = e.clientX / innerWidth - 0.5;
-  tmy = e.clientY / innerHeight - 0.5;
-}, { passive: true });
-const art = { me: $('.me'), f: $$('.float'), ring: $('.ring') };
-function loop(now) {
-  requestAnimationFrame(loop);
-  if (document.hidden) return;
-  // фон и --fg пишем только при смене: переменная в body каждый кадр пересчитывает стили всей страницы
-  const y = scrollY;
-  if (y !== loop.y) {
-    loop.y = y;
-    const c = bgAt(y + innerHeight * 0.5).map(Math.round);
-    const bg = `rgb(${c})`;
-    if (bg !== loop.bg) {
-      loop.bg = bg;
-      document.body.style.backgroundColor = bg;
-      document.body.style.setProperty('--bgc', bg);
-      const fg = (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) / 255 > 0.6 ? '#141414' : '#fffaf0';
-      if (fg !== loop.fg) { loop.fg = fg; document.body.style.setProperty('--fg', fg); }
-    }
-    const solid = y > 40;
-    if (solid !== loop.solid) { loop.solid = solid; nav.classList.toggle('solid', solid); }
-  }
-  if (scrollY < innerHeight * 1.2) {
-    const t = now / 1000;
-    if (mobile) { tmx = Math.sin(t * 0.5) * 0.25; tmy = Math.cos(t * 0.4) * 0.15; }
-    mx += (tmx - mx) * 0.06;
-    my += (tmy - my) * 0.06;
-    art.me.style.transform = `translate3d(${mx * 18}px, ${my * 10}px, 0)`;
-    art.f.forEach((f, i) => {
-      const d = [40, -55, 30][i];
-      f.style.transform = `translate3d(${mx * d}px, ${my * d + Math.sin(t * 1.1 + i * 2) * 8}px, 0) rotate(${[-8, 7, -4][i] + mx * 6}deg)`;
-    });
-    art.ring.style.transform = `rotate(${t * 12}deg)`;
-  }
-}
-loop(performance.now());
-
+// ===== появление при скролле =====
+let io;
 function reveal() {
-  $$('.sec-head > *, .pick-form, .pick-prev, .card, .tier, .terms, .reel, .own, .steps li, .also, .contact > *').forEach((el) => {
-    gsap.from(el, { y: 60, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-  });
-  gsap.from('.h1', { yPercent: 40, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.1 });
-  gsap.from('.hero-txt > :not(.h1)', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: 0.08, delay: 0.3 });
-  gsap.from('.me', { y: 120, opacity: 0, duration: 1.4, ease: 'expo.out', delay: 0.2 });
-  gsap.from('.float', { scale: 0.4, opacity: 0, duration: 1, ease: 'back.out(1.6)', stagger: 0.12, delay: 0.6 });
-  gsap.to('.marquee div', { xPercent: -50, ease: 'none', repeat: -1, duration: 30 });
-}
-function refresh() {
-  ScrollTrigger.refresh();
-  measure();
-  loop.y = -1;
-}
-
-// ===== подбор сайта под нишу: ниша + название → концепт с ?for= =====
-const PICK = [
-  ['arai-business', 'Салон красоты', 'Сұлулық салоны', 'Beauty salon'],
-  ['kezek-business', 'Барбершоп', 'Барбершоп', 'Barbershop'],
-  ['ulybka-business', 'Стоматология', 'Стоматология', 'Dental clinic'],
-  ['gul-business', 'Цветы', 'Гүлдер', 'Flowers'],
-  ['utro-business', 'Кофейня, пекарня', 'Кофехана, наубайхана', 'Coffee & bakery'],
-  ['sila-business', 'Фитнес', 'Фитнес', 'Fitness'],
-  ['blesk-business', 'Детейлинг, автосервис', 'Детейлинг, автосервис', 'Detailing & car service'],
-  ['bilim-business', 'Курсы, детский центр', 'Курстар, балалар орталығы', 'Courses & kids centre'],
-  ['komir-grill', 'Шашлык, доставка', 'Шашлық, жеткізу', 'Grill & delivery'],
-  ['tobe-business', 'Бургерная, фастфуд', 'Бургерхана, фастфуд', 'Burgers & fast food'],
-  ['sheber-business', 'Ремонт квартир', 'Пәтер жөндеу', 'Renovation'],
-  ['jel-business', 'Одежда', 'Киім', 'Clothing'],
-  ['dos-vet', 'Ветклиника', 'Ветклиника', 'Vet clinic'],
-  ['rul-auto', 'Автошкола', 'Автомектеп', 'Driving school'],
-  ['kilt-realty', 'Недвижимость', 'Жылжымайтын мүлік', 'Real estate'],
-  ['aru-skin', 'Магазин косметики', 'Косметика дүкені', 'Cosmetics shop'],
-  ['fix-point', 'Ремонт телефонов', 'Телефон жөндеу', 'Phone repair'],
-];
-let pickSlug = '';
-const pickClean = () => $('#pickName').value.replace(/[<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
-function pickUpdate() {
-  const t = tt();
-  const name = pickClean();
-  const go = $('#pickGo');
-  const prev = $('#pickPrev');
-  if (!pickSlug) {
-    go.textContent = t.pick.choose;
-    go.classList.add('off');
-    go.removeAttribute('href');
-    prev.classList.add('empty');
-    prev.removeAttribute('href');
-    $('#pickUrl').textContent = 'anuarstudio.vercel.app';
-    $('#pickTag').textContent = name || t.pick.you;
-    return;
+  if (!io) {
+    io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   }
-  const q = new URLSearchParams();
-  if (name) q.set('for', name);
-  if (L() !== 'ru') q.set('lang', L());
-  const href = `./sites/${pickSlug}/${q.toString() ? '?' + q.toString().replace(/\+/g, '%20') : ''}`;
-  go.textContent = t.pick.go + ' →';
-  go.classList.remove('off');
-  go.href = href;
-  prev.href = href;
-  prev.classList.remove('empty');
-  const img = $('#pickImg');
-  const src = `./media/works/${pickSlug}.webp`;
-  if (!img.src.endsWith(src.slice(1))) img.src = src;
-  $('#pickUrl').textContent = `anuarstudio.vercel.app/sites/${pickSlug}/`;
-  $('#pickTag').textContent = name || t.pick.you;
+  $$('.rv:not(.in)').forEach((el) => io.observe(el));
 }
-function renderPick() {
-  const li = { ru: 1, kz: 2, en: 3 }[L()];
-  $('#pickNiches').innerHTML = PICK.map(([s, ...n]) => `<button type="button" role="radio" aria-checked="${s === pickSlug}" class="${s === pickSlug ? 'on' : ''}" data-s="${s}">${n[li - 1]}</button>`).join('');
-  pickUpdate();
-}
-$('#pickNiches').addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  pickSlug = b.dataset.s;
-  $$('#pickNiches button').forEach((x) => { x.classList.toggle('on', x === b); x.setAttribute('aria-checked', x === b); });
-  pickUpdate();
-});
-$('#pickName').addEventListener('input', pickUpdate);
-$('#pickName').addEventListener('keydown', (e) => { if (e.key === 'Enter' && pickSlug) location.href = $('#pickGo').href; });
 
-i18n.on(() => {
-  renderPick();
-  renderWorks();
-  renderTiers();
-  renderEdit();
-  renderMisc();
-  requestAnimationFrame(refresh);
+// ===== превью роликов играют только на экране =====
+let vio;
+function watchReels() {
+  vio?.disconnect();
+  vio = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    } else v.pause();
+  }), { threshold: 0.4 });
+  $$('#reels video').forEach((v) => vio.observe(v));
+}
+
+// ===== плеер =====
+const player = $('#player');
+const pv = $('#playerVid');
+$('#reels').addEventListener('click', (e) => {
+  const b = e.target.closest('.reel');
+  if (!b) return;
+  pv.poster = `./media/video/${b.dataset.id}.jpg`;
+  pv.src = `./media/video/${b.dataset.id}.mp4`;
+  player.hidden = false;
+  document.body.classList.add('lock');
+  pv.play().catch(() => {});
 });
+const closePlayer = () => { pv.pause(); pv.removeAttribute('src'); pv.load(); player.hidden = true; document.body.classList.remove('lock'); };
+$('#playerX').addEventListener('click', closePlayer);
+player.addEventListener('click', (e) => { if (e.target === player) closePlayer(); });
+
+// ===== меню =====
+const menu = $('#menu');
+const burger = $('#burger');
+const setMenu = (on) => {
+  burger.setAttribute('aria-expanded', on);
+  document.body.classList.toggle('menu-on', on);
+  document.body.classList.toggle('lock', on);
+  if (on) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); }
+  else { menu.classList.remove('open'); setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 350); }
+};
+burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
+menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); if (!player.hidden) closePlayer(); } });
+
+// ===== портфолио: показать все =====
+$('#moreWorks').addEventListener('click', () => {
+  const g = $('#worksGrid');
+  const all = g.classList.toggle('all');
+  $('#moreWorks').textContent = all ? t('works.less') : `${t('works.more')} · ${WORKS.length}`;
+  if (!all) $('#works').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ===== шапка плотнее после первого экрана =====
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ===== счётчик 50+ =====
+const cnt = $('[data-count="50"]');
+if (cnt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = performance.now() + 900;
+  const tick = (now) => {
+    const k = Math.min(1, Math.max(0, (now - start) / 1200));
+    cnt.textContent = Math.round(50 * (1 - (1 - k) ** 3));
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  cnt.textContent = '0';
+  requestAnimationFrame(tick);
+}
+
+i18n.on(render);
 i18n.apply();
-reveal();
-magnet();
-addEventListener('load', refresh);
-addEventListener('resize', () => { clearTimeout(refresh.t); refresh.t = setTimeout(refresh, 200); });
-document.fonts?.ready.then(refresh);
-setTimeout(refresh, 400);
+requestAnimationFrame(() => document.body.classList.add('ready'));
