@@ -134,6 +134,7 @@ input.code{letter-spacing:.35em;font-size:28px;font-weight:800;text-align:center
 .qr{background:#fff;border-radius:18px;padding:10px;width:210px;height:210px}.qr svg{width:100%;height:100%;display:block}
 .pend{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--soft);border:1px solid rgba(255,77,61,.4);border-radius:20px;padding:12px 14px;margin:14px 0 0}
 .pend .acts{display:flex;gap:6px;flex:none}
+.pend{flex-wrap:wrap}.pend>div:first-child{flex:1 1 200px;min-width:0}.pend .acts{flex:1 1 100%}.pend .acts .b{flex:1}.pend .acts [data-dropcall]{flex:0 0 48px}
 .mini{font-size:13px;padding:9px 11px;border-radius:12px}
 .b.danger{color:#ff9c8f;border-color:rgba(255,77,61,.45)}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -382,6 +383,7 @@ async function flushRun() {
       else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
     }
     catch (e) {
+      if (!e.server) { online = false; setLive(); }
       if (!e.server || e.message === "pin" || e.message === "busy") { ls.set("inflight", ""); break; }
       /* сервер отказал (например, лид удалили) — не блокируем очередь, но говорим об этом */
       toast("Не сохранилось: " + (ERR[e.message] || e.message));
@@ -858,8 +860,8 @@ function resultSheet(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
   openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
   <div class="res row">
-    <button class="b" data-set="noanswer">Не взяли</button>
     <button class="b ok" data-set="yes">Договорились</button>
+    <button class="b" data-set="noanswer">Не взяли</button>
     <button class="b" data-set="later">Перезвонить…</button>
     <button class="b" data-set="think">Думает</button>
     <button class="b" data-set="admin">Не тот человек</button>
