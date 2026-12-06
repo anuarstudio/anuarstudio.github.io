@@ -781,7 +781,7 @@ function admRank(ev) {
 }
 function admLog() {
   const L = (admin && admin.log) || [];
-  return `<div class="card"><h2 class="sec">Журнал действий</h2>${L.length ? `<ul class="jr">${L.slice(0, 60).map(r => `<li><span class="t">${esc(tshow(+new Date(r[0])))}</span> · <b>${esc(r[1])}</b> · ${esc(r[4])}${r[3] ? " · " + esc(r[3]) : ""}</li>`).join("")}</ul>` : `<div class="note">Пока пусто.</div>`}</div>`;
+  return `<div class="card"><h2 class="sec">Журнал действий</h2>${L.length ? `<ul class="jr">${L.slice(0, 60).map(r => `<li><span class="t">${esc(tshow(+new Date(r[0])))}</span> · <b>${esc(r[1])}</b> · ${esc(ST[r[4]] || r[4])}${r[3] ? " · " + esc(r[3]) : ""}</li>`).join("")}</ul>` : `<div class="note">Пока пусто.</div>`}</div>`;
 }
 /* CSV: разделитель «;» и BOM — Excel открывает кириллицу правильно; формулы экранируем */
 function csv(name, head, rows) {
