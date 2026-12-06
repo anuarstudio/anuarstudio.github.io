@@ -11,18 +11,17 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // first — какие показывать сразу (остальные по кнопке «Показать все»).
 // logo — public/media/logos/<папка>.webp (вырезан из шапки сайта). proto: прототип для реального бизнеса (не клиент).
 const WORKS = [
-  { id: 'sportmass', name: 'Sportmass', n: 'sport', big: true, proto: true },
+  { id: 'sportmass', name: 'Sportmass', n: 'sport', proto: true, screens: 2 },
   { id: 'kilt-realty', name: 'KILT', n: 'realty' },
   { id: 'tobe-burger', name: 'ТӨБЕ', n: 'burger' },
-  { id: 'taraz-sdoba', name: 'Тараз Сдоба', n: 'bakery', big: true, proto: true },
+  { id: 'taraz-sdoba', name: 'Тараз Сдоба', n: 'bakery', proto: true },
   { id: 'rul-auto', name: 'RUL', n: 'auto' },
   { id: 'komir-grill', name: 'KÖMIR', n: 'grill' },
-  { id: 'sila-pro', name: 'Сила', n: 'fit' },
+  { id: 'sila-pro', name: 'Сила', n: 'fit', screens: 2 },
   { id: 'coco-nails', name: 'COCO nails', n: 'nails', proto: true },
   { id: 'insmile', name: 'In Smile', n: 'dent', proto: true },
   { id: 'maraffet', name: 'Maraffet', n: 'beauty', proto: true },
 ];
-const FIRST = WORKS.length;
 
 // ===== ОБРАЗЦЫ МОНТАЖА: public/media/video/<id>.prev.mp4 (превью), .mp4 (полный), .jpg (обложка) =====
 const REELS = ['coffee', 'barber', 'fitness', 'beauty', 'auto', 'clinic', 'flowers', 'renovation'].map((n) => `reel-${n}-premium`);
@@ -392,8 +391,81 @@ const EXTRA = {
     big: ['WEBSITES', 'STORES', 'CHATBOTS', 'REELS', 'SEO'],
   },
 };
+// ===== редизайн: калькулятор, до/после, липкая кнопка =====
+const EXTRA2 = {
+  ru: {
+    nav: { calc: 'Калькулятор' },
+    hero: { k: 'Караганда · Казахстан · СНГ', h: 'Сайты, которые <em>приводят клиентов</em>', sub: 'Делаю сайты, магазины и чат-боты под ключ — от дизайна до заявок в WhatsApp. Лендинг за 5–7 дней.' },
+    works: { h: 'Сайты <em>в деле</em>', sub: 'Так они выглядят на телефоне — там, где их смотрят клиенты. Нажмите, чтобы открыть живой сайт.' },
+    fab: 'Написать',
+    ba: {
+      k: 'До и после', h: 'Из Instagram — <em>в сайт</em>',
+      sub: 'Потяните ползунок: слева бизнес, который живёт только в директе, справа — тот же бизнес с сайтом.',
+      list: ['Цены и меню видны сразу — без «сколько стоит?» в директ', 'Заказ в пару касаний прямо в WhatsApp', 'Находят в Google и 2ГИС, а не только подписчики'],
+      before: 'До', after: 'После', range: 'Сравнить до и после',
+      igBio: 'Шашлык · доставка', posts: 'публикаций', fol: 'подписчиков',
+      dm1: 'Здравствуйте, сколько стоит сет?', dm2: 'А доставка есть? Ответьте пж', dm3: 'Ответ через 3 часа…',
+    },
+    calc: {
+      k: 'Калькулятор', h: 'Посчитайте <em>свой сайт</em>',
+      type: 'Что нужно', add: 'Дополнительно', total: 'Примерная стоимость', from: 'от',
+      go: 'Отправить расчёт в WhatsApp',
+      note: 'Это ориентир. Точную цену назову после короткого разговора о задаче.',
+      types: { landing: 'Лендинг', multi: 'Многостраничный', shop: 'Магазин', service: 'Онлайн-сервис' },
+      adds: { aibot: 'Чат-бот с ИИ', reels: '5 рилс для соцсетей', support: 'Поддержка 3 месяца' },
+      msg: 'Здравствуйте! Посчитал на сайте:',
+    },
+  },
+  kz: {
+    nav: { calc: 'Калькулятор' },
+    hero: { k: 'Қарағанды · Қазақстан · ТМД', h: '<em>Клиент әкелетін</em> сайттар', sub: 'Сайт, дүкен және чат-боттарды толық дайын етіп жасаймын — дизайннан WhatsApp-қа өтінімге дейін. Лендинг 5–7 күнде.' },
+    works: { h: 'Сайттар <em>іс жүзінде</em>', sub: 'Клиенттер көретін жерде — телефонда осылай көрінеді. Ашу үшін басыңыз.' },
+    fab: 'Жазу',
+    ba: {
+      k: 'Дейін және кейін', h: 'Instagram-нан — <em>сайтқа</em>',
+      sub: 'Жүгірткіні тартыңыз: сол жақта тек директте тұратын бизнес, оң жақта — сол бизнес сайтымен.',
+      list: ['Бағалар мен мәзір бірден көрінеді', 'Тапсырыс екі рет басумен WhatsApp-қа', 'Google мен 2ГИС-тен табады'],
+      before: 'Дейін', after: 'Кейін', range: 'Салыстыру',
+      igBio: 'Шашлық · жеткізу', posts: 'жазба', fol: 'жазылушы',
+      dm1: 'Сәлеметсіз бе, сет қанша тұрады?', dm2: 'Жеткізу бар ма? Жауап беріңізші', dm3: '3 сағаттан кейін жауап…',
+    },
+    calc: {
+      k: 'Калькулятор', h: 'Сайтыңызды <em>есептеңіз</em>',
+      type: 'Не керек', add: 'Қосымша', total: 'Шамамен құны', from: '',
+      go: 'Есепті WhatsApp-қа жіберу',
+      note: 'Бұл бағдар. Нақты бағаны қысқа әңгімеден кейін айтамын.',
+      types: { landing: 'Лендинг', multi: 'Көп беттік', shop: 'Дүкен', service: 'Онлайн-сервис' },
+      adds: { aibot: 'ЖИ чат-боты', reels: 'Әлеуметтік желіге 5 рилс', support: '3 ай қолдау' },
+      msg: 'Сәлеметсіз бе! Сайтта есептедім:',
+    },
+  },
+  en: {
+    nav: { calc: 'Calculator' },
+    hero: { k: 'Karaganda · Kazakhstan · CIS', h: 'Websites that <em>bring clients</em>', sub: 'Turnkey websites, stores and chatbots — from design to leads in WhatsApp. A landing page in 5–7 days.' },
+    works: { h: 'Sites <em>in action</em>', sub: 'This is how they look on a phone — where clients actually see them. Tap to open the live site.' },
+    fab: 'Message',
+    ba: {
+      k: 'Before & after', h: 'From Instagram — <em>to a website</em>',
+      sub: 'Drag the slider: on the left a business that lives only in DMs, on the right the same business with a website.',
+      list: ['Prices and menu visible at once', 'Orders in a couple of taps to WhatsApp', 'Found on Google and 2GIS, not just by followers'],
+      before: 'Before', after: 'After', range: 'Compare before and after',
+      igBio: 'BBQ · delivery', posts: 'posts', fol: 'followers',
+      dm1: 'Hi, how much is the set?', dm2: 'Do you deliver? Please reply', dm3: 'Reply in 3 hours…',
+    },
+    calc: {
+      k: 'Calculator', h: 'Estimate <em>your website</em>',
+      type: 'What you need', add: 'Extras', total: 'Estimated price', from: 'from',
+      go: 'Send estimate to WhatsApp',
+      note: 'This is a guide. I’ll give the exact price after a short chat.',
+      types: { landing: 'Landing', multi: 'Multi-page', shop: 'Store', service: 'Online service' },
+      adds: { aibot: 'AI chatbot', reels: '5 reels for social', support: '3 months support' },
+      msg: 'Hello! I estimated on your site:',
+    },
+  },
+};
 const merge = (a, b) => { for (const k in b) (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) ? merge(a[k] ??= {}, b[k]) : (a[k] = b[k]); return a; };
 for (const l in EXTRA) merge(T[l], EXTRA[l]);
+for (const l in EXTRA2) merge(T[l], EXTRA2[l]);
 
 const i18n = createI18n(T);
 const t = i18n.t;
@@ -444,26 +516,24 @@ function render(l) {
   const ico = ['◧', '⌂', '◷', '✦', '▶', '◎'];
   $('#svcGrid').innerHTML = t('services.list').map(([h, p], i) => `<article class="svc rv" style="--d:${i * 0.06}s"><span class="svc-i">${ico[i]}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></article>`).join('');
 
-  const open = $('#worksGrid').classList.contains('all');
-  $('#worksGrid').innerHTML = WORKS.map((w, i) => `
-    <a class="work rv${w.big ? ' big' : ''}${i >= FIRST ? ' extra' : ''}" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 2) * 0.08}s">
-      <span class="work-img"><img src="./media/works/${w.id}.webp" alt="${esc(w.name)} — ${esc(t(`works.n.${w.n}`))}" loading="lazy" width="960" height="600" /></span>
-      <span class="work-tag">${esc(t(w.proto ? 'works.proto' : 'works.tag'))}</span>
-      <span class="work-n">${String(i + 1).padStart(2, '0')}</span>
-      <span class="work-meta">
-        <span class="work-logo"><img src="./media/logos/${w.id}.webp" alt="${esc(w.name)}" loading="lazy" /></span>
-        <span class="work-txt"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span></span>
+  // портфолио: сайты в рамке телефона, экран сам прокручивается
+  $('#phones').innerHTML = WORKS.map((w, i) => `
+    <a class="ph rv" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 4) * 0.07}s;--n:${w.screens || 4}">
+      <span class="ph-dev"><span class="ph-scr"><img src="./media/phone/${w.id}.webp" alt="${esc(w.name)} — ${esc(t(`works.n.${w.n}`))}" loading="lazy" width="546" /></span><i class="ph-isl"></i></span>
+      <span class="ph-meta">
+        <span class="ph-logo"><img src="./media/logos/${w.id}.webp" alt="" loading="lazy" /></span>
+        <span class="ph-txt"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span></span>
         <em aria-hidden="true">↗</em>
       </span>
+      <span class="ph-tag">${esc(t(w.proto ? 'works.proto' : 'works.tag'))}</span>
     </a>`).join('');
-  $('#moreWorks').hidden = WORKS.length <= FIRST;
-  $('#moreWorks').textContent = open ? t('works.less') : `${t('works.more')} · ${WORKS.length}`;
+  phonesNav();
+
+  $('#baList').innerHTML = t('ba.list').map((x) => `<li>${esc(x)}</li>`).join('');
+  renderCalc(l);
 
   // манифест: каждое слово «загорается» по мере прокрутки
   $('#mf').innerHTML = t('manifesto').split(' ').map((w) => `<span>${esc(w)}</span>`).join(' ');
-  // плашки вокруг фото и круглый бейдж
-  $('#chips').innerHTML = t('chips').map((c, i) => `<span class="chip c${i + 1}">${i === 0 ? '<i class="dot"></i>' : ''}${esc(c)}</span>`).join('');
-  $('#badgeTxt').textContent = t('badge').repeat(2);
   // большая строка, которая едет от скорости прокрутки
   const big = t('big').map((x) => `<span>${esc(x)}</span><i>✦</i>`).join('');
   $('#bigline').innerHTML = big + big + big;
@@ -510,7 +580,7 @@ function render(l) {
 
 // ===== подсветка карточек за пальцем / курсором =====
 function spotlight() {
-  $$('.svc, .price, .tr, .post, .work').forEach((c) => {
+  $$('.svc, .price, .tr, .post').forEach((c) => {
     if (c.dataset.sp) return;
     c.dataset.sp = 1;
     c.addEventListener('pointermove', (e) => {
@@ -523,10 +593,9 @@ function spotlight() {
 
 // ===== всё, что зависит от прокрутки: одна петля requestAnimationFrame =====
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let words = [], imgs = [], bigX = 0, bigW = 0, lastY = scrollY, vel = 0;
+let words = [], bigX = 0, bigW = 0, lastY = scrollY, vel = 0;
 function measure() {
   words = $$('#mf span');
-  imgs = $$('.work-img img');
   bigW = $('#bigline').scrollWidth / 3;
 }
 addEventListener('resize', measure);
@@ -545,14 +614,6 @@ function frame() {
       const n = Math.round(k * words.length);
       words.forEach((w, i) => w.classList.toggle('on', i < n));
     }
-    // параллакс скринов (сначала читаем все размеры, потом пишем — без лишних перерасчётов)
-    const rs = imgs.map((im) => im.parentElement.getBoundingClientRect());
-    imgs.forEach((im, i) => {
-      const r = rs[i];
-      if (r.bottom < 0 || r.top > H) return;
-      const p = (r.top + r.height / 2 - H / 2) / H;
-      im.style.transform = `translateY(${(p * -6).toFixed(2)}%) scale(1.14)`;
-    });
     // большая строка: базовая скорость + скорость прокрутки
     vel += (y - lastY - vel) * 0.15;
     bigX -= 0.6 + Math.abs(vel) * 0.35;
@@ -574,12 +635,6 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     const r = b.getBoundingClientRect();
     b.classList.add('mag');
     b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`;
-  });
-  // фото на первом экране чуть следует за мышью
-  const hp = $('.hero-float');
-  addEventListener('pointermove', (e) => {
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    hp.style.transform = `translate(${x * -18}px, ${y * -12}px)`;
   });
 }
 
@@ -630,21 +685,13 @@ const burger = $('#burger');
 const setMenu = (on) => {
   burger.setAttribute('aria-expanded', on);
   document.body.classList.toggle('menu-on', on);
-  document.body.classList.toggle('lock', on);
+  document.body.classList.toggle('lock', on); fabUpd?.();
   if (on) { menu.hidden = false; requestAnimationFrame(() => menu.classList.add('open')); }
   else { menu.classList.remove('open'); setTimeout(() => { if (!menu.classList.contains('open')) menu.hidden = true; }, 350); }
 };
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
 menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
 addEventListener('keydown', (e) => { if (e.key === 'Escape') { setMenu(false); if (!player.hidden) closePlayer(); } });
-
-// ===== портфолио: показать все =====
-$('#moreWorks').addEventListener('click', () => {
-  const g = $('#worksGrid');
-  const all = g.classList.toggle('all');
-  $('#moreWorks').textContent = all ? t('works.less') : `${t('works.more')} · ${WORKS.length}`;
-  if (!all) $('#works').scrollIntoView({ behavior: 'smooth' });
-});
 
 // ===== шапка плотнее после первого экрана =====
 const nav = $('#nav');
@@ -663,6 +710,108 @@ if (cnt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
   cnt.textContent = '0';
   requestAnimationFrame(tick);
+}
+
+// ===== портфолио: счётчик и полоса для карусели на телефоне =====
+function phonesNav() {
+  const box = $('#phones');
+  const upd = () => {
+    const cards = $$('.ph', box);
+    if (!cards.length) return;
+    const max = box.scrollWidth - box.clientWidth;
+    const k = max > 0 ? box.scrollLeft / max : 0;
+    const i = Math.round(k * (cards.length - 1));
+    $('#phonesCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+    $('#phonesBar').style.transform = `scaleX(${(i + 1) / cards.length})`;
+  };
+  if (!box.dataset.nav) { box.dataset.nav = 1; box.addEventListener('scroll', upd, { passive: true }); }
+  upd();
+}
+
+// ===== калькулятор =====
+const CALC_TYPES = ['landing', 'multi', 'shop', 'service'];
+const CALC_ADDS = { aibot: P.aibot, reels: P.reel[1] * 5, support: P.support * 3 };
+const calc = { type: 'landing', adds: new Set() };
+const fmt = (n) => n.toLocaleString('ru-RU').replace(/\s/g, ' ');
+let shown = P.landing;
+function renderCalc() {
+  $('#calcTypes').innerHTML = CALC_TYPES.map((k) => `<button type="button" role="radio" aria-checked="${calc.type === k}" data-t="${k}"><b>${esc(t(`calc.types.${k}`))}</b><span>${fmt(P[k])} ₸</span></button>`).join('');
+  $('#calcAdds').innerHTML = Object.keys(CALC_ADDS).map((k) => `<button type="button" aria-pressed="${calc.adds.has(k)}" data-a="${k}"><i></i><b>${esc(t(`calc.adds.${k}`))}</b><span>+${fmt(CALC_ADDS[k])} ₸</span></button>`).join('');
+  updCalc(true);
+}
+function updCalc(now) {
+  const sum = P[calc.type] + [...calc.adds].reduce((a, k) => a + CALC_ADDS[k], 0);
+  const items = [t(`calc.types.${calc.type}`), ...[...calc.adds].map((k) => t(`calc.adds.${k}`))];
+  $('#calcSel').innerHTML = items.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('#calcGo').href = wa(CONTACT.whatsapp, `${t('calc.msg')} ${items.join(' + ')} — ${t('calc.from')} ${fmt(sum)} ₸`.replace('  ', ' '));
+  const el = $('#calcSum'), from = shown, t0 = performance.now();
+  shown = sum;
+  if (now || reduce) { el.textContent = fmt(sum); return; }
+  const step = (n) => {
+    const k = Math.min(1, (n - t0) / 450);
+    el.textContent = fmt(Math.round((from + (sum - from) * (1 - (1 - k) ** 3)) / 500) * 500);
+    if (k < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  el.parentElement.classList.toggle('bump', false); void el.offsetWidth; el.parentElement.classList.add('bump');
+}
+$('#calc').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.t) { calc.type = b.dataset.t; $$('#calcTypes button').forEach((x) => x.setAttribute('aria-checked', x === b)); }
+  if (b.dataset.a) { const k = b.dataset.a; calc.adds.has(k) ? calc.adds.delete(k) : calc.adds.add(k); b.setAttribute('aria-pressed', calc.adds.has(k)); }
+  updCalc();
+});
+
+// ===== до / после =====
+const baBox = $('#baBox'), baRange = $('#baRange');
+const setBa = (v) => { baBox.style.setProperty('--p', `${v}%`); baBox.style.setProperty('--pv', v / 100); };
+// тянуть пальцем или мышью по всему телефону; вертикальная прокрутка страницы не мешает
+let baDrag = false;
+const baAt = (e) => { const r = baBox.getBoundingClientRect(); const v = Math.min(97, Math.max(3, ((e.clientX - r.left) / r.width) * 100)); baRange.value = v; setBa(v); };
+baBox.addEventListener('pointerdown', (e) => { baDrag = true; baBox.classList.add('touched'); baAt(e); });
+addEventListener('pointermove', (e) => { if (baDrag) baAt(e); });
+['pointerup', 'pointercancel'].forEach((ev) => addEventListener(ev, () => (baDrag = false)));
+baRange.addEventListener('input', () => { baBox.classList.add('touched'); setBa(baRange.value); });
+setBa(50);
+// подсказка: ползунок сам качнётся, когда блок появится
+new IntersectionObserver((es, o) => es.forEach((e) => {
+  if (!e.isIntersecting || reduce) return;
+  o.disconnect();
+  const t0 = performance.now();
+  const go = (n) => {
+    if (baBox.classList.contains('touched')) return;
+    const k = Math.min(1, (n - t0) / 1800);
+    const v = 50 + Math.sin(k * Math.PI * 2) * 22 * (1 - k);
+    setBa(v); baRange.value = v;
+    if (k < 1) requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}), { threshold: 0.5 }).observe(baBox);
+
+// ===== липкая кнопка WhatsApp: после первого экрана, прячется у финального призыва =====
+const fab = $('#fab');
+let heroOut = false, endIn = false;
+const fabUpd = () => fab.classList.toggle('on', heroOut && !endIn && !document.body.classList.contains('menu-on'));
+new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; fabUpd(); }, { threshold: 0.15 }).observe($('.hero'));
+new IntersectionObserver(([e]) => { endIn = e.isIntersecting; fabUpd(); }).observe($('#contact'));
+
+// ===== заставка: один раз за визит =====
+const intro = $('#intro');
+if (sessionStorage.getItem('intro') || reduce) intro.hidden = true;
+else {
+  sessionStorage.setItem('intro', 1);
+  document.body.classList.add('intro-on');
+  let gone = false;
+  const done = () => {
+    if (gone) return;
+    gone = true;
+    intro.classList.add('out');
+    document.body.classList.toggle('intro-on', false);
+    setTimeout(() => (intro.hidden = true), 700);
+  };
+  addEventListener('load', () => setTimeout(done, 350));
+  setTimeout(done, 1800);
 }
 
 i18n.on(render);
