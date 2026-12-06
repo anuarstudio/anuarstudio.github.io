@@ -537,3 +537,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spa
 .ph-logo { width: auto; height: 38px; max-width: 104px; border-radius: 10px; }
 .ph-logo img { width: auto; height: 100%; object-fit: contain; }
 .chat-ava img { object-fit: contain; }
+
+/* фото вырезаны нейросетью (прозрачный фон): свечение рисуем за человеком */
+.hero-photo { background: radial-gradient(55% 45% at 55% 32%, rgba(229, 35, 47, 0.32), transparent 70%), radial-gradient(90% 60% at 50% 40%, #1a1214, var(--bg) 75%); }
+.hero-photo::before { display: none; }
+.about-photo { background: radial-gradient(70% 55% at 50% 35%, rgba(229, 35, 47, 0.3), transparent 70%), #0e0c0d; }
+.about-photo img { object-position: 50% 0; }
+@media (min-width: 960px) {
+  .hero-photo { top: 76px; background: radial-gradient(50% 50% at 50% 42%, rgba(229, 35, 47, 0.3), transparent 72%); }
+  .hero-photo img { object-fit: contain; object-position: 50% 100%; }
+}
