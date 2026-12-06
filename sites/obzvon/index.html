@@ -31,7 +31,7 @@ input[type=date]{color-scheme:dark}
 ::placeholder{color:rgba(235,238,245,.4)}
 label.lb{display:block;font-size:13px;color:var(--mut);margin:10px 2px 4px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
-.glass,.card,header .hcard,.seg,nav.tabs,.sheet .in{background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
+.glass,.card,header .hcard,.seg,nav.tabs,.sheet .in{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 header{padding:calc(12px + env(safe-area-inset-top)) 0 4px}
 header .hcard{border-radius:26px;padding:16px}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -77,7 +77,10 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .cheat p{margin:8px 0}
 .guide p,.guide li{margin:6px 0}.guide ul,.guide ol{padding-left:20px;margin:6px 0}.guide a{color:var(--hot2)}
 a.chip{color:inherit;text-decoration:none}
-.chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;background:var(--card)}
+/* размытие только у шапки, меню и шторки: на карточках оно не видно, а слабый телефон тормозит на длинных списках */
+header .hcard,nav.tabs,.sheet .in{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.card.li{content-visibility:auto;contain-intrinsic-size:auto 76px}
 .chip[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
 .li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;border-radius:20px;margin-bottom:8px}
 .li h3{margin:0;font-size:17px;overflow-wrap:anywhere}
@@ -292,7 +295,7 @@ function demoData() {
 const normLead = l => ({...l, id: String(l.id), attempts: +l.attempts || 0, callback: dstr(l.callback), nextDate: dstr(l.nextDate)});
 const normDeal = d => ({...d, id: String(d.id), leadId: String(d.leadId || ""), sum: +d.sum || 0, paid: +d.paid || 0});
 function applyPending() {
-  pending.forEach(p => {
+  Q().forEach(p => {
     if (p.t === "a") { if (!leads.some(x => x.id === p.lead.id)) leads.push(normLead(p.lead)); return; }
     if (p.t === "g") { goals[p.name] = p.goal; return; }
     if (p.t === "x") { calls = calls.filter(c => !(c.ts === p.ts && c.id === p.id && c.by === me)); return; }
@@ -335,7 +338,7 @@ async function load() {
 /* живая синхронизация: каждые 5 с спрашиваем только «версию» таблицы, полная загрузка — если кто-то что-то записал */
 let pinging = false;
 async function ping() {
-  if (DEMO || !API || !code || !me || pinging || pending.length) { if (pending.length && !DEMO && me) load(); return; }
+  if (DEMO || !API || !code || !me || pinging || Q().length) { if (pending.length && !DEMO && me) load(); return; }
   pinging = true;
   try {
     const j = await (await fetch(API + "?ping=1&code=" + encodeURIComponent(code) + "&t=" + Date.now())).json();
@@ -353,25 +356,43 @@ async function send(body) {
   const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({...body, code})});
   const j = await r.json(); if (!j.ok) { const e = new Error(j.error); e.server = true; throw e; } return j;
 }
+/* Офлайн-очередь. Источник правды — localStorage (её видят все вкладки), у каждой записи свой id «u».
+ * Запись удаляется из очереди по id, а не «первая по счёту»: отмена или вторая вкладка не сбивают очередь.
+ * Отправка — под общим замком (navigator.locks), чтобы две вкладки не слали одно и то же. */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function Q() {
+  pending = ls.get("queue2") || [];
+  if (pending.some(p => !p.u)) { pending.forEach(p => { p.u = p.u || uid(); }); ls.set("queue2", pending); }
+  return pending;
+}
+function qPush(...items) { Q(); items.forEach(i => { i.u = uid(); pending.push(i); }); ls.set("queue2", pending); }
+function qDrop(u) { Q(); pending = pending.filter(p => p.u !== u); ls.set("queue2", pending); }
 let flushing = false;
-async function flush() {
-  if (flushing) return; flushing = true;
-  try {
-    while (pending.length) {
-      const p = pending[0];
-      /* запись другого человека с этого устройства не отправляем под своим кодом */
-      if (p.by && p.by !== me) { pending.shift(); ls.set("queue2", pending); continue; }
-      try {
-        if (p.t === "d") await send({action: "deal", deal: p.deal});
-        else if (p.t === "a") await send({action: "add", lead: p.lead});
-        else if (p.t === "g") await send({action: "goal", name: p.name, goal: p.goal});
-        else if (p.t === "x") await send({action: "undoCall", ts: p.ts, by: me, id: p.id, r: p.r});
-        else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
-      }
-      catch (e) { if (!e.server || e.message === "pin" || e.message === "busy") break; /* сервер отказал (например, лид удалён) — не блокируем очередь */ }
-      pending.shift(); ls.set("queue2", pending);
+async function flushRun() {
+  for (;;) {
+    const p = Q()[0]; if (!p) break;
+    /* запись другого человека с этого устройства не отправляем под своим кодом */
+    if (p.by && p.by !== me) { qDrop(p.u); continue; }
+    ls.set("inflight", p.u);
+    try {
+      if (p.t === "d") await send({action: "deal", deal: p.deal});
+      else if (p.t === "a") await send({action: "add", lead: p.lead});
+      else if (p.t === "g") await send({action: "goal", name: p.name, goal: p.goal});
+      else if (p.t === "x") await send({action: "undoCall", ts: p.ts, by: me, id: p.id, r: p.r});
+      else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
     }
-  } finally { flushing = false; }
+    catch (e) {
+      if (!e.server || e.message === "pin" || e.message === "busy") { ls.set("inflight", ""); break; }
+      /* сервер отказал (например, лид удалили) — не блокируем очередь, но говорим об этом */
+      toast("Не сохранилось: " + (ERR[e.message] || e.message));
+    }
+    ls.set("inflight", ""); qDrop(p.u);
+  }
+}
+async function flush() {
+  if (flushing || DEMO) return; flushing = true;
+  try { navigator.locks ? await navigator.locks.request("obz_flush", flushRun) : await flushRun(); }
+  finally { flushing = false; }
 }
 function done(msg) { if (DEMO) return toast("Демо: сохранено только у тебя"); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : msg || "Сохранено")); }
 function save(id, patch, log, msg) {
@@ -379,7 +400,7 @@ function save(id, patch, log, msg) {
   Object.assign(l, patch, {updatedBy: me, updatedAt: Date.now()});
   if (log) { log.ts = log.ts || Date.now(); calls.push({ts: log.ts, by: me, id, name: l.name, r: log.result, reason: log.reason || "", note: log.note || ""}); evCache = null; }
   persist();
-  if (!DEMO) { pending.push({by: me, t: "u", id, patch, log: log || null}); ls.set("queue2", pending); }
+  if (!DEMO) qPush({by: me, t: "u", id, patch, log: log || null});
   done(msg); render();
 }
 /* отмена своего последнего итога (30 минут): возвращаем лида как было и убираем звонок */
@@ -388,10 +409,11 @@ function undoLast() {
   const l = leads.find(x => x.id === u.id);
   if (l) Object.assign(l, u.prev);
   calls = calls.filter(c => !(c.ts === u.ts && c.id === u.id && c.by === me)); evCache = null;
-  const qi = pending.findIndex(p => p.t === "u" && p.log && p.log.ts === u.ts);
-  if (qi >= 0) pending.splice(qi, 1);
-  else if (!DEMO) pending.push({by: me, t: "u", id: u.id, patch: u.prev, log: null}, {by: me, t: "x", ts: u.ts, id: u.id, r: u.r});
-  ls.set("queue2", pending); lastDone = null; ls.set("last", null); persist();
+  /* ещё не отправлено и не отправляется прямо сейчас — просто убираем из очереди; иначе шлём отмену на сервер */
+  const q = Q().find(p => p.t === "u" && p.log && p.log.ts === u.ts);
+  if (q && q.u !== ls.get("inflight")) qDrop(q.u);
+  else if (!DEMO) qPush({by: me, t: "u", id: u.id, patch: u.prev, log: null}, {by: me, t: "x", ts: u.ts, id: u.id, r: u.r});
+  lastDone = null; ls.set("last", null); persist();
   if (pendCall == null && l) { pendCall = {id: l.id, ts: Date.now()}; ls.set("call", pendCall); }
   done("Итог отменён — выбери заново"); render();
 }
@@ -399,7 +421,7 @@ function saveDeal(d) {
   const i = deals.findIndex(x => x.id === d.id);
   i < 0 ? deals.push(normDeal(d)) : Object.assign(deals[i], d);
   persist();
-  if (!DEMO) { pending.push({by: me, t: "d", deal: d}); ls.set("queue2", pending); }
+  if (!DEMO) qPush({by: me, t: "d", deal: d});
   done(); render();
 }
 
@@ -529,7 +551,7 @@ function pendBanner() {
   const l = pendCall && leads.find(x => x.id === pendCall.id);
   if (!l) return "";
   return `<div class="pend" role="status"><div><b>Как прошёл звонок: ${esc(l.name)}?</b><div class="meta">Отметь итог — без него звонок не засчитается.</div></div>
-  <div class="acts"><button class="b ok mini" data-result="${esc(l.id)}">Итог</button><button class="b mini" data-dropcall="1" aria-label="Не звонил">✕</button></div></div>`;
+  <div class="acts"><button class="b mini" data-quick="noanswer" data-id="${esc(l.id)}">Не взяли</button><button class="b ok mini" data-result="${esc(l.id)}">Итог…</button><button class="b mini" data-dropcall="1" aria-label="Не звонил, убрать напоминание">✕</button></div></div>`;
 }
 function pcSheet(l) {
   const d = digits(l.phone);
@@ -836,10 +858,10 @@ function resultSheet(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
   openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
   <div class="res row">
-    <button class="b ok" data-set="yes">Договорились</button>
-    <button class="b" data-set="think">Думает</button>
-    <button class="b" data-set="later">Перезвонить…</button>
     <button class="b" data-set="noanswer">Не взяли</button>
+    <button class="b ok" data-set="yes">Договорились</button>
+    <button class="b" data-set="later">Перезвонить…</button>
+    <button class="b" data-set="think">Думает</button>
     <button class="b" data-set="admin">Не тот человек</button>
     <button class="b" data-set="no">Отказ…</button>
     <button class="b" data-set="wrong">Неверный номер</button>
@@ -920,7 +942,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.id === "out") {
-    const n = pending.length;
+    const n = Q().length;
     if (!confirm(n ? `Есть неотправленные записи (${n}). Если выйти, они пропадут. Всё равно выйти?` : "Выйти? Чтобы войти снова, понадобится личный код из бота.")) return;
     pending = []; ls.set("queue2", []); pendCall = null; ls.set("call", null); logout(); return;
   }
@@ -994,6 +1016,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.result) { resultSheet(d.result); return; }
+  if (d.quick === "noanswer") { const l = leads.find(x => x.id === d.id); if (!l) return; buzz(); curNote = l.note || ""; return finish(l.id, {status: "noanswer", attempts: (l.attempts || 0) + 1}, "noanswer"); }
   if (d.open) { const l = leads.find(x => x.id === d.open); if (l) leadSheet(l); return; }
   if (d.close !== undefined) { closeSheet(); return; }
   if (d.set) {
@@ -1040,7 +1063,7 @@ document.addEventListener("click", e => {
     const lead = {id: "m" + Date.now(), caller: me, city: v("#aC"), name, niche: v("#aNi"), phone, hook: v("#aH"), status: "new",
       instagram: /instagram\.com/i.test(link) ? link : "", gis: /2gis/i.test(link) ? link : "", source: src === "ig" ? "instagram" : ""};
     leads.push(normLead(lead)); persist(); closeSheet();
-    if (!DEMO) { pending.push({by: me, t: "a", lead}); ls.set("queue2", pending); }
+    if (!DEMO) qPush({by: me, t: "a", lead});
     done(); render(); return;
   }
   if (d.goal) { goalSheet(); return; }
@@ -1048,7 +1071,7 @@ document.addEventListener("click", e => {
     const g = d.setgoal === "x" ? Math.round(+$("#gv").value) : +d.setgoal;
     if (!(g > 0 && g <= 300)) return toast("Число от 1 до 300");
     goals[me] = g; persist(); closeSheet();
-    if (!DEMO) { pending.push({by: me, t: "g", name: me, goal: g}); ls.set("queue2", pending); }
+    if (!DEMO) qPush({by: me, t: "g", name: me, goal: g});
     done(); render(); return;
   }
   if (d.stage) { dealStage = d.stage; document.querySelectorAll("[data-stage]").forEach(b => b.setAttribute("aria-pressed", b.dataset.stage === dealStage)); return; }
@@ -1071,7 +1094,17 @@ $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeS
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
   if (callId && Date.now() - callStart > 4000) { const id = callId; callId = ""; resultSheet(id); }
-  if (Date.now() - lastSync > 15000) load();
+  if (Date.now() - lastSync > 15000) ping();
+});
+/* вторая вкладка или установленное приложение рядом с браузером: подхватываем изменения друг друга */
+addEventListener("storage", e => {
+  if (!e.key || e.key.indexOf("obz_") !== 0 || DEMO) return;
+  if (e.key === "obz_code" && !ls.get("code")) { location.reload(); return; }
+  if (e.key === "obz_queue2") Q();
+  if (e.key === "obz_cache2") { const c = ls.get("cache2") || {}; if (c.leads) { leads = c.leads; calls = c.calls || []; deals = c.deals || []; goals = c.goals || {}; team = c.team || team; evCache = null; } }
+  if (e.key === "obz_last") lastDone = ls.get("last");
+  if (e.key === "obz_call") pendCall = ls.get("call");
+  if (busy()) setLive(); else render();
 });
 const busy = () => $("#sheet").classList.contains("on") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
 setInterval(() => { if (document.visibilityState === "visible") ping(); }, 5000);
@@ -1079,10 +1112,20 @@ addEventListener("online", load);
 
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; render(); });
 addEventListener("appinstalled", () => { deferred = null; toast("Приложение установлено"); render(); });
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sites/obzvon/sw.js", {scope: "/sites/obzvon/"}).catch(() => {});
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  /* вышла новая версия приложения — перезагружаемся сами, но не посреди ввода или открытой шторки */
+  const hadCtrl = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadCtrl) return;
+    const go = () => busy() ? setTimeout(go, 3000) : location.reload();
+    go();
+  });
+  navigator.serviceWorker.register("/sites/obzvon/sw.js", {scope: "/sites/obzvon/"}).then(r => r.update()).catch(() => {});
+}
 /* старый кэш и очередь (до CRM) */
 if (!cache.leads && Array.isArray(ls.get("cache"))) leads = ls.get("cache").map(normLead);
 const oldQ = ls.get("queue"); if (Array.isArray(oldQ) && oldQ.length) { pending = oldQ.map(p => ({t: "u", id: p.id, patch: p.patch, log: null})).concat(pending); ls.set("queue", []); ls.set("queue2", pending); }
+Q();
 if (DEMO) { leads = []; }
 render(); load();
 }
