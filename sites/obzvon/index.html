@@ -182,6 +182,7 @@ const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return dke
 const dstr = v => v === "" || v == null ? "" : typeof v === "number" || /^\d{10,}$/.test(String(v)) ? dkey(new Date(+v)) : /T\d/.test(String(v)) ? dkey(new Date(v)) : String(v).slice(0, 10);
 const dshow = v => { const s = dstr(v); if (!/^\d{4}-\d\d-\d\d$/.test(s)) return s; const [, m, d] = s.split("-"); return +d + " " + MON[+m - 1]; };
 const tshow = ts => { const d = new Date(+ts); return d.getDate() + " " + MON[d.getMonth()] + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+const plural = (n, one, few, many) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b > 1 && b < 5 ? few : many; };
 const money = n => (+n || 0).toLocaleString("ru-RU") + " ₸";
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 1900); };
 
@@ -192,7 +193,7 @@ let me = ls.get("me") || "", role = ls.get("role") || "", code = ls.get("code") 
 let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, ver = "", online = false;
 if (!code) { me = ""; leads = []; calls = []; deals = []; }
 let tab = ls.get("tab") || "call", src = "call", flt = "todo", scope = "me", igf = "due", per = "day", qtext = "";
-let pending = (ls.get("queue2") || []), lastSync = 0, skipped = [], curNote = "", pendCall = ls.get("call");
+let pending = (ls.get("queue2") || []), lastSync = 0, skipped = [], curNote = "", pendCall = ls.get("call"), lastDone = ls.get("last");
 const persist = () => ls.set("cache2", {leads, calls, deals, goals, team});
 const goal = n => +goals[n] || 40;
 const cityOf = n => (team.find(p => p.n === n) || {}).c || "";
@@ -294,6 +295,7 @@ function applyPending() {
   pending.forEach(p => {
     if (p.t === "a") { if (!leads.some(x => x.id === p.lead.id)) leads.push(normLead(p.lead)); return; }
     if (p.t === "g") { goals[p.name] = p.goal; return; }
+    if (p.t === "x") { calls = calls.filter(c => !(c.ts === p.ts && c.id === p.id && c.by === me)); return; }
     if (p.t === "d") { const i = deals.findIndex(x => x.id === p.deal.id); i < 0 ? deals.push(normDeal(p.deal)) : Object.assign(deals[i], p.deal); return; }
     const l = leads.find(x => x.id === p.id); if (l) Object.assign(l, p.patch);
     if (p.log && l) calls.push({ts: p.log.ts, by: me, id: p.id, name: l.name, r: p.log.result, reason: p.log.reason || "", note: p.log.note || ""});
@@ -363,6 +365,7 @@ async function flush() {
         if (p.t === "d") await send({action: "deal", deal: p.deal});
         else if (p.t === "a") await send({action: "add", lead: p.lead});
         else if (p.t === "g") await send({action: "goal", name: p.name, goal: p.goal});
+        else if (p.t === "x") await send({action: "undoCall", ts: p.ts, by: me, id: p.id, r: p.r});
         else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
       }
       catch (e) { if (!e.server || e.message === "pin" || e.message === "busy") break; /* сервер отказал (например, лид удалён) — не блокируем очередь */ }
@@ -370,14 +373,27 @@ async function flush() {
     }
   } finally { flushing = false; }
 }
-function done() { if (DEMO) return toast("Демо: сохранено только у тебя"); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : "Сохранено")); }
-function save(id, patch, log) {
+function done(msg) { if (DEMO) return toast("Демо: сохранено только у тебя"); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : msg || "Сохранено")); }
+function save(id, patch, log, msg) {
   const l = leads.find(x => x.id === id); if (!l) return;
   Object.assign(l, patch, {updatedBy: me, updatedAt: Date.now()});
-  if (log) { log.ts = Date.now(); calls.push({ts: log.ts, by: me, id, name: l.name, r: log.result, reason: log.reason || "", note: log.note || ""}); evCache = null; }
+  if (log) { log.ts = log.ts || Date.now(); calls.push({ts: log.ts, by: me, id, name: l.name, r: log.result, reason: log.reason || "", note: log.note || ""}); evCache = null; }
   persist();
   if (!DEMO) { pending.push({by: me, t: "u", id, patch, log: log || null}); ls.set("queue2", pending); }
-  done(); render();
+  done(msg); render();
+}
+/* отмена своего последнего итога (30 минут): возвращаем лида как было и убираем звонок */
+function undoLast() {
+  const u = lastDone; if (!u) return;
+  const l = leads.find(x => x.id === u.id);
+  if (l) Object.assign(l, u.prev);
+  calls = calls.filter(c => !(c.ts === u.ts && c.id === u.id && c.by === me)); evCache = null;
+  const qi = pending.findIndex(p => p.t === "u" && p.log && p.log.ts === u.ts);
+  if (qi >= 0) pending.splice(qi, 1);
+  else if (!DEMO) pending.push({by: me, t: "u", id: u.id, patch: u.prev, log: null}, {by: me, t: "x", ts: u.ts, id: u.id, r: u.r});
+  ls.set("queue2", pending); lastDone = null; ls.set("last", null); persist();
+  if (pendCall == null && l) { pendCall = {id: l.id, ts: Date.now()}; ls.set("call", pendCall); }
+  done("Итог отменён — выбери заново"); render();
 }
 function saveDeal(d) {
   const i = deals.findIndex(x => x.id === d.id);
@@ -450,7 +466,7 @@ function render() {
   const others = team.map(p => p.n).filter(n => n !== me), order = [me, ...others];
   $("#app").innerHTML = `
   <header><div class="wrap"><div class="hcard">
-    <div class="hrow"><div><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} звонков · договорились ${mineToday.yes}${DEMO ? " · демо" : ""}</div></div>
+    <div class="hrow"><div><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · договорились ${mineToday.yes}${DEMO ? " · демо" : ""}</div></div>
     ${DEMO ? "" : `<button class="lnk" id="out">Выйти</button>`}</div>
     ${tab === "call" ? `<div class="rings" style="grid-template-columns:1.25fr repeat(${Math.max(1, others.length)},minmax(0,1fr))">${order.map(n => ring(n)).join("")}</div>` : ""}
     <div class="live${online || DEMO ? "" : " off"}" id="live"><i></i><span>${esc(DEMO ? "Демо" : liveText())}</span></div>
@@ -499,7 +515,7 @@ function actions(l) {
   return `<div class="btns">
     ${d ? `<a class="b call" href="tel:+${d}" data-call="${esc(l.id)}">Позвонить</a>` : ""}
     ${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : `<span></span>`}
-    ${d ? `<a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>` : `<span></span>`}
+    ${d ? `<button class="b" data-wa="${esc(l.id)}">WhatsApp</button>` : `<span></span>`}
     <button class="b" data-result="${esc(l.id)}">Итог</button>
   </div>${gis ? `<a class="skip" href="${gis}" target="_blank" rel="noopener">Открыть в 2ГИС</a>` : ""}`;
 }
@@ -527,7 +543,7 @@ function pcSheet(l) {
 }
 function renderFlow() {
   const q = queue(), l = q[0];
-  const top = installBtn() + pendBanner();
+  const top = (DESK ? "" : installBtn()) + pendBanner() + lastStrip();
   if (!mine().length) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>Лидов пока нет</b><br>Ануар распределит базу — номера появятся здесь сами, ничего обновлять не нужно.<br><br>Пока можно почитать шпаргалку или добавить своего лида.<button class="b wide" data-tab="guide">Открыть гайд</button><button class="b wide" data-addlead="1">+ Добавить своего лида</button></div>`; return; }
   if (!l) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>На сегодня всё 🎉</b><br>Обзвонено ${base(me).done} из ${base(me).all}. Перезвоны появятся здесь в свой день, недозвоны — снова через время.${skipped.length ? `<br><button class="skip" id="unskip">Вернуть пропущенных (${skipped.length})</button>` : ""}</div>`; return; }
   $("#main").innerHTML = top + `<div class="meta" style="margin:14px 4px 8px">В очереди: ${q.length} · сначала перезвоны, потом новые</div>
@@ -709,7 +725,7 @@ document.addEventListener("change", e => {
 });
 
 /* ---------- Гайд и шпаргалка ---------- */
-const fill = (t, l) => esc(t).replace(/\{me\}/g, esc(me)).replace(/\{niche\}/g, esc((l && l.niche || "ваша сфера").toLowerCase())).replace(/\{city\}/g, esc(l && l.city || cityOf(me) || "вашем городе")).replace(/\{name\}/g, esc(l && l.name || "ваш бизнес")).replace(/\n/g, "<br>");
+const fill = (t, l) => esc(me === "Ануар" ? String(t).replace(", я из команды Ануара", "") : t).replace(/\{me\}/g, esc(me)).replace(/\{niche\}/g, esc((l && l.niche || "ваша сфера").toLowerCase())).replace(/\{city\}/g, esc(l && l.city || cityOf(me) || "вашем городе")).replace(/\{name\}/g, esc(l && l.name || "ваш бизнес")).replace(/\n/g, "<br>");
 const OFFER = "Мы делаем сайт-визитку под ваш бизнес. На нём ваши услуги и цены, запись или заказ в WhatsApp в одно нажатие, адрес с маршрутом в 2ГИС, ссылка на Instagram. На телефоне всё смотрится аккуратно.\nПлюс настраиваем SEO, чтобы вас находили в Google по запросу «{niche} {city}». И месяц после запуска бесплатно меняем цены, фото и тексты, если нужно.";
 const PRICE = "Стоит 50 000 тенге. Половина до начала работы, вторая половина, когда сайт готов и вам нравится. То есть вы ничем не рискуете: не понравится результат — вторую часть не платите.";
 const CHEAT = [
@@ -855,7 +871,36 @@ function finish(id, patch, result, extra) {
   const note = logNote(l);
   if (pendCall && pendCall.id === id) { pendCall = null; ls.set("call", null); }
   closeSheet();
-  save(id, {...patch, note: curNote || l.note || ""}, {result, note, ...(extra || {})});
+  const full = {...patch, note: curNote || l.note || ""}, log = {result, note, ...(extra || {}), ts: Date.now()};
+  const prev = Object.fromEntries(Object.keys(full).map(k => [k, l[k] ?? (k === "attempts" ? 0 : k === "status" ? "new" : "")]));
+  lastDone = {id, name: l.name, r: result, ts: log.ts, prev}; ls.set("last", lastDone);
+  const nxt = tab === "call" ? queue().filter(x => x.id !== id)[0] : null;
+  save(id, full, log, "Записал: " + (ST[result] || result) + (nxt ? " · дальше " + nxt.name : ""));
+}
+/* шаблоны WhatsApp: человек сам отправляет из своего WhatsApp */
+function waTexts(l) {
+  const intro = me === "Ануар" ? "Это Ануар, делаю сайты для бизнеса" : "Это " + me + " из команды Ануара, мы делаем сайты для бизнеса";
+  const n = "«" + (l.name || "вашего бизнеса") + "»";
+  return [
+    ["noanswer", "Не дозвонился", `Здравствуйте! ${intro}. Не получилось до вас дозвониться насчёт сайта для ${n}. Когда вам удобно коротко поговорить?`],
+    ["think", "Примеры и цена", `Здравствуйте! ${intro}, сегодня говорили по телефону про сайт для ${n}. Наши работы: anuarstudio.vercel.app\nСайт-визитка — 50 000 ₸: половина до старта, вторая — когда сайт готов и вам нравится. Если будут вопросы, пишите сюда.`],
+    ["later", "Перезвон", `Здравствуйте! ${intro}. Договаривались созвониться насчёт сайта для ${n}. Когда вам удобно?`],
+    ["admin", "Найти владельца", `Здравствуйте! ${intro}. Подскажите, пожалуйста, как связаться с владельцем ${n} по поводу сайта?`]];
+}
+function waSheet(id, hint) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  const d = digits(l.phone); if (!d) return toast("У лида нет телефона");
+  const list = waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint));
+  openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp.</div>
+  <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
+  <a class="b" href="https://wa.me/${esc(d)}" target="_blank" rel="noopener">Открыть чат без текста</a></div><button class="skip" data-close>Закрыть</button>`, id);
+}
+/* полоска «последний итог»: написать в WhatsApp или отменить (30 минут) */
+function lastStrip() {
+  const u = lastDone;
+  if (!u || Date.now() - u.ts > 30 * 6e4 || !leads.some(x => x.id === u.id)) return "";
+  return `<div class="pend" style="background:var(--card);border-color:var(--line)"><div><b>✓ ${esc(u.name)} — ${esc(ST[u.r] || u.r)}</b><div class="meta">Ошибся? Можно отменить 30 минут.</div></div>
+  <div class="acts"><button class="b mini" data-wa="${esc(u.id)}" data-hint="${esc(u.r)}">WhatsApp</button><button class="b mini" data-undolast="1">Отменить</button></div></div>`;
 }
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a,[data-open],[data-deal]"); if (!t) return;
@@ -884,6 +929,8 @@ document.addEventListener("click", e => {
     if (navigator.clipboard) navigator.clipboard.writeText(d.copy).then(ok, () => toast(d.copy)); else toast(d.copy);
     return;
   }
+  if (d.wa) { waSheet(d.wa, d.hint || (leads.find(x => x.id === d.wa) || {}).status); return; }
+  if (d.undolast) { if (confirm("Отменить последний итог?")) undoLast(); return; }
   if (d.dropcall) { pendCall = null; ls.set("call", null); renderFlow(); return; }
   if (d.undo) {
     const [ts, by, id, r] = d.undo.split("|");
