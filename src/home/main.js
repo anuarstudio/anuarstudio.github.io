@@ -13,7 +13,7 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const WORKS = [
   { id: 'sportmass', name: 'Sportmass', n: 'sport', proto: true, screens: 2 },
   { id: 'kilt-realty', name: 'KILT', n: 'realty' },
-  { id: 'tobe-burger', name: 'ТӨБЕ', n: 'burger' },
+  { id: 'tobe-burger', name: 'ТӨБЕ', n: 'burger', screens: 2 },
   { id: 'taraz-sdoba', name: 'Тараз Сдоба', n: 'bakery', proto: true },
   { id: 'rul-auto', name: 'RUL', n: 'auto' },
   { id: 'komir-grill', name: 'KÖMIR', n: 'grill' },
@@ -66,7 +66,7 @@ const T = {
     },
     works: {
       k: 'Портфолио', h: 'Лучшие <em>проекты</em>',
-      sub: 'Концепты сайтов для разных ниш — с анимацией, корзиной и записью. Нажмите, чтобы открыть живой сайт.',
+      sub: 'Концепты сайтов для разных ниш — с анимацией, корзиной и записью. Нажмите — откроется кейс: что сделано и ссылка на живой сайт.',
       tag: 'Концепт', open: 'Открыть сайт', more: 'Показать все проекты', less: 'Свернуть',
       n: { realty: 'Недвижимость', wear: 'Магазин одежды', burger: 'Бургерная с корзиной', barber: 'Барбершоп, онлайн-запись', auto: 'Автошкола', fit: 'Фитнес-клуб', grill: 'Доставка шашлыка', coffee: 'Кофейня, предзаказ', detail: 'Детейлинг', vet: 'Ветклиника 24/7', fix: 'Ремонт телефонов', skin: 'Косметика с доставкой', dent: 'Стоматология', flowers: 'Цветы и подарки', repair: 'Ремонт квартир', courses: 'Курсы и обучение', beauty: 'Салон красоты' },
     },
@@ -173,7 +173,7 @@ const T = {
     },
     works: {
       k: 'Портфолио', h: 'Үздік <em>жобалар</em>',
-      sub: 'Әр салаға арналған сайт концептері — анимация, себет, жазылу. Ашу үшін басыңыз.',
+      sub: 'Әр салаға арналған сайт концептері — анимация, себет, жазылу. Кейсті ашу үшін басыңыз.',
       tag: 'Концепт', open: 'Сайтты ашу', more: 'Барлық жобалар', less: 'Жасыру',
       n: { realty: 'Жылжымайтын мүлік', wear: 'Киім дүкені', burger: 'Себеті бар бургерхана', barber: 'Барбершоп, онлайн жазылу', auto: 'Автомектеп', fit: 'Фитнес-клуб', grill: 'Шашлық жеткізу', coffee: 'Кофехана, алдын ала тапсырыс', detail: 'Детейлинг', vet: 'Ветклиника 24/7', fix: 'Телефон жөндеу', skin: 'Косметика жеткізу', dent: 'Стоматология', flowers: 'Гүлдер мен сыйлықтар', repair: 'Пәтер жөндеу', courses: 'Курстар', beauty: 'Сұлулық салоны' },
     },
@@ -280,7 +280,7 @@ const T = {
     },
     works: {
       k: 'Portfolio', h: 'Best <em>projects</em>',
-      sub: 'Website concepts for different niches — with animation, carts and booking. Tap to open the live site.',
+      sub: 'Website concepts for different niches — with animation, carts and booking. Tap to open the case and the live site.',
       tag: 'Concept', open: 'Open site', more: 'Show all projects', less: 'Show less',
       n: { realty: 'Real estate', wear: 'Clothing store', burger: 'Burger place with cart', barber: 'Barbershop, booking', auto: 'Driving school', fit: 'Fitness club', grill: 'BBQ delivery', coffee: 'Coffee shop, pre-order', detail: 'Car detailing', vet: 'Vet clinic 24/7', fix: 'Phone repair', skin: 'Skincare delivery', dent: 'Dental clinic', flowers: 'Flowers & gifts', repair: 'Renovation', courses: 'Courses', beauty: 'Beauty salon' },
     },
@@ -396,7 +396,7 @@ const EXTRA2 = {
   ru: {
     nav: { calc: 'Калькулятор' },
     hero: { k: 'Караганда · Казахстан · СНГ', h: 'Сайты, которые <em>приводят клиентов</em>', sub: 'Делаю сайты, магазины и чат-боты под ключ — от дизайна до заявок в WhatsApp. Лендинг за 5–7 дней.' },
-    works: { h: 'Сайты <em>в деле</em>', sub: 'Так они выглядят на телефоне — там, где их смотрят клиенты. Нажмите, чтобы открыть живой сайт.' },
+    works: { h: 'Сайты <em>в деле</em>', sub: 'Так они выглядят на телефоне — там, где их смотрят клиенты. Нажмите — откроется кейс: что сделано и ссылка на живой сайт.' },
     fab: 'Написать',
     ba: {
       k: 'До и после', h: 'Из Instagram — <em>в сайт</em>',
@@ -419,7 +419,7 @@ const EXTRA2 = {
   kz: {
     nav: { calc: 'Калькулятор' },
     hero: { k: 'Қарағанды · Қазақстан · ТМД', h: '<em>Клиент әкелетін</em> сайттар', sub: 'Сайт, дүкен және чат-боттарды толық дайын етіп жасаймын — дизайннан WhatsApp-қа өтінімге дейін. Лендинг 5–7 күнде.' },
-    works: { h: 'Сайттар <em>іс жүзінде</em>', sub: 'Клиенттер көретін жерде — телефонда осылай көрінеді. Ашу үшін басыңыз.' },
+    works: { h: 'Сайттар <em>іс жүзінде</em>', sub: 'Клиенттер көретін жерде — телефонда осылай көрінеді. Кейсті ашу үшін басыңыз.' },
     fab: 'Жазу',
     ba: {
       k: 'Дейін және кейін', h: 'Instagram-нан — <em>сайтқа</em>',
@@ -442,7 +442,7 @@ const EXTRA2 = {
   en: {
     nav: { calc: 'Calculator' },
     hero: { k: 'Karaganda · Kazakhstan · CIS', h: 'Websites that <em>bring clients</em>', sub: 'Turnkey websites, stores and chatbots — from design to leads in WhatsApp. A landing page in 5–7 days.' },
-    works: { h: 'Sites <em>in action</em>', sub: 'This is how they look on a phone — where clients actually see them. Tap to open the live site.' },
+    works: { h: 'Sites <em>in action</em>', sub: 'This is how they look on a phone — where clients actually see them. Tap to open the case and the live site.' },
     fab: 'Message',
     ba: {
       k: 'Before & after', h: 'From Instagram — <em>to a website</em>',
@@ -518,7 +518,7 @@ function render(l) {
 
   // портфолио: сайты в рамке телефона, экран сам прокручивается
   $('#phones').innerHTML = WORKS.map((w, i) => `
-    <a class="ph rv" href="./sites/${w.id}/" target="_blank" rel="noopener" style="--d:${(i % 4) * 0.07}s;--n:${w.screens || 4}">
+    <a class="ph rv" href="./cases/${w.id}.html" style="--d:${(i % 4) * 0.07}s;--n:${w.screens || 4}">
       <span class="ph-dev"><span class="ph-scr"><img src="./media/phone/${w.id}.webp" alt="${esc(w.name)} — ${esc(t(`works.n.${w.n}`))}" loading="lazy" width="546" /></span><i class="ph-isl"></i></span>
       <span class="ph-meta">
         <span class="ph-logo"><img src="./media/logos/${w.id}.webp" alt="" loading="lazy" /></span>
@@ -814,6 +814,231 @@ else {
   addEventListener('load', () => setTimeout(done, 350));
   setTimeout(done, 1800);
 }
+
+// ===== демо чат-бота, квиз-бриф, курсор и лёгкие эффекты =====
+const EXTRA3 = {
+  ru: {
+    nav: { bot: 'Чат-бот' },
+    bot: {
+      k: 'Чат-бот с ИИ', h: 'Бот, который отвечает <em>за вас</em>',
+      sub: 'Спросите что-нибудь у бота шашлычной KÖMIR — так он работает в Instagram, WhatsApp или на сайте.',
+      list: ['Отвечает клиентам 24/7, даже ночью', 'Знает ваши цены, меню и доставку', 'Собирает заявку и передаёт вам в WhatsApp'],
+      cta: 'Хочу такого бота — от 60 000 ₸', name: 'KÖMIR · ассистент', online: 'онлайн', ph: 'Напишите вопрос…',
+      note: 'Демо: ответы заготовлены. Настоящий бот отвечает с помощью ИИ по данным вашего бизнеса.',
+      hi: 'Салем! Я бот KÖMIR 🔥 Подскажу цены, доставку и помогу оформить заказ.',
+      chips: ['Сколько стоит сет?', 'Есть доставка?', 'До скольки работаете?', 'Сколько брать на 6 человек?', 'Хочу заказать'],
+      a: {
+        price: 'Сеты: «На двоих» — 9 900 ₸ (1 кг мяса), «Компания» — 23 900 ₸ (2,5 кг), «Той» — 45 900 ₸ (5 кг). Какой собрать?',
+        deliv: 'По центру доставка бесплатная, 40–60 минут, минимальный заказ 5 000 ₸. В другие районы — от 800 ₸, до 90 минут.',
+        hours: 'Работаем каждый день с 11:00 до 23:00. Можно заказать заранее к нужному времени.',
+        many: 'Обычно берут 300–400 г мяса на человека. На 6 человек отлично подойдёт сет «Компания» — 2,5 кг за 23 900 ₸.',
+        order: 'Отлично! Напишите, что берёте, адрес и время — менеджер подтвердит заказ в WhatsApp.',
+        menu: 'На углях: баранина на рёбрышках, говядина, курица, крылышки, люля-кебаб, сёмга и овощи. Плюс лаваш из тандыра и соусы.',
+        thx: 'Рады помочь! Приятного аппетита 🔥',
+        else: 'Уточню у менеджера и вернусь с ответом. А пока могу подсказать цены, меню, доставку или время работы.',
+      },
+      waBtn: 'Оформить в WhatsApp →',
+    },
+    quiz: {
+      q: ['Какой у вас бизнес?', 'Что нужно?', 'Когда нужен результат?'],
+      o: [['Еда и доставка', 'Красота и здоровье', 'Услуги', 'Магазин', 'Другое'], ['Лендинг', 'Многостраничный сайт', 'Интернет-магазин', 'Онлайн-запись / сервис', 'Чат-бот с ИИ', 'Монтаж рилс'], ['Как можно скорее', 'В течение месяца', 'Пока присматриваюсь']],
+      done: 'Готово! Отправьте — отвечу в течение дня и назову цену.', send: 'Отправить в WhatsApp', again: 'Заново', back: '← Назад',
+      msg: 'Здравствуйте! Бизнес: {0}. Нужно: {1}. Срок: {2}.',
+    },
+    cur: { case: 'Кейс', drag: 'Тяни' },
+  },
+  kz: {
+    nav: { bot: 'Чат-бот' },
+    bot: {
+      k: 'ЖИ чат-боты', h: 'Сіздің орныңызға <em>жауап беретін</em> бот',
+      sub: 'KÖMIR шашлықханасының ботынан бірдеңе сұраңыз — ол Instagram, WhatsApp немесе сайтта осылай жұмыс істейді.',
+      list: ['Клиенттерге 24/7 жауап береді', 'Бағаңызды, мәзір мен жеткізуді біледі', 'Өтінімді жинап, WhatsApp-қа жібереді'],
+      cta: 'Осындай бот керек — 60 000 ₸ бастап', name: 'KÖMIR · көмекші', online: 'онлайн', ph: 'Сұрағыңызды жазыңыз…',
+      note: 'Демо: жауаптар дайындалған. Нағыз бот ЖИ арқылы бизнесіңіздің деректері бойынша жауап береді.',
+      hi: 'Сәлем! Мен KÖMIR ботымын 🔥 Бағаны, жеткізуді айтып, тапсырыс беруге көмектесемін.',
+      chips: ['Сет қанша тұрады?', 'Жеткізу бар ма?', 'Нешеге дейін жұмыс істейсіз?', '6 адамға қанша алу керек?', 'Тапсырыс бергім келеді'],
+      a: {
+        price: 'Сеттер: «Екеуге» — 9 900 ₸ (1 кг ет), «Компания» — 23 900 ₸ (2,5 кг), «Той» — 45 900 ₸ (5 кг). Қайсысын жинайын?',
+        deliv: 'Орталыққа жеткізу тегін, 40–60 минут, ең аз тапсырыс 5 000 ₸. Басқа аудандарға — 800 ₸-ден, 90 минутқа дейін.',
+        hours: 'Күн сайын 11:00-ден 23:00-ге дейін жұмыс істейміз. Алдын ала тапсырыс беруге болады.',
+        many: 'Әдетте бір адамға 300–400 г ет алады. 6 адамға «Компания» сеті — 2,5 кг, 23 900 ₸.',
+        order: 'Керемет! Не алатыныңызды, мекенжай мен уақытты жазыңыз — менеджер WhatsApp-та растайды.',
+        menu: 'Көмірде: қабырғадағы қой еті, сиыр еті, тауық, қанаттар, люля-кебаб, албырт және көкөністер. Тандыр лаваш пен соустар.',
+        thx: 'Көмектескенімізге қуаныштымыз! Ас болсын 🔥',
+        else: 'Менеджерден нақтылап, жауап беремін. Әзірге баға, мәзір, жеткізу не жұмыс уақытын айта аламын.',
+      },
+      waBtn: 'WhatsApp-та рәсімдеу →',
+    },
+    quiz: {
+      q: ['Бизнесіңіз қандай?', 'Не керек?', 'Нәтиже қашан керек?'],
+      o: [['Тамақ және жеткізу', 'Сұлулық және денсаулық', 'Қызметтер', 'Дүкен', 'Басқа'], ['Лендинг', 'Көп беттік сайт', 'Интернет-дүкен', 'Онлайн жазылу / сервис', 'ЖИ чат-боты', 'Рилс монтажы'], ['Мүмкіндігінше тез', 'Бір ай ішінде', 'Әзірге қарап жүрмін']],
+      done: 'Дайын! Жіберіңіз — бір күн ішінде жауап беріп, бағасын айтамын.', send: 'WhatsApp-қа жіберу', again: 'Қайтадан', back: '← Артқа',
+      msg: 'Сәлеметсіз бе! Бизнес: {0}. Керегі: {1}. Мерзімі: {2}.',
+    },
+    cur: { case: 'Кейс', drag: 'Тарт' },
+  },
+  en: {
+    nav: { bot: 'Chatbot' },
+    bot: {
+      k: 'AI chatbot', h: 'A bot that answers <em>for you</em>',
+      sub: 'Ask the KÖMIR grill bot anything — this is how it works on Instagram, WhatsApp or a website.',
+      list: ['Answers clients 24/7, even at night', 'Knows your prices, menu and delivery', 'Collects the order and sends it to your WhatsApp'],
+      cta: 'I want this bot — from 60 000 ₸', name: 'KÖMIR · assistant', online: 'online', ph: 'Type a question…',
+      note: 'Demo: answers are pre-written. A real bot answers with AI using your business data.',
+      hi: 'Hi! I’m the KÖMIR bot 🔥 I can tell you prices, delivery and help you order.',
+      chips: ['How much is a set?', 'Do you deliver?', 'What are your hours?', 'How much for 6 people?', 'I want to order'],
+      a: {
+        price: 'Sets: “For two” — 9 900 ₸ (1 kg of meat), “Party” — 23 900 ₸ (2.5 kg), “Feast” — 45 900 ₸ (5 kg). Which one?',
+        deliv: 'Delivery in the centre is free, 40–60 minutes, minimum order 5 000 ₸. Other districts — from 800 ₸, up to 90 minutes.',
+        hours: 'We’re open daily from 11:00 to 23:00. You can pre-order for a specific time.',
+        many: 'People usually take 300–400 g of meat each. For 6 people the “Party” set fits — 2.5 kg for 23 900 ₸.',
+        order: 'Great! Write what you’d like, your address and time — a manager will confirm in WhatsApp.',
+        menu: 'On charcoal: lamb ribs, beef, chicken, wings, lula kebab, salmon and vegetables. Plus tandoor lavash and sauces.',
+        thx: 'Happy to help! Enjoy your meal 🔥',
+        else: 'I’ll check with a manager and get back to you. Meanwhile I can tell you prices, menu, delivery or hours.',
+      },
+      waBtn: 'Order in WhatsApp →',
+    },
+    quiz: {
+      q: ['What’s your business?', 'What do you need?', 'When do you need it?'],
+      o: [['Food & delivery', 'Beauty & health', 'Services', 'Store', 'Other'], ['Landing page', 'Multi-page site', 'Online store', 'Booking / service', 'AI chatbot', 'Reels editing'], ['As soon as possible', 'Within a month', 'Just looking']],
+      done: 'Done! Send it — I’ll reply within a day with a price.', send: 'Send to WhatsApp', again: 'Start over', back: '← Back',
+      msg: 'Hello! Business: {0}. Need: {1}. Timing: {2}.',
+    },
+    cur: { case: 'Case', drag: 'Drag' },
+  },
+};
+for (const l in EXTRA3) merge(T[l], EXTRA3[l]);
+
+// --- бот ---
+const BOT_RULES = [
+  ['many', /челов|компан|адам|people|party|сколько брать|қанша алу/i],
+  ['price', /сто|цен|сет|прайс|баға|қанша тұр|price|cost|set|much/i],
+  ['deliv', /достав|везе|жеткіз|deliver|район|адрес/i],
+  ['hours', /работ|час|откры|до скольки|жұмыс|уақыт|hour|open|time/i],
+  ['order', /заказ|оформ|хочу|тапсырыс|order|want|buy/i],
+  ['menu', /меню|шашлык|мяс|баран|кур|люля|мәзір|ет|menu|meat|lamb|chicken/i],
+  ['thx', /спасиб|рахмет|thank|thx/i],
+];
+const chatLog = $('#chatLog');
+let botBusy = false;
+function chatAdd(who, html) {
+  const m = document.createElement('div');
+  m.className = `msg ${who}`;
+  m.innerHTML = html;
+  chatLog.append(m);
+  chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: reduce ? 'auto' : 'smooth' });
+  return m;
+}
+function botSay(key) {
+  botBusy = true;
+  const typing = chatAdd('bot typing', '<i></i><i></i><i></i>');
+  const txt = t(`bot.a.${key}`);
+  setTimeout(() => {
+    typing.remove();
+    const extra = key === 'order' || key === 'price' ? `<a class="msg-wa" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, t('bot.chips')[4])}">${esc(t('bot.waBtn'))}</a>` : '';
+    chatAdd('bot', esc(txt) + extra);
+    botBusy = false;
+  }, reduce ? 50 : 650 + Math.min(900, txt.length * 8));
+}
+function botAsk(q) {
+  q = q.trim();
+  if (!q || botBusy) return;
+  chatAdd('me', esc(q));
+  const hit = BOT_RULES.find(([, re]) => re.test(q));
+  botSay(hit ? hit[0] : 'else');
+}
+function renderBot() {
+  $('#botList').innerHTML = t('bot.list').map((x) => `<li>${esc(x)}</li>`).join('');
+  $('#chatChips').innerHTML = t('bot.chips').map((c) => `<button type="button">${esc(c)}</button>`).join('');
+  $('#chatInput').placeholder = t('bot.ph');
+  $$('.js-bot-wa').forEach((a) => (a.href = wa(CONTACT.whatsapp, `${t('bot.cta')}`)));
+  chatLog.innerHTML = '';
+  botBusy = false;
+  chatAdd('bot', esc(t('bot.hi')));
+}
+$('#chatChips').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) botAsk(b.textContent); });
+$('#chatForm').addEventListener('submit', (e) => { e.preventDefault(); const i = $('#chatInput'); botAsk(i.value); i.value = ''; });
+$('#chatRe').addEventListener('click', renderBot);
+
+// --- квиз-бриф ---
+const quiz = { step: 0, a: [] };
+function renderQuiz() {
+  const q = t('quiz.q'), o = t('quiz.o');
+  const s = quiz.step;
+  $('#quizStep').textContent = s < 3 ? `${s + 1} / 3` : '✓';
+  $('#quizBar').style.transform = `scaleX(${Math.min(3, s + 1) / 3})`;
+  if (s < 3) {
+    $('#quizBody').innerHTML = `<h3>${esc(q[s])}</h3><div class="quiz-opts">${o[s].map((x, i) => `<button type="button" data-i="${i}"${quiz.a[s] === x ? ' class="on"' : ''}>${esc(x)}</button>`).join('')}</div>${s ? `<button class="quiz-back" type="button" data-back>${esc(t('quiz.back'))}</button>` : ''}`;
+  } else {
+    const msg = t('quiz.msg').replace(/\{(\d)\}/g, (_, i) => quiz.a[i]);
+    $('#quizBody').innerHTML = `<h3>${esc(t('quiz.done'))}</h3><p class="quiz-sum">${quiz.a.map((x) => `<span>${esc(x)}</span>`).join('')}</p><div class="cta-row center"><a class="btn btn-big" target="_blank" rel="noopener" href="${wa(CONTACT.whatsapp, msg)}">${esc(t('quiz.send'))}</a><button class="quiz-back" type="button" data-again>${esc(t('quiz.again'))}</button></div>`;
+  }
+  $('#quizBody').classList.remove('swap'); void $('#quizBody').offsetWidth; $('#quizBody').classList.add('swap');
+}
+$('#quiz').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.i != null) { quiz.a[quiz.step] = t('quiz.o')[quiz.step][b.dataset.i]; quiz.step++; }
+  else if (b.dataset.back != null) quiz.step--;
+  else if (b.dataset.again != null) { quiz.step = 0; quiz.a = []; }
+  renderQuiz();
+});
+i18n.on(() => { renderBot(); renderQuiz(); });
+
+// --- свой курсор и наклон телефонов (только мышь) ---
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  const cur = $('#cur'), ct = $('#curTxt');
+  let x = innerWidth / 2, y = innerHeight / 2, cx = x, cy = y;
+  document.body.classList.add('has-cur');
+  addEventListener('pointermove', (e) => {
+    x = e.clientX; y = e.clientY;
+    const ph = e.target.closest('.ph'), ba = e.target.closest('.ba');
+    const link = e.target.closest('a, button, summary, input, .reel');
+    cur.classList.toggle('big', !!(ph || ba));
+    cur.classList.toggle('link', !!link && !ph);
+    ct.textContent = ph ? t('cur.case') : ba ? t('cur.drag') : '';
+    // наклон телефона за курсором
+    $$('.ph-dev.tilt').forEach((d) => { if (!ph || d.parentElement !== ph) { d.classList.remove('tilt'); d.style.transform = ''; } });
+    if (ph) {
+      const d = $('.ph-dev', ph), r = d.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -10, ry = ((e.clientX - r.left) / r.width - 0.5) * 12;
+      d.classList.add('tilt');
+      d.style.transform = `perspective(900px) translateY(-8px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    }
+  });
+  document.addEventListener('pointerleave', () => cur.classList.add('off'));
+  addEventListener('scroll', () => { cur.classList.remove('big', 'link'); ct.textContent = ''; }, { passive: true });
+  document.addEventListener('pointerenter', () => cur.classList.remove('off'));
+  const loop = () => {
+    cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
+    cur.style.transform = `translate3d(${cx}px,${cy}px,0)`;
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+// --- лёгкие эффекты для всех: фото первого экрана уезжает медленнее, активный телефон в карусели крупнее ---
+const heroImg = $('.hero-photo img');
+if (!reduce) {
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < innerHeight * 1.2) heroImg.style.translate = `0 ${(y * 0.28).toFixed(1)}px`;
+  }, { passive: true });
+}
+const phonesBox = $('#phones');
+const phActive = () => {
+  if (getComputedStyle(phonesBox).display !== 'flex') return;
+  const mid = phonesBox.getBoundingClientRect().left + phonesBox.clientWidth / 2;
+  $$('.ph', phonesBox).forEach((p) => {
+    const r = p.getBoundingClientRect();
+    const k = Math.min(1, Math.abs(r.left + r.width / 2 - mid) / r.width);
+    p.style.setProperty('--k', k.toFixed(3));
+  });
+};
+phonesBox.addEventListener('scroll', () => requestAnimationFrame(phActive), { passive: true });
+addEventListener('resize', phActive);
+i18n.on(() => requestAnimationFrame(phActive));
 
 i18n.on(render);
 i18n.apply();

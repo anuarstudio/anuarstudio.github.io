@@ -41,6 +41,7 @@
           <a href="#works" data-i18n="nav.works"></a>
           <a href="#prices" data-i18n="nav.prices"></a>
           <a href="#calc" data-i18n="nav.calc"></a>
+          <a href="#bot" data-i18n="nav.bot"></a>
           <a href="#how" data-i18n="nav.how"></a>
           <a href="#faq" data-i18n="nav.faq"></a>
           <a href="#blog" data-i18n="nav.blog"></a>
@@ -127,6 +128,26 @@
             </div>
             <div class="ba-handle" id="baHandle"><i>‹ ›</i></div>
             <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" data-i18n-aria="ba.range" />
+          </div>
+        </div>
+      </section>
+
+      <!-- демо чат-бота -->
+      <section class="sec" id="bot">
+        <div class="bot-wrap">
+          <div class="sec-head rv">
+            <p class="eyebrow" data-i18n="bot.k"></p>
+            <h2 class="h2" data-i18n-html="bot.h"></h2>
+            <p class="sub" data-i18n="bot.sub"></p>
+            <ul class="ba-list" id="botList"></ul>
+            <a class="btn js-bot-wa" target="_blank" rel="noopener" href="#" data-i18n="bot.cta"></a>
+          </div>
+          <div class="chat rv" id="chat">
+            <div class="chat-top"><span class="chat-ava"><img src="./media/logos/komir-grill.webp" alt="" /></span><div><b data-i18n="bot.name"></b><span><i class="dot"></i><em data-i18n="bot.online"></em></span></div><button class="chat-re" id="chatRe" type="button" aria-label="↺">↺</button></div>
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+            <div class="chat-chips" id="chatChips"></div>
+            <form class="chat-in" id="chatForm"><input id="chatInput" autocomplete="off" maxlength="120" data-i18n-ph="bot.ph" /><button type="submit" aria-label="→">→</button></form>
+            <p class="chat-note" data-i18n="bot.note"></p>
           </div>
         </div>
       </section>
@@ -235,9 +256,13 @@
         <div class="rv">
           <h2 class="giant" data-i18n-html="cta.h"></h2>
           <p class="sub" data-i18n="cta.sub"></p>
+          <div class="quiz" id="quiz">
+            <div class="quiz-top"><span id="quizStep">1 / 3</span><i class="quiz-bar"><b id="quizBar"></b></i></div>
+            <div class="quiz-body" id="quizBody"></div>
+          </div>
           <div class="cta-row center">
-            <a class="btn btn-wa btn-big js-wa" target="_blank" rel="noopener" href="#" data-i18n="cta.wa"></a>
-            <a class="btn btn-ghost btn-big js-tg" target="_blank" rel="noopener" href="#">Telegram</a>
+            <a class="btn btn-ghost js-wa" target="_blank" rel="noopener" href="#" data-i18n="cta.wa"></a>
+            <a class="btn btn-ghost js-tg" target="_blank" rel="noopener" href="#">Telegram</a>
           </div>
         </div>
       </section>
@@ -282,6 +307,9 @@
         <a href="./privacy.html" data-i18n="foot.privacy"></a>
       </div>
     </footer>
+
+    <!-- свой курсор (только мышь) -->
+    <div class="cur" id="cur" aria-hidden="true"><i></i><span id="curTxt"></span></div>
 
     <!-- липкая кнопка WhatsApp -->
     <a class="fab js-wa" id="fab" target="_blank" rel="noopener" href="#" data-i18n-aria="nav.wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" fill="currentColor"/></svg><span data-i18n="fab"></span></a>

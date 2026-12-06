@@ -21,6 +21,7 @@ export default defineConfig({
         main: r('./index.html'),
         privacy: r('./privacy.html'),
         ...Object.fromEntries(readdirSync(r('./blog')).filter((f) => f.endsWith('.html')).map((f) => ['blog-' + f.slice(0, -5), r('./blog/' + f)])),
+        ...Object.fromEntries(readdirSync(r('./cases')).filter((f) => f.endsWith('.html')).map((f) => ['case-' + f.slice(0, -5), r('./cases/' + f)])),
         ...sites,
       },
     },
