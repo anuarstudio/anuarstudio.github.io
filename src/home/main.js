@@ -811,8 +811,8 @@ else {
     document.body.classList.toggle('intro-on', false);
     setTimeout(() => (intro.hidden = true), 700);
   };
-  addEventListener('load', () => setTimeout(done, 350));
-  setTimeout(done, 1800);
+  addEventListener('load', () => setTimeout(done, 150));
+  setTimeout(done, 1100);
 }
 
 // ===== демо чат-бота, квиз-бриф, курсор и лёгкие эффекты =====

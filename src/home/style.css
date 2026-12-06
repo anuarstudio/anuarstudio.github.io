@@ -559,3 +559,13 @@ em { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spa
   .hero-word span { left: 73%; top: 20%; font-size: 21vw; }
 }
 @media (min-width: 1440px) { .hero-word span { left: 75%; } }
+
+/* плавнее появление слов: из размытия, чуть дольше */
+.split .w > span, .h2 .w > span, .giant .w > span { filter: blur(6px); }
+@keyframes wordUp { to { transform: none; filter: none; } }
+.ready .split .w > span { animation-duration: 1.1s; }
+.h2.in .w > span, .in .h2 .w > span, .in .giant .w > span { animation-duration: 1s; }
+.rv { transition-duration: 1.1s; }
+.ld { filter: blur(4px); }
+@keyframes ldIn { to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .split .w > span, .h2 .w > span, .giant .w > span, .ld { filter: none; } }
