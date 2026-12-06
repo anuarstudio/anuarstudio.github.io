@@ -47,7 +47,7 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .ring svg{width:100%;max-width:74px;height:auto;overflow:visible}.ring.me svg{max-width:112px}
 .ring .t{fill:var(--ink);font-weight:800;font-size:22px;text-anchor:middle;dominant-baseline:central}.ring .s{fill:var(--mut);font-size:10px;text-anchor:middle}
 .ring b{color:var(--ink);font-size:14px}
-.ring circle.bg{stroke:rgba(255,255,255,.1)}.ring circle.fg{stroke:url(#rg);transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.ring circle.bg{stroke:rgba(255,255,255,.1)}.ring circle.fg{stroke:url(#rg);transition:stroke-dashoffset 1s cubic-bezier(.3,1.15,.5,1)}
 .ring.done circle.fg{stroke:var(--ok)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-radius:16px;padding:4px;margin:14px 0}
 .seg button{padding:11px 4px;font-size:15px;border-radius:12px;font-weight:700;color:var(--mut)}
@@ -89,9 +89,36 @@ header .hcard,nav.tabs,.sheet .in{-webkit-backdrop-filter:var(--blur);backdrop-f
 .hist{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
 .hist li{padding:8px 0;border-top:1px solid var(--line)}
 .hist .t{color:var(--mut)}
-.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:flex-end;z-index:20;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.sheet.on{display:flex}
-.sheet .in{background:rgba(22,24,31,.97);width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;animation:up .28s cubic-bezier(.2,.8,.2,1)}
+.sheet{position:fixed;inset:0;display:flex;align-items:flex-end;z-index:20;visibility:hidden;pointer-events:none;background:rgba(0,0,0,0);transition:background .3s ease,visibility 0s linear .4s}
+.sheet.on{visibility:visible;pointer-events:auto;background:rgba(0,0,0,.5);transition:background .3s ease}
+.sheet .in{background:rgba(22,24,31,.97);width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;overscroll-behavior:contain;transform:translate3d(0,105%,0);transition:transform .42s cubic-bezier(.32,.72,0,1);will-change:transform}
+.sheet.on .in{transform:none}.sheet .in.drag{transition:none}
+.sheet .in.swap>*{animation:fadeIn .22s ease}
+@keyframes fadeIn{from{opacity:0;transform:translate3d(0,6px,0)}}
+/* вкладки: пружинный вход; нажатия: лёгкое «проседание» как в iOS */
+#main.enter{animation:tabIn .46s cubic-bezier(.2,1.1,.3,1)}
+#main.still .hbar .tr i,#main.still .fb::before{animation:none}
+.kpi.m b{font-size:17px;white-space:nowrap}
+@keyframes tabIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.985)}}
+.b,.chip,.seg button,nav.tabs button,.card.li,.ring{transition:transform .22s cubic-bezier(.3,1.5,.5,1),background-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.b:active,.chip:active,.seg button:active,.card.li:active,.ring:active{transform:scale(.965)}
+nav.tabs button:active{transform:scale(.9)}
+nav.tabs button[aria-current=page] svg{animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{40%{transform:scale(1.18)}}
+.pend{animation:tabIn .42s cubic-bezier(.2,1.1,.3,1)}
+/* админ: дашборд и воронка */
+h3.sub{font-size:14px;color:var(--mut);margin:16px 0 4px;font-weight:700}
+.seg.mini{margin:0;padding:3px;border-radius:12px}.seg.mini button{padding:6px 10px;font-size:13px;border-radius:9px}
+.hbar.pp{grid-template-columns:72px minmax(0,1fr) 86px}.hbar.pp>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hbar .tr{position:relative}.hbar .tr i.r{position:absolute;left:0;top:0;background:rgba(255,255,255,.55)}
+.hbar .tr i{transform-origin:left;animation:grow .7s cubic-bezier(.2,1,.3,1)}
+@keyframes grow{from{transform:scaleX(0)}}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0}
+.fb{position:relative;height:36px;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px}
+.fb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,rgba(255,77,61,.6),rgba(255,138,91,.35));border-radius:12px;transform-origin:left;animation:grow .8s cubic-bezier(.2,1,.3,1)}
+.fb span,.fb b{position:relative}.fun .meta{text-align:right}
+.jr{list-style:none;padding:0;margin:8px 0 0;font-size:13px}.jr li{padding:7px 0;border-top:1px solid var(--line)}.jr .t{color:var(--mut)}
+.rings.many{grid-template-columns:1.3fr repeat(2,minmax(0,1fr))}.rings.many .ring.me{grid-row:span 2;align-self:center}.rings.many .ring:not(.me) svg{max-width:58px}
 .sheet .in::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
 .sheet h3{margin:0 0 4px;font-size:21px}
@@ -103,8 +130,8 @@ header .hcard,nav.tabs,.sheet .in{-webkit-backdrop-filter:var(--blur);backdrop-f
 .login .who3 button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 2px var(--hot)}
 .login .who3 small{display:block;font-weight:400;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
-.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 12px);transform:translateX(-50%);background:rgba(255,255,255,.92);color:#111;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw}
-.toast.on{opacity:1}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 12px);transform:translate3d(-50%,14px,0) scale(.96);transition:opacity .2s,transform .4s cubic-bezier(.32,.72,0,1);background:rgba(255,255,255,.92);color:#111;padding:11px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;z-index:30;max-width:90vw}
+.toast.on{opacity:1;transform:translate3d(-50%,0,0) scale(1)}
 nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;max-width:520px;margin:0 auto;border-radius:30px;padding:6px;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));background:rgba(30,32,40,.6)}
 nav.tabs[hidden]{display:none}
 nav.tabs.six button{font-size:10px;letter-spacing:-.01em}
@@ -146,7 +173,7 @@ input.code{letter-spacing:.35em;font-size:28px;font-weight:800;text-align:center
 .live-t{display:grid;grid-template-columns:minmax(0,1fr) 58px 52px 46px;gap:6px;font-size:14px;padding:9px 0;border-top:1px solid var(--line);align-items:center;text-align:right}.live-t>:first-child{text-align:left}.live-t.h{border-top:0;font-size:11px;color:var(--mut);padding-top:0}
 .undo{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .hint{font-size:13px;color:var(--mut);text-align:center;margin-top:10px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -474,11 +501,15 @@ const ICONS = {
   admin: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>'};
 const TABS = [["call", "Звонить"], ["leads", "Лиды"], ["deals", "Сделки"], ["stats", "Статистика"], ["guide", "Гайд"]];
 const TABS_ALL = () => role === "admin" && !DEMO ? [...TABS, ["admin", "Админ"]] : TABS;
+/* кольца анимируются от прошлого значения к новому; число «докручивается» */
+const ringPrev = {}, RM = matchMedia("(prefers-reduced-motion: reduce)");
 function ring(n) {
   const s = score(events().filter(c => c.by === n && c.ts >= since("day"))), g = goal(n), p = Math.min(1, s.calls / g), C = 2 * Math.PI * 42, big = n === me;
+  const off = (C * (1 - p)).toFixed(1), pv = ringPrev[n] || {off: C.toFixed(1), calls: 0};
+  ringPrev[n] = {off, calls: s.calls};
   return `<button class="ring ${big ? "me" : ""} ${p >= 1 ? "done" : ""}" ${big ? 'data-goal="1"' : ""} aria-label="${esc(n)}: ${s.calls} из ${g} звонков">
-    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="fg" cx="50" cy="50" r="42" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p)).toFixed(1)}" transform="rotate(-90 50 50)"/>
-    <text class="t" x="50" y="${big ? 46 : 50}">${s.calls}</text>${big ? `<text class="s" x="50" y="66">из ${g}</text>` : ""}</svg>
+    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="42" fill="none" stroke-width="10"/><circle class="fg" cx="50" cy="50" r="42" fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" style="stroke-dashoffset:${pv.off}" data-off="${off}" transform="rotate(-90 50 50)"/>
+    <text class="t" x="50" y="${big ? 46 : 50}" data-from="${pv.calls}" data-to="${s.calls}">${pv.calls}</text>${big ? `<text class="s" x="50" y="66">из ${g}</text>` : ""}</svg>
     <span>${big ? "" : `<i class="dot ${isOn(n) ? "on" : ""}" data-seen="${esc(n)}" title="в сети"></i>`}<b>${esc(n)}</b>${big ? "" : " · " + s.calls + "/" + g}</span>${big ? `<span>дозвонов ${s.reached} · дог. ${s.yes}</span>` : ""}</button>`;
 }
 function render() {
@@ -492,14 +523,31 @@ function render() {
   <header><div class="wrap"><div class="hcard">
     <div class="hrow"><div><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · договорились ${mineToday.yes}${DEMO ? " · демо" : ""}</div></div>
     ${DEMO ? "" : `<button class="lnk" id="out">Выйти</button>`}</div>
-    ${tab === "call" ? `<div class="rings" style="grid-template-columns:1.25fr repeat(${Math.max(1, others.length)},minmax(0,1fr))">${order.map(n => ring(n)).join("")}</div>` : ""}
+    ${tab === "call" ? `<div class="rings ${others.length > 2 ? "many" : ""}" ${others.length > 2 ? "" : `style="grid-template-columns:1.25fr repeat(${Math.max(1, others.length)},minmax(0,1fr))"`}>${order.map(n => ring(n)).join("")}</div>` : ""}
     <div class="live${online || DEMO ? "" : " off"}" id="live"><i></i><span>${esc(DEMO ? "Демо" : liveText())}</span></div>
   </div></div></header>
   <div class="wrap" id="main"></div>`;
   const nav = $("#nav"); nav.hidden = false;
   nav.style.setProperty("--n", TB.length); nav.classList.toggle("six", TB.length > 5);
   nav.innerHTML = TB.map(([k, t]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${t}</button>`).join("");
+  const m = $("#main"); m.classList.toggle("still", lastTab === tab && !animTab); lastTab = tab;
   ({call: renderFlow, leads: renderLeads, deals: renderDeals, stats: renderStats, guide: renderGuide, admin: renderAdmin})[tab]();
+  if (animTab) { m.classList.remove("enter"); void m.offsetWidth; m.classList.add("enter"); animTab = false; }
+  animRings();
+}
+let animTab = false, lastTab = "";
+function animRings() {
+  const els = document.querySelectorAll(".ring circle.fg[data-off]"); if (!els.length) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    els.forEach(el => { el.style.strokeDashoffset = el.dataset.off; });
+    document.querySelectorAll(".ring .t[data-to]").forEach(el => countUp(el, +el.dataset.from, +el.dataset.to));
+  }));
+}
+function countUp(el, a, b) {
+  if (a === b || RM.matches) { el.textContent = b; return; }
+  const t0 = performance.now(), D = 700;
+  const f = now => { const k = Math.min(1, (now - t0) / D); el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
 }
 function renderLogin() {
   $("#app").innerHTML = `<div class="wrap login"><h1>Обзвон</h1><p class="meta">Вход по личному коду. Код сам знает, кто ты.</p>
@@ -702,6 +750,52 @@ const stGroup = l => { const s = st(l); return s === "new" ? "new" : s === "noan
 const admPool = () => callLeads().filter(l => (!af.who || l.caller === af.who) && (!af.city || l.city === af.city) && (!af.niche || l.niche === af.niche) && (!af.st || stGroup(l) === af.st));
 const opts = (list, cur, all) => `<option value="">${esc(all)}</option>` + list.map(v => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
 const uniq = k => [...new Set(callLeads().map(l => String(l[k] || "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
+/* дашборд, воронка, деньги, рейтинг — всё считается из уже загруженных данных */
+let aper = "day";
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+function admDash(ev, names) {
+  const list = ev.filter(c => c.ts >= since(aper)), s = score(list);
+  const per = names.map(n => ({n, ...score(list.filter(c => c.by === n))})).sort((a, b) => b.calls - a.calls), mx = Math.max(1, ...per.map(p => p.calls));
+  const hrs = {}; list.forEach(c => { const h = new Date(c.ts).getHours(); (hrs[h] = hrs[h] || {c: 0, r: 0}).c++; if (REACHED.has(c.r)) hrs[h].r++; });
+  const hk = Object.keys(hrs).map(Number).sort((a, b) => a - b), mh = Math.max(1, ...hk.map(h => hrs[h].c));
+  return `<div class="card"><div class="hrow"><h2 class="sec" style="margin:0">Дашборд</h2><div class="seg mini glass">${[["day", "День"], ["week", "Неделя"]].map(([k, t]) => `<button data-aper="${k}" aria-pressed="${aper === k}">${t}</button>`).join("")}</div></div>
+    <div class="kpi" style="margin-top:12px"><div><b>${s.calls}</b><span>звонков</span></div><div><b>${s.reached}</b><span>дозвонов · ${pct(s.reached, s.calls)}%</span></div><div><b>${s.yes}</b><span>договорились · ${s.conv}%</span></div></div>
+    <h3 class="sub">По людям · белым — дозвоны</h3>${per.map(p => `<div class="hbar pp"><span>${esc(p.n)}</span><div class="tr"><i style="width:${Math.round(p.calls / mx * 100)}%"></i><i class="r" style="width:${Math.round(p.reached / mx * 100)}%"></i></div><span>${p.calls} · ${p.reached} · <b>${p.yes}</b></span></div>`).join("")}
+    <h3 class="sub">По часам</h3>${hk.length ? hk.map(h => `<div class="hbar"><span>${String(h).padStart(2, "0")}:00</span><div class="tr"><i style="width:${Math.round(hrs[h].c / mh * 100)}%"></i><i class="r" style="width:${Math.round(hrs[h].r / mh * 100)}%"></i></div><span>${hrs[h].c} зв · ${pct(hrs[h].r, hrs[h].c)}%</span></div>`).join("") : `<div class="note">Звонков за этот период нет.</div>`}</div>`;
+}
+function admFunnel(ev) {
+  const L = callLeads(), ids = new Set(L.map(l => l.id)), reached = new Set(), agreed = new Set();
+  ev.forEach(c => { if (!ids.has(c.id)) return; if (REACHED.has(c.r)) reached.add(c.id); if (c.r === "yes" || c.r === "deal") agreed.add(c.id); });
+  L.forEach(l => { if (["yes", "deal"].includes(st(l))) { agreed.add(l.id); reached.add(l.id); } });
+  const called = new Set(ev.filter(c => ids.has(c.id)).map(c => c.id)).size, dl = deals.length, paidN = deals.filter(d => (d.stage || "agreed") === "paid").length;
+  const rows = [["Лиды", L.length], ["Звонили", called], ["Дозвонились", reached.size], ["Договорились", agreed.size], ["Сделки", dl], ["Оплачено", paidN]];
+  const sum = deals.reduce((a, d) => a + d.sum, 0), paid = deals.reduce((a, d) => a + Math.min(d.paid, d.sum || d.paid), 0);
+  return `<div class="card"><h2 class="sec">Воронка · всё время</h2>${rows.map(([t, v], i) => `<div class="fun"><div class="fb" style="--w:${Math.max(2, pct(v, rows[0][1] || 1))}%"><span>${t}</span><b>${v}</b></div><span class="meta">${i ? pct(v, rows[i - 1][1]) + "%" : ""}</span></div>`).join("")}
+    <div class="note">Справа — сколько дошло от прошлого шага.</div>
+    <h3 class="sub">Деньги</h3><div class="kpi m"><div><b>${money(sum)}</b><span>сумма сделок</span></div><div><b>${money(paid)}</b><span>оплачено</span></div><div><b>${money(Math.max(0, sum - paid))}</b><span>ожидаем</span></div></div></div>`;
+}
+function admRank(ev) {
+  const byId = new Map(callLeads().map(l => [l.id, l])), agg = k => { const m = {}; ev.forEach(c => { const l = byId.get(c.id); if (!l) return; const v = String(l[k] || "—"); const o = m[v] = m[v] || {calls: 0, reached: 0, yes: 0}; o.calls++; if (REACHED.has(c.r)) o.reached++; if (c.r === "yes" || c.r === "deal") o.yes++; }); return Object.entries(m).filter(([, o]) => o.reached >= 3).map(([v, o]) => ({v, ...o, conv: pct(o.yes, o.reached)})).sort((a, b) => b.conv - a.conv || b.reached - a.reached).slice(0, 8); };
+  const tbl = (t, rows) => `<h3 class="sub">${t}</h3>${rows.length ? rows.map(r => `<div class="hbar pp"><span>${esc(r.v)}</span><div class="tr"><i style="width:${Math.max(2, r.conv)}%"></i></div><span><b>${r.conv}%</b> · ${r.yes}/${r.reached}</span></div>`).join("") : `<div class="note">Мало данных: нужно от 3 дозвонов.</div>`}`;
+  return `<div class="card"><h2 class="sec">Где лучше берут</h2>${tbl("Ниши", agg("niche"))}${tbl("Города", agg("city"))}<div class="note">Конверсия = договорились из дозвонов, за всё время.</div></div>`;
+}
+function admLog() {
+  const L = (admin && admin.log) || [];
+  return `<div class="card"><h2 class="sec">Журнал действий</h2>${L.length ? `<ul class="jr">${L.slice(0, 60).map(r => `<li><span class="t">${esc(tshow(+new Date(r[0])))}</span> · <b>${esc(r[1])}</b> · ${esc(r[4])}${r[3] ? " · " + esc(r[3]) : ""}</li>`).join("")}</ul>` : `<div class="note">Пока пусто.</div>`}</div>`;
+}
+/* CSV: разделитель «;» и BOM — Excel открывает кириллицу правильно; формулы экранируем */
+function csv(name, head, rows) {
+  const cell = v => { let s = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return /[";\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const blob = new Blob(["﻿" + [head, ...rows].map(r => r.map(cell).join(";")).join("\r\n")], {type: "text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name + "-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function exportCsv(k) {
+  const dt = ts => ts ? new Date(+ts).toLocaleString("ru-RU") : "";
+  if (k === "leads") { const L = admPool(); csv("лиды", ["id", "Название", "Телефон", "Ниша", "Город", "Кто звонит", "Статус", "Заметка"], L.map(l => [l.id, l.name, l.phone, l.niche, l.city, l.caller, ST[st(l)] || st(l), l.note])); return L.length; }
+  if (k === "calls") { const E = events(); csv("звонки", ["Время", "Кто", "id лида", "Название", "Итог", "Причина", "Заметка"], E.map(c => [dt(c.ts), c.by, c.id, c.name, ST[c.r] || c.r, REASONS[c.reason] || c.reason || "", c.note])); return E.length; }
+  csv("сделки", ["Клиент", "Ниша", "Город", "Ведёт", "Этап", "Сумма", "Оплачено", "Условия", "Следующий шаг"], deals.map(d => [d.name, d.niche, d.city, d.owner, (STAGES.find(s => s[0] === (d.stage || "agreed")) || [])[1], d.sum, d.paid, d.terms, d.next])); return deals.length;
+}
 function renderAdmin() {
   if (role !== "admin") { tab = "call"; return render(); }
   const A = admin || {team: [], reqs: []}, ev = events(), d0 = since("day"), w0 = since("week"), names = [...new Set([...team.map(p => p.n), ...A.team.map(p => p.n)])];
@@ -719,11 +813,17 @@ function renderAdmin() {
     <div class="acts"><button class="b mini" data-mem="code" data-n="${esc(m.n)}">Новый код</button>${m.tg ? `<button class="b mini" data-mem="unbind" data-n="${esc(m.n)}">Отвязать Telegram</button>` : ""}${m.role === "admin" ? "" : `<button class="b mini danger" data-mem="del" data-n="${esc(m.n)}">Убрать</button>`}</div></div>`).join("");
   const n = admPool().length, tn = team.map(p => p.n);
   const recent = ev.slice(0, 25);
+  const keep = ["annTx", "upTx", "mN", "mC", "gAll"].map(id => [id, ($("#" + id) || {}).value]);
   $("#main").innerHTML = `
   <div class="card" style="margin-top:14px"><h2 class="sec">Сейчас</h2>
     <div class="live-t h"><span>кто · онлайн · последний звонок</span><span>сегодня</span><span>неделя</span><span>конв.</span></div>${liveRows}
     <div class="note">Зелёная точка — приложение открыто сейчас. Красным — не звонил больше 2 часов. Конверсия — «договорились» из дозвонов за неделю.</div></div>
-  ${reqs ? `<div class="card"><h2 class="sec">Запросы на код · ${A.reqs.length}</h2>${reqs}<div class="note">Одобряй, только если узнал человека по Telegram.</div></div>` : ""}
+  ${admDash(ev, names)}${admFunnel(ev)}${admRank(ev)}
+  <div class="card"><h2 class="sec">Объявление команде</h2>
+    <label class="lb" for="annTx">Уйдёт в группу «Обзвон — команда» от твоего имени</label>
+    <textarea id="annTx" rows="3" maxlength="1500" placeholder="Например: сегодня все до 40 звонков, лучший получает бонус"></textarea>
+    <button class="b ok wide" id="annSend" style="margin-top:8px">Отправить в группу</button></div>
+  ${reqs ?`<div class="card"><h2 class="sec">Запросы на код · ${A.reqs.length}</h2>${reqs}<div class="note">Одобряй, только если узнал человека по Telegram.</div></div>` : ""}
   <div class="card"><h2 class="sec">Команда и коды</h2>${mem || `<div class="note">Нет связи с таблицей.</div>`}
     <div class="note">Новичок пишет боту <a href="${BOT}" target="_blank" rel="noopener" style="color:var(--hot2)">@anuar_obzvon_bot</a> /start → выбирает себя → ты одобряешь здесь или в Telegram. Без Telegram — нажми «Код» и продиктуй цифры лично.</div>
     <div class="grid2" style="margin-top:12px"><input id="mN" placeholder="Имя" maxlength="30" aria-label="Имя нового звонящего"><input id="mC" placeholder="Город" aria-label="Город"></div>
@@ -733,7 +833,12 @@ function renderAdmin() {
     <div class="grid2"><select data-af="who" aria-label="Чьи">${opts([...new Set([...tn, ...uniq("caller")])], af.who, "чьи: все")}</select><select data-af="st" aria-label="Статус">${AST.map(([v, t]) => `<option value="${v}" ${af.st === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
     <select data-af="city" aria-label="Город">${opts(uniq("city"), af.city, "город: любой")}</select><select data-af="niche" aria-label="Ниша">${opts(uniq("niche"), af.niche, "ниша: любая")}</select></div>
     <div class="grid2" style="margin-top:8px"><select id="afTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}</select><button class="b ok" id="reassign">Перекинуть <span id="afN">${n}</span></button></div>
-    <div class="note">Подходит лидов: <b id="afN2">${n}</b>. История звонков остаётся, меняется только кто звонит.</div></div>
+    <div class="note">Подходит лидов: <b id="afN2">${n}</b>. История звонков остаётся, меняется только кто звонит.</div>
+    <h3 class="sub">С отфильтрованными</h3>
+    <div class="grid2"><button class="b" id="massQ">Вернуть в очередь</button><button class="b danger" id="massDel">Удалить</button></div>
+    <button class="b wide" data-csv="leads" style="margin-top:8px">Скачать CSV</button></div>
+  <div class="card"><h2 class="sec">Экспорт</h2><div class="grid2"><button class="b" data-csv="calls">Звонки CSV</button><button class="b" data-csv="deals">Сделки CSV</button></div>
+    <div class="note">Открывается в Excel и Google Таблицах. Лиды — кнопкой выше, по текущему фильтру.</div></div>
   <div class="card"><h2 class="sec">Загрузить список</h2>
     <label class="lb" for="upTx">По строке на лида: Название; Телефон; Ниша; Город; Зацепка</label>
     <textarea id="upTx" rows="4" placeholder="Салон Айгерим; +7 701 000 00 00; Ногти; Астана; Нет сайта"></textarea>
@@ -741,7 +846,9 @@ function renderAdmin() {
     <div class="note">Можно вставить прямо из Google Таблицы (столбцы через Tab). Дубли по номеру пропускаются.</div></div>
   <div class="card"><h2 class="sec">Исправить ошибки</h2>
     <div class="note">Последние отметки команды. «Отменить» убирает запись из статистики (копия — в листе «Удалённые»). Вернуть лида в очередь или изменить его — в карточке лида.</div>
-    ${recent.length ? `<ul class="hist">${recent.map(c => `<li class="undo"><div data-open="${esc(c.id)}" role="button" tabindex="0"><b>${esc(c.name)}</b> · ${evLine(c)}</div><button class="b mini danger" data-undo="${esc(undoKey(c))}">Отменить</button></li>`).join("")}</ul>` : `<div class="note">Отметок пока нет.</div>`}</div>`;
+    ${recent.length ? `<ul class="hist">${recent.map(c => `<li class="undo"><div data-open="${esc(c.id)}" role="button" tabindex="0"><b>${esc(c.name)}</b> · ${evLine(c)}</div><button class="b mini danger" data-undo="${esc(undoKey(c))}">Отменить</button></li>`).join("")}</ul>` : `<div class="note">Отметок пока нет.</div>`}</div>
+  ${admLog()}`;
+  keep.forEach(([id, v]) => { if (v) $("#" + id).value = v; });
 }
 document.addEventListener("change", e => {
   const k = e.target.dataset && e.target.dataset.af; if (!k) return;
@@ -854,7 +961,21 @@ function confetti() {
 }
 
 /* ---------- шторки итога ---------- */
-function openSheet(html, id) { const s = $("#sheetIn"); s.innerHTML = html; s.dataset.id = id || ""; $("#sheet").classList.add("on"); s.scrollTop = 0; }
+function openSheet(html, id) {
+  const s = $("#sheetIn"), sh = $("#sheet"), was = sh.classList.contains("on");
+  s.innerHTML = html; s.dataset.id = id || ""; s.classList.toggle("swap", was); s.style.transform = "";
+  sh.classList.add("on"); s.scrollTop = 0;
+}
+/* шторка закрывается свайпом вниз, как в iOS */
+(() => {
+  const s = $("#sheetIn"); let y0 = null, dy = 0, t0 = 0;
+  s.addEventListener("touchstart", e => { if (s.scrollTop > 0 || e.target.closest("input,textarea,select")) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); }, {passive: true});
+  s.addEventListener("touchmove", e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { s.classList.add("drag"); s.style.transform = `translate3d(0,${dy}px,0)`; } }, {passive: true});
+  s.addEventListener("touchend", () => {
+    if (y0 == null) return; y0 = null; s.classList.remove("drag"); s.style.transform = "";
+    if (dy > 110 || (dy > 40 && dy / Math.max(1, Date.now() - t0) > .6)) { buzz(); closeSheet(); }
+  }, {passive: true});
+})();
 function closeSheet() { $("#sheet").classList.remove("on"); }
 function resultSheet(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
@@ -993,6 +1114,19 @@ document.addEventListener("click", e => {
     if (!confirm(`Перекинуть ${ids.length} лидов на «${to}»?`)) return;
     adm({action: "reassign", ids, to}, "Перекинуто на " + to); return;
   }
+  if (d.aper) { aper = d.aper; buzz(); $("#main").classList.remove("still"); renderAdmin(); return; }
+  if (d.csv) { const n = exportCsv(d.csv); toast(n ? "Скачиваю: " + n + " строк" : "Пусто — нечего выгружать"); return; }
+  if (t.id === "massQ" || t.id === "massDel") {
+    const ids = admPool().map(l => l.id); if (!ids.length) return toast("Под фильтр никто не попал");
+    if (t.id === "massQ") { if (!confirm(`Вернуть в очередь ${ids.length} лидов? Статус станет «Не звонили», история звонков останется.`)) return; adm({action: "requeue", ids}, "В очереди: " + ids.length); return; }
+    if (!confirm(`Удалить ${ids.length} лидов? Они пропадут из приложения (копии останутся в листе «Удалённые»).`)) return;
+    adm({action: "leadDel", ids}, "Удалено: " + ids.length); return;
+  }
+  if (t.id === "annSend") {
+    const tx = $("#annTx").value.trim(); if (!tx) return toast("Напиши текст");
+    if (!confirm("Отправить объявление в группу команды?")) return;
+    adm({action: "announce", text: tx}, "Отправлено в группу").then(j => { if (j) $("#annTx").value = ""; }); return;
+  }
   if (t.id === "upload") {
     const who = $("#upTo").value, rows = $("#upTx").value.split(/\r?\n/).map(r => r.split(/\t|;/).map(x => x.trim())).filter(r => r[0]);
     if (!rows.length) return toast("Вставь хотя бы одну строку");
@@ -1000,7 +1134,7 @@ document.addEventListener("click", e => {
     if (!confirm(`Загрузить ${list.length} лидов на «${who}»? Дубли по номеру пропущу.`)) return;
     adm({action: "add", leads: list}, null).then(j => { if (j) { toast(`Добавлено: ${j.added}${j.dup ? ", дублей пропущено: " + j.dup : ""}`); } }); return;
   }
-  if (d.tab) { tab = d.tab; ls.set("tab", tab); if (d.close !== undefined) closeSheet(); render(); scrollTo(0, 0); return; }
+  if (d.tab) { animTab = d.tab !== tab; if (animTab) buzz(); tab = d.tab; ls.set("tab", tab); if (d.close !== undefined) closeSheet(); render(); scrollTo(0, 0); return; }
   if (d.src) { src = d.src; qtext = ""; renderLeads(); return; }
   if (d.f) { flt = d.f; drawRows(); return; }
   if (d.scope) { scope = d.scope; drawRows(); return; }
