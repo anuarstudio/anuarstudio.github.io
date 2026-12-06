@@ -205,7 +205,7 @@ const ls = {get(k){try{return JSON.parse(localStorage.getItem("obz_"+k))}catch(e
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const https = u => /^https:\/\//.test(String(u || "")) ? esc(u) : "";
-const digits = p => String(p || "").replace(/\D/g, "").replace(/^8(?=\d{10}$)/, "7");
+const digits = p => String(p || "").replace(/\D/g, "").replace(/^8(?=\d{10}$)/, "7").replace(/^(?=7\d{9}$)/, "7");
 const dkey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const today = () => dkey(new Date());
 const plus = n => { const d = new Date(); d.setDate(d.getDate() + n); return dkey(d); };
@@ -704,7 +704,7 @@ function dealSheet(id, fromLead) {
   dealStage = d.stage || "agreed";
   const l = d.leadId && leads.find(x => x.id === d.leadId), ph = l && digits(l.phone);
   openSheet(`<h3>${d.id ? esc(d.name) : "Новая сделка"}</h3>${d.id ? `<div class="meta">${esc([d.niche, d.city, d.owner].filter(Boolean).join(" · "))}</div>` : ""}
-  ${ph ? `<div class="btns"><a class="b" href="tel:+${ph}">Позвонить</a><a class="b" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></div>` : ""}
+  ${ph ? `<div class="btns"><a class="b call" href="tel:+${ph}" data-call="${esc(l.id)}">Позвонить</a><a class="b" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></div>` : ""}
   ${d.id ? "" : `<label class="lb" for="dN">Название</label><input id="dN" value="${esc(d.name)}"><label class="lb" for="dNi">Ниша</label><input id="dNi" value="${esc(d.niche)}"><label class="lb" for="dC">Город</label><input id="dC" value="${esc(d.city)}">`}
   <label class="lb">Этап</label><div class="stages">${STAGES.map(([k, t]) => `<button class="b" data-stage="${k}" aria-pressed="${dealStage === k}">${t}</button>`).join("")}</div>
   <div class="days" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><label class="lb" for="dS">Сумма, ₸</label><input id="dS" inputmode="numeric" value="${esc(d.sum)}"></div><div><label class="lb" for="dP">Оплачено, ₸</label><input id="dP" inputmode="numeric" value="${esc(d.paid)}"></div></div>
@@ -1014,7 +1014,13 @@ function yesSheet(id) {
 }
 
 /* ---------- события ---------- */
-let callStart = 0, callId = "";
+/* после звонка сразу спрашиваем итог. Состояние в localStorage: если телефон выгрузил страницу во время разговора, спросим после перезапуска */
+function askResult(minMs) {
+  const p = pendCall; if (!p || !p.armed) return;
+  const age = Date.now() - p.ts; if (age < minMs || age > 3 * 36e5) return;
+  if (!leads.some(x => x.id === p.id)) return;
+  p.armed = 0; ls.set("call", p); resultSheet(p.id);
+}
 const logNote = l => curNote && curNote !== (l.note || "") ? curNote : "";
 function finish(id, patch, result, extra) {
   const l = leads.find(x => x.id === id); if (!l) return;
@@ -1152,7 +1158,7 @@ document.addEventListener("click", e => {
     const l = leads.find(x => x.id === d.call); if (!l) return;
     pendCall = {id: l.id, ts: Date.now()}; ls.set("call", pendCall);
     if (DESK) { e.preventDefault(); pcSheet(l); if (tab === "call") renderFlow(); return; }
-    callId = d.call; callStart = Date.now();
+    pendCall.armed = 1; ls.set("call", pendCall);
     setTimeout(() => { if (tab === "call") renderFlow(); }, 500);
     return;
   }
@@ -1234,7 +1240,7 @@ $("#sheet").addEventListener("click", e => { if (e.target.id === "sheet") closeS
 /* вернулся после звонка → сразу спрашиваем итог */
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState !== "visible") return;
-  if (callId && Date.now() - callStart > 4000) { const id = callId; callId = ""; resultSheet(id); }
+  askResult(4000);
   if (Date.now() - lastSync > 15000) ping();
 });
 /* вторая вкладка или установленное приложение рядом с браузером: подхватываем изменения друг друга */
@@ -1268,7 +1274,7 @@ if (!cache.leads && Array.isArray(ls.get("cache"))) leads = ls.get("cache").map(
 const oldQ = ls.get("queue"); if (Array.isArray(oldQ) && oldQ.length) { pending = oldQ.map(p => ({t: "u", id: p.id, patch: p.patch, log: null})).concat(pending); ls.set("queue", []); ls.set("queue2", pending); }
 Q();
 if (DEMO) { leads = []; }
-render(); load();
+render(); load(); setTimeout(() => askResult(4000), 1500);
 }
 </script>
 </body>
