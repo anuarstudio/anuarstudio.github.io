@@ -104,6 +104,7 @@ a.chip{color:inherit;text-decoration:none}
 .toast.on{opacity:1}
 nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;max-width:520px;margin:0 auto;border-radius:30px;padding:6px;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));background:rgba(30,32,40,.6)}
 nav.tabs[hidden]{display:none}
+nav.tabs.six button{font-size:10px;letter-spacing:-.01em}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:11px;font-weight:700;color:var(--mut);border-radius:24px}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.14)}
@@ -456,7 +457,7 @@ function render() {
   </div></div></header>
   <div class="wrap" id="main"></div>`;
   const nav = $("#nav"); nav.hidden = false;
-  nav.style.setProperty("--n", TB.length);
+  nav.style.setProperty("--n", TB.length); nav.classList.toggle("six", TB.length > 5);
   nav.innerHTML = TB.map(([k, t]) => `<button data-tab="${k}" ${tab === k ? 'aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>${t}</button>`).join("");
   ({call: renderFlow, leads: renderLeads, deals: renderDeals, stats: renderStats, guide: renderGuide, admin: renderAdmin})[tab]();
 }
