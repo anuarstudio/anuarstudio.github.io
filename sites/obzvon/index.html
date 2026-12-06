@@ -299,7 +299,7 @@ function applyPending() {
   });
 }
 function logout(msg) {
-  code = ""; me = ""; role = ""; admin = null; leads = []; calls = []; deals = []; evCache = null;
+  loading = false; code = ""; me = ""; role = ""; admin = null; leads = []; calls = []; deals = []; evCache = null;
   ["code", "me", "role"].forEach(k => ls.set(k, "")); ls.set("cache2", {}); loginMsg = msg || ""; render();
 }
 let loading = false;
@@ -313,7 +313,7 @@ async function load() {
     const j = await r.json();
     online = true;
     if (!j.ok) {
-      if (j.error === "busy") { loginMsg = "Слишком много неверных кодов. Подожди 10 минут."; if (!me) { code = ""; ls.set("code", ""); } return render(); }
+      if (j.error === "busy") { loading = false; loginMsg = "Слишком много неверных кодов. Подожди 10 минут."; if (!me) { code = ""; ls.set("code", ""); } return render(); }
       return logout(me ? "Твой код больше не действует. Возьми новый у бота: /code" : "Код не подошёл. Проверь цифры или напиши боту /code");
     }
     const first = !me;
@@ -667,7 +667,7 @@ function renderAdmin() {
   const liveRows = names.map(n => {
     const last = ev.find(c => c.by === n), day = score(ev.filter(c => c.by === n && c.ts >= d0)), wk = score(ev.filter(c => c.by === n && c.ts >= w0));
     const quiet = !last || Date.now() - last.ts > 2 * 36e5;
-    return `<div class="live-t"><div><i class="dot ${isOn(n) ? "on" : ""}" data-seen="${esc(n)}"></i><b>${esc(n)}</b><div class="meta">${isOn(n) ? "в приложении" : "был " + esc(ago(seen[n]))} · <span class="${quiet ? "late" : ""}">звонок ${last ? esc(ago(last.ts)) : "ещё не было"}</span></div></div>
+    return `<div class="live-t"><div><i class="dot ${isOn(n) ? "on" : ""}" data-seen="${esc(n)}"></i><b>${esc(n)}</b><div class="meta">${isOn(n) ? "в приложении" : seen[n] ? "был " + esc(ago(seen[n])) : "не заходил по коду"} · <span class="${quiet ? "late" : ""}">${last ? "звонок " + esc(ago(last.ts)) : "звонков ещё нет"}</span></div></div>
       <span><b>${day.calls}</b>/${goal(n)}</span><span>${wk.calls}</span><span>${wk.conv}%</span></div>`;
   }).join("");
   const reqs = (A.reqs || []).map(r => `<div class="mem"><b>${esc(r.who)}</b><div class="meta">хочет быть: <b>${esc(r.n)}</b> · ${esc(ago(r.ts))}</div>
