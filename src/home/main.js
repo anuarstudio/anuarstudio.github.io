@@ -1019,11 +1019,11 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
 }
 
 // --- лёгкие эффекты для всех: фото первого экрана уезжает медленнее, активный телефон в карусели крупнее ---
-const heroImg = $('.hero-photo img');
+const heroImg = $('.hero-photo img'), heroWord = $('.hero-word span');
 if (!reduce) {
   addEventListener('scroll', () => {
     const y = scrollY;
-    if (y < innerHeight * 1.2) heroImg.style.translate = `0 ${(y * 0.28).toFixed(1)}px`;
+    if (y < innerHeight * 1.2) { heroImg.style.translate = `0 ${(y * 0.28).toFixed(1)}px`; heroWord.style.translate = `0 ${(y * 0.5).toFixed(1)}px`; }
   }, { passive: true });
 }
 const phonesBox = $('#phones');

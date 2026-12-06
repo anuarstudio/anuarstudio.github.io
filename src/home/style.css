@@ -547,3 +547,15 @@ em { font-family: var(--serif); font-style: italic; font-weight: 600; letter-spa
   .hero-photo { top: 76px; background: radial-gradient(50% 50% at 50% 42%, rgba(229, 35, 47, 0.3), transparent 72%); }
   .hero-photo img { object-fit: contain; object-position: 50% 100%; }
 }
+
+/* ===== вау на первом экране: огромное слово за вырезанной фигурой ===== */
+.hero-word { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: radial-gradient(55% 45% at 55% 30%, rgba(229, 35, 47, 0.34), transparent 70%), radial-gradient(90% 60% at 50% 40%, #1a1214, var(--bg) 75%); }
+.hero-photo { background: none; }
+.hero-word span { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); font-weight: 900; font-size: 36vw; line-height: 0.8; letter-spacing: -0.06em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.16); background: linear-gradient(180deg, rgba(229, 35, 47, 0.55), rgba(229, 35, 47, 0) 85%); -webkit-background-clip: text; background-clip: text; animation: wordIn 1.6s 0.2s var(--ease) both; will-change: transform; }
+@keyframes wordIn { from { opacity: 0; letter-spacing: 0.1em; filter: blur(12px); } }
+.intro-on .hero-word span { animation-play-state: paused; }
+@media (min-width: 960px) {
+  .hero-word { background: radial-gradient(40% 50% at 72% 45%, rgba(229, 35, 47, 0.3), transparent 72%); }
+  .hero-word span { left: 73%; top: 20%; font-size: 21vw; }
+}
+@media (min-width: 1440px) { .hero-word span { left: 75%; } }
