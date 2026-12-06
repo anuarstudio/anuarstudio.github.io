@@ -769,7 +769,8 @@ const setBa = (v) => { baBox.style.setProperty('--p', `${v}%`); baBox.style.setP
 // тянуть пальцем или мышью по всему телефону; вертикальная прокрутка страницы не мешает
 let baDrag = false;
 const baAt = (e) => { const r = baBox.getBoundingClientRect(); const v = Math.min(97, Math.max(3, ((e.clientX - r.left) / r.width) * 100)); baRange.value = v; setBa(v); };
-baBox.addEventListener('pointerdown', (e) => { baDrag = true; baBox.classList.add('touched'); baAt(e); });
+baBox.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') e.preventDefault(); baDrag = true; baBox.classList.add('touched'); baAt(e); });
+baBox.addEventListener('dragstart', (e) => e.preventDefault());
 addEventListener('pointermove', (e) => { if (baDrag) baAt(e); });
 ['pointerup', 'pointercancel'].forEach((ev) => addEventListener(ev, () => (baDrag = false)));
 baRange.addEventListener('input', () => { baBox.classList.add('touched'); setBa(baRange.value); });
