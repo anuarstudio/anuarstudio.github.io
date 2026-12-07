@@ -484,9 +484,23 @@ function due(l) {
   const month = Date.now() - (+l.updatedAt || 0) > 30 * 864e5; /* недозвоны и «думает» через 30 дней снова в очереди */
   return s === "new" || (s === "noanswer" && ((l.attempts || 0) < 3 || month)) || (s === "think" && month) || (["later", "think", "admin"].includes(s) && (!l.callback || l.callback <= today()));
 }
+/* умная очередь: среди новых лидов первыми идут те, у кого выше шанс —
+   ниша и город с лучшей конверсией по истории команды и бизнесы с большим числом отзывов в 2ГИС */
+let chanceCache = null;
+function chance(l) {
+  const ev = events();
+  if (!chanceCache || chanceCache.n !== ev.length) {
+    const byId = new Map(callLeads().map(x => [x.id, x])), agg = {};
+    ev.forEach(c => { const x = byId.get(c.id); if (!x || !REACHED.has(c.r)) return; ["niche", "city"].forEach(k => { const key = k + ":" + (x[k] || ""); const o = agg[key] = agg[key] || {r: 0, y: 0}; o.r++; if (c.r === "yes" || c.r === "deal") o.y++; }); });
+    chanceCache = {n: ev.length, agg};
+  }
+  const rate = k => { const o = chanceCache.agg[k + ":" + (l[k] || "")] || {r: 0, y: 0}; return (o.y + 0.5) / (o.r + 5); };
+  const rv = +((String(l.hook || "").match(/(\d+)\s+оцен/) || [])[1] || 0);
+  return rate("niche") * 2 + rate("city") + Math.log10(1 + rv) * 0.05;
+}
 function queue() {
   const rank = l => ["later", "think", "admin"].includes(st(l)) ? 0 : st(l) === "new" ? 1 : 2;
-  return mine().filter(due).filter(l => !skipped.includes(l.id)).sort((a, b) => rank(a) - rank(b) || (a.attempts || 0) - (b.attempts || 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
+  return mine().filter(due).filter(l => !skipped.includes(l.id)).sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? chance(b) - chance(a) : 0) || (a.attempts || 0) - (b.attempts || 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
 }
 const base = n => { const m = callLeads().filter(l => l.caller === n); return {all: m.length, done: m.filter(l => st(l) !== "new").length}; };
 const badge = l => st(l) === "new" ? "" : `<span class="badge ${TONE[st(l)] || ""}">${esc(ST[st(l)] || st(l))}${st(l) === "noanswer" ? " ×" + (l.attempts || 1) : ""}</span>`;
@@ -717,6 +731,21 @@ function dealSheet(id, fromLead) {
 }
 
 /* ---------- Статистика ---------- */
+/* серии и ачивки: считаются из истории звонков, ничего не хранится отдельно */
+const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+function myAch() {
+  const my = events().filter(c => c.by === me); if (!my.length) return "";
+  const days = {}; my.forEach(c => { const k = dayKey(c.ts); days[k] = (days[k] || 0) + 1; });
+  const g = goal(me), at = i => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - i); return days[dayKey(d)] || 0; };
+  /* сегодняшний день не обрывает серию, пока он не закончился */
+  const run = ok => { let k = 0; for (let i = 0; i < 400; i++) { if (ok(at(i))) k++; else if (i > 0) break; } return k; };
+  const streak = run(n => n > 0), goalStreak = run(n => n >= g);
+  const s = score(my), bestDay = Math.max(...Object.values(days)), goalDays = Object.values(days).filter(n => n >= g).length;
+  const A = [["📞", "Первый звонок", s.calls >= 1], ["💯", "100 звонков", s.calls >= 100], ["🔥", "500 звонков", s.calls >= 500], ["🤝", "Первое «договорились»", s.yes >= 1], ["🏆", "10 «договорились»", s.yes >= 10],
+    ["🎯", "Цель дня выполнена", goalDays >= 1], ["📅", "Серия 5 дней", streak >= 5], ["⚡", "50 звонков за день", bestDay >= 50]];
+  return `<div class="card"><h2 class="sec">Мои серии</h2><div class="kpi"><div><b>${streak}</b><span>дней подряд со звонками</span></div><div><b>${goalStreak}</b><span>дней подряд с целью</span></div><div><b>${bestDay}</b><span>рекорд за день</span></div></div>
+    <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">${A.map(([i, t, ok]) => `<span class="chip" style="opacity:${ok ? 1 : .35}" title="${ok ? "получено" : "ещё нет"}">${i} ${esc(t)}</span>`).join("")}</div></div>`;
+}
 function renderStats() {
   const from = since(per), ev = events().filter(c => c.ts >= from);
   const rows = team.map(p => ({n: p.n, ...score(ev.filter(c => c.by === p.n))})).sort((a, b) => b.yes - a.yes || b.reached - a.reached || b.calls - a.calls);
@@ -729,6 +758,7 @@ function renderStats() {
   $("#main").innerHTML = `<div class="seg"><button data-per="day" aria-pressed="${per === "day"}">Сегодня</button><button data-per="week" aria-pressed="${per === "week"}">Неделя</button><button data-per="all" aria-pressed="${per === "all"}">Всё время</button></div>
   <div class="card"><h2 class="sec">Команда</h2><div class="kpi"><div><b>${tot.calls}</b><span>звонков</span></div><div><b>${tot.reached}</b><span>дозвонов</span></div><div><b>${tot.yes}</b><span>договорились</span></div></div>
   <div class="note">Конверсия из дозвона в «договорились»: ${tot.conv}%</div></div>
+  ${myAch()}
   <div class="card"><h2 class="sec">Лидерборд</h2>
   <div class="lb-row h"><span></span><span></span><span>звон.</span><span>дозв.</span><span>дог.</span><span>конв.</span></div>
   ${rows.map((r, i) => `<div class="lb-row"><span>${i + 1}</span><span>${esc(r.n)}${r.n === me ? " (ты)" : ""}</span><span>${r.calls}</span><span>${r.reached}</span><span><b>${r.yes}</b></span><span>${r.conv}%</span></div>`).join("")}</div>
@@ -796,6 +826,32 @@ function exportCsv(k) {
   if (k === "calls") { const E = events(); csv("звонки", ["Время", "Кто", "id лида", "Название", "Итог", "Причина", "Заметка"], E.map(c => [dt(c.ts), c.by, c.id, c.name, ST[c.r] || c.r, REASONS[c.reason] || c.reason || "", c.note])); return E.length; }
   csv("сделки", ["Клиент", "Ниша", "Город", "Ведёт", "Этап", "Сумма", "Оплачено", "Условия", "Следующий шаг"], deals.map(d => [d.name, d.niche, d.city, d.owner, (STAGES.find(s => s[0] === (d.stage || "agreed")) || [])[1], d.sum, d.paid, d.terms, d.next])); return deals.length;
 }
+/* официальный 2GIS Catalog API (ключ вводит админ). Берём бизнесы с телефоном и без своего сайта */
+async function gisFind(key, city, niche) {
+  const SOC = /instagram|tiktok|taplink|wa\.me|whatsapp|t\.me|telegram|vk\.com|facebook|youtube|linktr|2gis|dikidi|kaspi/i;
+  const have = new Set(leads.map(l => digits(l.phone)).filter(Boolean)), rows = [];
+  toast("Ищу в 2ГИС…");
+  try {
+    for (let page = 1; page <= 3 && rows.length < 30; page++) {
+      const u = "https://catalog.api.2gis.com/3.0/items?" + new URLSearchParams({q: niche + " " + city, type: "branch", page_size: "10", page: String(page), fields: "items.contact_groups,items.reviews,items.address,items.adm_div", key});
+      const j = await fetch(u).then(r => r.json());
+      if (!j.result) { if (page === 1) return toast("2ГИС: " + ((j.meta && j.meta.error && j.meta.error.message) || "ничего не нашлось")); break; }
+      for (const it of j.result.items || []) {
+        const cs = (it.contact_groups || []).flatMap(g => g.contacts || []);
+        if (cs.some(x => x.type === "website" && !SOC.test((x.text || "") + (x.url || "")))) continue;
+        const ph = (cs.find(x => x.type === "phone" && /^\+77/.test(x.value || "")) || cs.find(x => x.type === "phone") || {}).value;
+        if (!ph || have.has(digits(ph))) continue; have.add(digits(ph));
+        const rv = it.reviews || {}, ig = cs.find(x => x.type === "instagram");
+        const hook = (rv.general_review_count ? `В 2ГИС ${rv.general_rating || ""}★, ${rv.general_review_count} оценок, а сайта нет` : "Сайта в 2ГИС нет") + (ig ? ", только Instagram" : "");
+        const clean = s => String(s || "").replace(/[;\t\r\n]/g, " ").trim();
+        rows.push([clean(it.name), ph, clean(niche), clean(city), clean(hook + (it.address_name ? " · " + it.address_name : ""))].join("; "));
+      }
+    }
+  } catch (e) { return toast("2ГИС не ответил: проверь ключ и интернет"); }
+  if (!rows.length) return toast("Новых бизнесов без сайта не нашлось");
+  const ta = $("#upTx"); ta.value = (ta.value.trim() ? ta.value.trim() + "\n" : "") + rows.join("\n");
+  ta.scrollIntoView({block: "center"}); toast(`Нашёл ${rows.length}. Проверь список и нажми «Загрузить»`);
+}
 function renderAdmin() {
   if (role !== "admin") { tab = "call"; return render(); }
   const A = admin || {team: [], reqs: []}, ev = events(), d0 = since("day"), w0 = since("week"), names = [...new Set([...team.map(p => p.n), ...A.team.map(p => p.n)])];
@@ -813,7 +869,7 @@ function renderAdmin() {
     <div class="acts"><button class="b mini" data-mem="code" data-n="${esc(m.n)}">Новый код</button>${m.tg ? `<button class="b mini" data-mem="unbind" data-n="${esc(m.n)}">Отвязать Telegram</button>` : ""}${m.role === "admin" ? "" : `<button class="b mini danger" data-mem="del" data-n="${esc(m.n)}">Убрать</button>`}</div></div>`).join("");
   const n = admPool().length, tn = team.map(p => p.n);
   const recent = ev.slice(0, 25);
-  const keep = ["annTx", "upTx", "mN", "mC", "gAll"].map(id => [id, ($("#" + id) || {}).value]);
+  const keep = ["annTx", "upTx", "mN", "mC", "gAll", "gsC", "gsN"].map(id => [id, ($("#" + id) || {}).value]);
   $("#main").innerHTML = `
   <div class="card" style="margin-top:14px"><h2 class="sec">Сейчас</h2>
     <div class="live-t h"><span>кто · онлайн · последний звонок</span><span>сегодня</span><span>неделя</span><span>конв.</span></div>${liveRows}
@@ -839,6 +895,12 @@ function renderAdmin() {
     <button class="b wide" data-csv="leads" style="margin-top:8px">Скачать CSV</button></div>
   <div class="card"><h2 class="sec">Экспорт</h2><div class="grid2"><button class="b" data-csv="calls">Звонки CSV</button><button class="b" data-csv="deals">Сделки CSV</button></div>
     <div class="note">Открывается в Excel и Google Таблицах. Лиды — кнопкой выше, по текущему фильтру.</div></div>
+  <div class="card"><h2 class="sec">Найти лидов в 2ГИС</h2>
+    <div class="grid2"><input id="gsC" placeholder="Город, напр. Риддер" aria-label="Город"><input id="gsN" placeholder="Ниша, напр. салон красоты" aria-label="Ниша"></div>
+    <div class="grid2" style="margin-top:8px"><button class="b" id="gsOpen">Открыть поиск</button><button class="b ok" id="gsApi">Найти по API</button></div>
+    <details style="margin-top:8px"><summary class="meta">Ключ 2GIS API ${ls.get("gisKey") ? "· сохранён" : "· не задан"}</summary>
+      <input id="gsKey" type="password" autocomplete="off" placeholder="Ключ из dev.2gis.com" aria-label="Ключ 2GIS API" style="margin-top:8px"><button class="b wide" id="gsKeySave">Сохранить ключ на этом устройстве</button></details>
+    <div class="note">С ключом официального API находит бизнесы без сайта и вставляет их в «Загрузить список» ниже — проверь и нажми «Загрузить». Без ключа — «Открыть поиск», а нужных впиши строками ниже. Ключ хранится только в этом браузере.</div></div>
   <div class="card"><h2 class="sec">Загрузить список</h2>
     <label class="lb" for="upTx">По строке на лида: Название; Телефон; Ниша; Город; Зацепка</label>
     <textarea id="upTx" rows="4" placeholder="Салон Айгерим; +7 701 000 00 00; Ногти; Астана; Нет сайта"></textarea>
@@ -1137,6 +1199,13 @@ document.addEventListener("click", e => {
     const tx = $("#annTx").value.trim(); if (!tx) return toast("Напиши текст");
     if (!confirm("Отправить объявление в группу команды?")) return;
     adm({action: "announce", text: tx}, "Отправлено в группу").then(j => { if (j) $("#annTx").value = ""; }); return;
+  }
+  if (t.id === "gsKeySave") { const k = $("#gsKey").value.trim(); ls.set("gisKey", k || ""); $("#gsKey").value = ""; toast(k ? "Ключ сохранён на этом устройстве" : "Ключ удалён"); renderAdmin(); return; }
+  if (t.id === "gsOpen" || t.id === "gsApi") {
+    const c = $("#gsC").value.trim(), n = $("#gsN").value.trim(); if (!c || !n) return toast("Впиши город и нишу");
+    if (t.id === "gsOpen") { open("https://2gis.kz/search/" + encodeURIComponent(n + " " + c), "_blank", "noopener"); return; }
+    const key = ls.get("gisKey"); if (!key) return toast("Сначала сохрани ключ 2GIS API");
+    gisFind(key, c, n); return;
   }
   if (t.id === "upload") {
     const who = $("#upTo").value, rows = $("#upTx").value.split(/\r?\n/).map(r => r.split(/\t|;/).map(x => x.trim())).filter(r => r[0]);
