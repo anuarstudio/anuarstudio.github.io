@@ -83,6 +83,7 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chh{font-size:20px;margin:18px 4px 8px;scroll-margin-top:12px;letter-spacing:-.01em}
+.card[id]{scroll-margin-top:12px}
 .qa{padding:0}.qa summary{cursor:pointer;font-weight:700;padding:15px 16px;list-style-position:inside}.qa p{margin:0;padding:0 16px 16px}
 .cheat p{margin:8px 0}
 .guide p,.guide li{margin:6px 0}.guide ul,.guide ol{padding-left:20px;margin:6px 0}.guide a{color:var(--hot2)}
@@ -158,7 +159,7 @@ nav.tabs button[aria-current=page] svg{stroke:#c4b5fd;filter:drop-shadow(0 0 6px
 .hbar .tr{height:12px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden}.hbar .tr i{display:block;height:100%;background:linear-gradient(90deg,#6b5cf0,#7d9bff);border-radius:6px}
 .hbar.best{font-weight:800}.hbar span:last-child{text-align:right;color:var(--mut)}
 .prog{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--ok)}
-.late{color:var(--hot2);font-weight:700}
+.late{color:var(--warn);font-weight:700}
 h2.sec{font-size:18px;margin:0 0 8px}
 .addbtn{display:block;width:100%;margin-bottom:10px}
 .confetti{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
@@ -347,7 +348,7 @@ function logout(msg) {
   loading = false; code = ""; me = ""; role = ""; admin = null; leads = []; calls = []; deals = []; evCache = null;
   ["code", "me", "role"].forEach(k => ls.set(k, "")); ls.set("cache2", {}); loginMsg = msg || ""; render();
 }
-let loading = false;
+let loading = false, tried = false;
 async function load() {
   if (DEMO) { if (!me) me = "Ануар"; if (!leads.length || !String(leads[0].id).startsWith("d")) demoData(); lastSync = Date.now(); return render(); }
   if (!API || !code || loading) return render();
@@ -371,7 +372,7 @@ async function load() {
     goals = j.goals || {}; rems = j.rems || []; ver = String(j.ver || "");
     applyPending(); persist(); lastSync = Date.now(); evCache = null;
   } catch (e) { online = false; if (!me) loginMsg = "Нет связи с таблицей. Проверь интернет и попробуй ещё раз."; /* офлайн: работаем с кэшем */ }
-  finally { loading = false; }
+  finally { loading = false; tried = true; }
   render();
 }
 /* живая синхронизация: каждые 5 с спрашиваем только «версию» таблицы, полная загрузка — если кто-то что-то записал */
@@ -390,7 +391,7 @@ async function ping() {
 }
 function setDots() { document.querySelectorAll("[data-seen]").forEach(el => el.classList.toggle("on", isOn(el.dataset.seen))); }
 function setLive() { const el = $("#live"); if (el) { el.className = "live" + (online ? "" : " off"); el.lastChild.textContent = liveText(); } }
-const liveText = () => (online ? "В сети · обновлено " : "Нет связи · сохранено ") + (lastSync ? new Date(lastSync).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", second: "2-digit"}) : "") + (pending.length ? " · не отправлено: " + pending.length : "");
+const liveText = () => !tried ? "Подключаюсь…" : (online ? "В сети · обновлено " : "Нет связи · сохранено ") + (lastSync ? new Date(lastSync).toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit", second: "2-digit"}) : "") + (pending.length ? " · не отправлено: " + pending.length : "");
 async function send(body) {
   const r = await fetch(API, {method: "POST", headers: {"Content-Type": "text/plain;charset=utf-8"}, body: JSON.stringify({...body, code})});
   const j = await r.json(); if (!j.ok) { const e = new Error(j.error); e.server = true; throw e; } return j;
@@ -922,12 +923,13 @@ function admStock() {
   const L = callLeads(), isNew = l => st(l) === "new", cities = {};
   L.filter(isNew).forEach(l => { const c = l.city || "—", o = cities[c] = cities[c] || {pool: 0, own: {}}; if (!l.caller) o.pool++; else o.own[l.caller] = (o.own[l.caller] || 0) + 1; });
   const ks = Object.keys(cities).sort((a, b) => cities[b].pool - cities[a].pool || a.localeCompare(b, "ru"));
-  return `<div class="card"><h2 class="sec">Запас и авто-раздача</h2>${ks.length ? ks.map(c => `<div class="live-t" style="grid-template-columns:minmax(0,1fr) 70px"><div><b>${esc(c)}</b><div class="meta">новых у ребят: ${Object.entries(cities[c].own).map(([n, k]) => esc(n) + " " + k).join(", ") || "нет"}</div></div><span class="${cities[c].pool ? "" : "meta"}">запас <b>${cities[c].pool}</b></span></div>`).join("") : `<div class="note">Новых лидов нет.</div>`}
+  return `<div class="card" id="a-stock"><h2 class="sec">Запас и авто-раздача</h2>${ks.length ? ks.map(c => `<div class="live-t" style="grid-template-columns:minmax(0,1fr) 70px"><div><b>${esc(c)}</b><div class="meta">новых у ребят: ${Object.entries(cities[c].own).map(([n, k]) => esc(n) + " " + k).join(", ") || "нет"}</div></div><span class="${cities[c].pool ? "" : "meta"}">запас <b>${cities[c].pool}</b></span></div>`).join("") : `<div class="note">Новых лидов нет.</div>`}
     <div class="note">Когда у звонящего кончаются новые лиды, приложение само выдаёт ему 25 из запаса его города (город — в «Команде») и пишет тебе в Telegram. Запас пуст — бот тоже напишет. Положить в запас: «Загрузить список» или «Перекинуть» → «Запас».</div></div>`;
 }
+const A_team = n => ((admin && admin.team) || []).find(m => m.n === n) || team.find(m => m.n === n);
 function admLog() {
   const L = (admin && admin.log) || [];
-  return `<div class="card"><h2 class="sec">Журнал действий</h2>${L.length ? `<ul class="jr">${L.slice(0, 60).map(r => `<li><span class="t">${esc(tshow(+new Date(r[0])))}</span> · <b>${esc(r[1])}</b> · ${esc(ST[r[4]] || r[4])}${r[3] ? " · " + esc(r[3]) : ""}</li>`).join("")}</ul>` : `<div class="note">Пока пусто.</div>`}</div>`;
+  return `<div class="card" id="a-log"><h2 class="sec">Журнал действий</h2>${L.length ? `<ul class="jr">${L.slice(0, 60).map(r => `<li><span class="t">${esc(tshow(+new Date(r[0])))}</span> · <b>${esc(r[1])}</b> · ${esc(ST[r[4]] || r[4])}${r[3] ? " · " + esc(r[3]) : ""}</li>`).join("")}</ul>` : `<div class="note">Пока пусто.</div>`}</div>`;
 }
 /* CSV: разделитель «;» и BOM — Excel открывает кириллицу правильно; формулы экранируем */
 function csv(name, head, rows) {
@@ -974,7 +976,7 @@ function renderAdmin() {
   const liveRows = names.map(n => {
     const last = ev.find(c => c.by === n), day = score(ev.filter(c => c.by === n && c.ts >= d0)), wk = score(ev.filter(c => c.by === n && c.ts >= w0));
     const quiet = !last || Date.now() - last.ts > 2 * 36e5;
-    return `<div class="live-t"><div><i class="dot ${isOn(n) ? "on" : ""}" data-seen="${esc(n)}"></i><b>${esc(n)}</b><div class="meta">${isOn(n) ? "в приложении" : seen[n] ? "был " + esc(ago(seen[n])) : "не заходил по коду"} · <span class="${quiet ? "late" : ""}">${last ? "звонок " + esc(ago(last.ts)) : "звонков ещё нет"}</span></div></div>
+    return `<div class="live-t"><div><i class="dot ${isOn(n) ? "on" : ""}" data-seen="${esc(n)}"></i><b>${esc(n)}</b><div class="meta">${isOn(n) ? "в приложении" : seen[n] ? "был " + esc(ago(seen[n])) : "давно не заходил"} · <span class="${quiet ? "late" : ""}">${last ? "звонок " + esc(ago(last.ts)) : "звонков ещё нет"}</span></div></div>
       <span><b>${day.calls}</b>/${goal(n)}</span><span>${wk.calls}</span><span>${wk.conv}%</span></div>`;
   }).join("");
   const reqs = (A.reqs || []).map(r => `<div class="mem"><b>${esc(r.who)}</b><div class="meta">хочет быть: <b>${esc(r.n)}</b> · ${esc(ago(r.ts))}</div>
@@ -982,27 +984,28 @@ function renderAdmin() {
   const mem = A.team.map(m => `<div class="mem"><div class="hrow"><div><b>${esc(m.n)}</b> <span class="meta">${esc(m.c || "")}${m.role === "admin" ? " · админ" : ""}</span></div>
     <button class="b mini" data-mem="show" data-n="${esc(m.n)}">Код: <span data-codeof="${esc(m.n)}" data-code="${esc(m.code)}">•••• ${esc(String(m.code).slice(-2))}</span></button></div>
     <div class="meta">${m.tg ? "Telegram: " + esc(m.tgName) : "Telegram не привязан — пусть напишет боту /start"}</div>
-    <div class="acts"><button class="b mini" data-mem="code" data-n="${esc(m.n)}">Новый код</button>${m.tg ? `<button class="b mini" data-mem="unbind" data-n="${esc(m.n)}">Отвязать Telegram</button>` : ""}${m.role === "admin" ? "" : `<button class="b mini danger" data-mem="del" data-n="${esc(m.n)}">Убрать</button>`}</div></div>`).join("");
+    <div class="acts"><button class="b mini" data-mem="code" data-n="${esc(m.n)}">Новый код</button><button class="b mini" data-mem="city" data-n="${esc(m.n)}">Город</button>${m.tg ? `<button class="b mini" data-mem="unbind" data-n="${esc(m.n)}">Отвязать Telegram</button>` : ""}${m.role === "admin" ? "" : `<button class="b mini danger" data-mem="del" data-n="${esc(m.n)}">Убрать</button>`}</div></div>`).join("");
   const n = admPool().length, tn = team.map(p => p.n);
   const recent = ev.slice(0, 25);
   const keep = ["annTx", "upTx", "mN", "mC", "gAll", "gsC", "gsN"].map(id => [id, ($("#" + id) || {}).value]);
   $("#main").innerHTML = `
-  <div class="card" style="margin-top:14px"><h2 class="sec">Сейчас</h2>
+  <div class="chips" style="margin-top:14px">${[["Сейчас", "a-now"], ["Команда", "a-team"], ["Запас", "a-stock"], ["Перекинуть", "a-move"], ["2ГИС", "a-gis"], ["Загрузить", "a-up"], ["Ошибки", "a-fix"], ["Журнал", "a-log"]].map(([t, id]) => `<a class="chip" href="#${id}">${t}</a>`).join("")}</div>
+  <div class="card" id="a-now"><h2 class="sec">Сейчас</h2>
     <div class="live-t h"><span>кто · онлайн · последний звонок</span><span>сегодня</span><span>неделя</span><span>конв.</span></div>${liveRows}
-    <div class="note">Зелёная точка — приложение открыто сейчас. Красным — не звонил больше 2 часов. Конверсия — «договорились» из дозвонов за неделю.</div></div>
+    <div class="note">Зелёная точка — приложение открыто сейчас. Оранжевым — не звонил больше 2 часов. Конверсия — «договорились» из дозвонов за неделю.</div></div>
   ${admDash(ev, names)}${admFunnel(ev)}${admRank(ev)}
   <div class="card"><h2 class="sec">Объявление команде</h2>
     <label class="lb" for="annTx">Уйдёт в группу «Обзвон — команда» от твоего имени</label>
     <textarea id="annTx" rows="3" maxlength="1500" placeholder="Например: сегодня все до 40 звонков, лучший получает бонус"></textarea>
     <button class="b ok wide" id="annSend" style="margin-top:8px">Отправить в группу</button></div>
   ${reqs ?`<div class="card"><h2 class="sec">Запросы на код · ${A.reqs.length}</h2>${reqs}<div class="note">Одобряй, только если узнал человека по Telegram.</div></div>` : ""}
-  <div class="card"><h2 class="sec">Команда и коды</h2>${mem || `<div class="note">Нет связи с таблицей.</div>`}
+  <div class="card" id="a-team"><h2 class="sec">Команда и коды</h2>${mem || `<div class="note">Нет связи с таблицей.</div>`}
     <div class="note">Новичок пишет боту <a href="${BOT}" target="_blank" rel="noopener" style="color:var(--hot2)">@anuar_obzvon_bot</a> /start → выбирает себя → ты одобряешь здесь или в Telegram. Без Telegram — нажми «Код» и продиктуй цифры лично.</div>
     <div class="grid2" style="margin-top:12px"><input id="mN" placeholder="Имя" maxlength="30" aria-label="Имя нового звонящего"><input id="mC" placeholder="Город" aria-label="Город"></div>
     <button class="b wide" data-mem="add">+ Добавить звонящего</button>
     <label class="lb" for="gAll">Цель звонков в день — всем</label><div class="grid2"><input id="gAll" inputmode="numeric" placeholder="Например, 40"><button class="b" id="goalAll">Поставить всем</button></div></div>
   ${admStock()}
-  <div class="card"><h2 class="sec">Перекинуть лидов</h2>
+  <div class="card" id="a-move"><h2 class="sec">Перекинуть лидов</h2>
     <div class="grid2"><select data-af="who" aria-label="Чьи">${opts([...new Set([...tn, ...uniq("caller")])], af.who, "чьи: все")}<option value="${POOL}" ${af.who === POOL ? "selected" : ""}>запас</option></select><select data-af="st" aria-label="Статус">${AST.map(([v, t]) => `<option value="${v}" ${af.st === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
     <select data-af="city" aria-label="Город">${opts(uniq("city"), af.city, "город: любой")}</select><select data-af="niche" aria-label="Ниша">${opts(uniq("niche"), af.niche, "ниша: любая")}</select></div>
     <div class="grid2" style="margin-top:8px"><select id="afTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}${poolOpt(false)}</select><button class="b ok" id="reassign">Перекинуть <span id="afN">${n}</span></button></div>
@@ -1012,18 +1015,18 @@ function renderAdmin() {
     <button class="b wide" data-csv="leads" style="margin-top:8px">Скачать CSV</button></div>
   <div class="card"><h2 class="sec">Экспорт</h2><div class="grid2"><button class="b" data-csv="calls">Звонки CSV</button><button class="b" data-csv="deals">Сделки CSV</button></div>
     <div class="note">Открывается в Excel и Google Таблицах. Лиды — кнопкой выше, по текущему фильтру.</div></div>
-  <div class="card"><h2 class="sec">Найти лидов в 2ГИС</h2>
+  <div class="card" id="a-gis"><h2 class="sec">Найти лидов в 2ГИС</h2>
     <div class="grid2"><input id="gsC" placeholder="Город, напр. Риддер" aria-label="Город"><input id="gsN" placeholder="Ниша, напр. салон красоты" aria-label="Ниша"></div>
     <div class="grid2" style="margin-top:8px"><button class="b" id="gsOpen">Открыть поиск</button><button class="b ok" id="gsApi">Найти по API</button></div>
     <details style="margin-top:8px"><summary class="meta">Ключ 2GIS API ${ls.get("gisKey") ? "· сохранён" : "· не задан"}</summary>
       <input id="gsKey" type="password" autocomplete="off" placeholder="Ключ из dev.2gis.com" aria-label="Ключ 2GIS API" style="margin-top:8px"><button class="b wide" id="gsKeySave">Сохранить ключ на этом устройстве</button></details>
     <div class="note">С ключом официального API находит бизнесы без сайта и вставляет их в «Загрузить список» ниже — проверь и нажми «Загрузить». Без ключа — «Открыть поиск», а нужных впиши строками ниже. Ключ хранится только в этом браузере.</div></div>
-  <div class="card"><h2 class="sec">Загрузить список</h2>
+  <div class="card" id="a-up"><h2 class="sec">Загрузить список</h2>
     <label class="lb" for="upTx">По строке на лида: Название; Телефон; Ниша; Город; Зацепка</label>
     <textarea id="upTx" rows="4" placeholder="Салон Айгерим; +7 701 000 00 00; Ногти; Астана; Нет сайта"></textarea>
     <div class="grid2" style="margin-top:8px"><select id="upTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}${poolOpt(false)}</select><button class="b ok" id="upload">Загрузить</button></div>
     <div class="note">Можно вставить прямо из Google Таблицы (столбцы через Tab). Дубли по номеру пропускаются.</div></div>
-  <div class="card"><h2 class="sec">Исправить ошибки</h2>
+  <div class="card" id="a-fix"><h2 class="sec">Исправить ошибки</h2>
     <div class="note">Последние отметки команды. «Отменить» убирает запись из статистики (копия — в листе «Удалённые»). Вернуть лида в очередь или изменить его — в карточке лида.</div>
     ${recent.length ? `<ul class="hist">${recent.map(c => `<li class="undo"><div data-open="${esc(c.id)}" role="button" tabindex="0"><b>${esc(c.name)}</b> · ${evLine(c)}</div><button class="b mini danger" data-undo="${esc(undoKey(c))}">Отменить</button></li>`).join("")}</ul>` : `<div class="note">Отметок пока нет.</div>`}</div>
   ${admLog()}`;
@@ -1314,6 +1317,11 @@ document.addEventListener("click", e => {
       if (!nn) return toast("Впиши имя");
       if (team.some(p => p.n === nn)) return toast("Такое имя уже есть");
       adm({action: "member", op: "add", n: nn, c}, nn + " добавлен. Пусть напишет боту /start"); return;
+    }
+    if (d.mem === "city") {
+      const cur = (A_team(n) || {}).c || "", c = prompt(`Город для «${n}». Несколько — через «+», например «Алматы + Риддер». По нему работает авто-раздача из запаса.`, cur);
+      if (c == null || c.trim() === cur) return;
+      adm({action: "member", op: "city", n, c: c.trim()}, "Город сохранён"); return;
     }
     const q = {code: `Выдать ${n} новый код? Старый сразу перестанет работать${"\n"}(если Telegram привязан, бот пришлёт новый код сам).`, unbind: `Отвязать Telegram от «${n}»? Бот перестанет выдавать ему код, пока ты снова не одобришь.`, del: `Убрать ${n} из команды? Код перестанет работать. Его лиды останутся — перекинь их ниже.`}[d.mem];
     if (q && !confirm(q)) return;
