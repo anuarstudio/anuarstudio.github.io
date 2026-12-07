@@ -17,11 +17,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0e0f14;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.085);--ink:#eef0f6;--mut:rgba(226,230,242,.66);--line:rgba(255,255,255,.1);--hot:#7b6cf6;--hot2:#aab4ff;--soft:rgba(123,108,246,.15);--grad:linear-gradient(135deg,#6b5cf0,#4a74e8);--ok:#3ccf8e;--warn:#f2b450;--bad:#f08a8a;--blur:blur(22px) saturate(170%);--nav:calc(84px + env(safe-area-inset-bottom))}
+:root{color-scheme:dark;--bg:#0c0d14;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.09);--ink:#f1f2fa;--mut:rgba(228,231,246,.7);--line:rgba(255,255,255,.11);--hot:#8b6cff;--hot2:#b8c1ff;--soft:rgba(139,108,255,.18);--grad:linear-gradient(135deg,#8b5cff 0%,#5b6cff 55%,#3b82f6 100%);--glow:0 12px 36px rgba(124,92,255,.45);--ok:#34d399;--gold:#ffd166;--warn:#f2b450;--bad:#f08a8a;--blur:blur(22px) saturate(170%);--nav:calc(84px + env(safe-area-inset-bottom))}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Onest,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + 16px);-webkit-font-smoothing:antialiased;min-height:100vh}
-body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 10%,rgba(107,92,240,.24),transparent 70%),radial-gradient(35% 30% at 90% 25%,rgba(74,116,232,.18),transparent 70%),radial-gradient(45% 40% at 60% 95%,rgba(60,207,142,.09),transparent 70%);filter:blur(30px)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 12% 8%,rgba(139,92,255,.42),transparent 70%),radial-gradient(35% 30% at 92% 22%,rgba(34,211,238,.24),transparent 70%),radial-gradient(40% 35% at 75% 70%,rgba(236,72,153,.14),transparent 70%),radial-gradient(45% 40% at 20% 98%,rgba(52,211,153,.16),transparent 70%);filter:blur(30px);animation:aura 18s ease-in-out infinite alternate}
+@keyframes aura{to{transform:translate3d(-3%,2%,0) scale(1.06)}}
 :where(button,a.b){all:unset;cursor:pointer;box-sizing:border-box;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .2s}
 :where(button,a.b,[role=button]):active{transform:scale(.97)}
 button:focus-visible,a.b:focus-visible,[role=button]:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -33,9 +34,9 @@ label.lb{display:block;font-size:13px;color:var(--mut);margin:10px 2px 4px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .glass,.card,header .hcard,.seg,nav.tabs,.sheet .in{background:var(--card);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)}
 header{padding:calc(12px + env(safe-area-inset-top)) 0 4px}
-header .hcard{border-radius:26px;padding:16px}
+header .hcard{border-radius:26px;padding:16px;background:linear-gradient(160deg,rgba(139,108,255,.16),rgba(255,255,255,.045) 45%,rgba(34,211,238,.08))}
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em}
+h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em;background:linear-gradient(90deg,#fff 30%,#c9c2ff 70%,#8fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .who{font-size:14px;color:var(--mut)}
 .lnk{font-size:14px;color:var(--mut);padding:8px 0}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-top:8px}
@@ -59,11 +60,16 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .hook b{display:block;font-size:12px;color:var(--hot2);margin-bottom:2px}
 .phone{font-size:28px;font-weight:800;white-space:nowrap;margin:6px 0 2px;letter-spacing:-.01em}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:14px}.btns>.b.call{flex:1 1 100%}
+.bonus{position:relative;overflow:hidden;border-color:rgba(255,209,102,.35);background:linear-gradient(140deg,rgba(255,209,102,.16),rgba(255,255,255,.04) 55%,rgba(139,108,255,.12))}
+.bonus .big{font-size:34px;font-weight:800;color:var(--gold);letter-spacing:-.02em;line-height:1.1}
+.bonus .prog i{background:linear-gradient(90deg,#ffd166,#ff9f43)}
+.mst{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.mst span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}.mst span.on{background:rgba(255,209,102,.18);border-color:rgba(255,209,102,.45);color:var(--gold)}
+.bchip{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;color:var(--gold);background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3);border-radius:999px;padding:4px 10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--hot2);border:1px solid rgba(123,108,246,.3)}
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick .chip{padding:7px 12px;font-size:13px}
 .brief dt{font-size:12px;color:var(--mut);margin-top:8px}.brief dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .b{border-radius:16px;padding:14px 8px;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line)}
-.b.call{grid-column:1/-1;background:var(--grad);color:#fff;border-color:transparent;font-size:19px;padding:18px;box-shadow:0 10px 30px rgba(91,100,240,.35)}
+.b.call{grid-column:1/-1;background:var(--grad);color:#fff;border-color:transparent;font-size:19px;padding:18px;box-shadow:var(--glow)}
 .b.ok{background:linear-gradient(135deg,#2fb97c,#1f9e68);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(47,185,124,.28)}
 .b.wide{display:block;width:100%;margin-top:10px}
 .b[aria-pressed=true]{background:#fff;color:#111;border-color:#fff}
@@ -141,7 +147,7 @@ nav.tabs.six button{font-size:10px;letter-spacing:-.01em}
 nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;font-size:11px;font-weight:700;color:var(--mut);border-radius:24px}
 nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs button[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.14)}
-nav.tabs button[aria-current=page] svg{stroke:var(--hot2)}
+nav.tabs button[aria-current=page] svg{stroke:#c4b5fd;filter:drop-shadow(0 0 6px rgba(167,139,250,.6))}
 .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .kpi div{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:10px}.kpi b{display:block;font-size:22px;line-height:1.1}.kpi span{font-size:12px;color:var(--mut)}
 .lb-row{display:grid;grid-template-columns:28px minmax(0,1fr) repeat(4,44px);gap:6px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px;text-align:right}
@@ -180,7 +186,7 @@ input.code{letter-spacing:.35em;font-size:28px;font-weight:800;text-align:center
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b6cf6"/><stop offset="1" stop-color="#5fd4ff"/></linearGradient></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#6d7bff"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
 <div id="app"></div>
 <nav class="tabs" id="nav" hidden></nav>
 <div class="sheet" id="sheet"><div class="in" id="sheetIn" role="dialog" aria-modal="true"></div></div>
@@ -472,6 +478,7 @@ function since(p) {
   if (p === "all") return 0;
   const d = new Date(); d.setHours(0, 0, 0, 0);
   if (p === "week") d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  if (p === "month") d.setDate(1);
   return d.getTime();
 }
 function score(list) {
@@ -540,7 +547,7 @@ function render() {
   const others = team.map(p => p.n).filter(n => n !== me), order = [me, ...others];
   $("#app").innerHTML = `
   <header><div class="wrap"><div class="hcard">
-    <div class="hrow"><div><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · договорились ${mineToday.yes}${DEMO ? " · демо" : ""}</div></div>
+    <div class="hrow"><div><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · договорились ${mineToday.yes}${DEMO ? " · демо" : ""}</div>${tab === "call" ? (b => `<button class="bchip" data-tab="stats">💰 ${esc(money(b.sum))} · до +${BONUS} ещё ${b.next - b.yes} дог.</button>`)(bonus(me)) : ""}</div>
     ${DEMO ? "" : `<button class="lnk" id="out">Выйти</button>`}</div>
     ${tab === "call" ? `<div class="rings ${others.length > 2 ? "many" : ""}" ${others.length > 2 ? "" : `style="grid-template-columns:1.25fr repeat(${Math.max(1, others.length)},minmax(0,1fr))"`}>${order.map(n => ring(n)).join("")}</div>` : ""}
     <div class="live${online || DEMO ? "" : " off"}" id="live"><i></i><span>${esc(DEMO ? "Демо" : liveText())}</span></div>
@@ -807,6 +814,25 @@ function dealSheet(id, fromLead) {
   $("#sheetIn").dataset.lead = d.leadId || "";
 }
 
+/* ---------- Премия: 500 ₸ за каждую веху «договорились» за месяц: 2, 5, 10, дальше каждые 5 ---------- */
+const BONUS = 500;
+const MST = c => { const m = [2, 5, 10]; for (let x = 15; x <= c + 5; x += 5) m.push(x); return m; };
+function bonus(n) {
+  const from = since("month"), yes = events().filter(c => c.by === n && c.ts >= from && (c.r === "yes" || c.r === "deal")).length;
+  const ms = MST(yes), got = ms.filter(v => v <= yes).length, next = ms.find(v => v > yes), prev = ms.filter(v => v <= yes).pop() || 0;
+  return {yes, got, sum: got * BONUS, next, prev, ms};
+}
+function bonusCard() {
+  const b = bonus(me), p = (b.yes - b.prev) / Math.max(1, b.next - b.prev);
+  const rows = team.map(t => ({n: t.n, ...bonus(t.n)})).sort((a, c) => c.sum - a.sum || c.yes - a.yes);
+  return `<div class="card bonus"><h2 class="sec">💰 Премия за ${["январь", "февраль", "март", "апрель", "май", "июнь", "июль", "август", "сентябрь", "октябрь", "ноябрь", "декабрь"][new Date().getMonth()]}</h2>
+    <div class="big">${esc(money(b.sum))}</div><div class="meta">${b.yes} «договорились» · до следующих +${BONUS} ₸ осталось <b>${b.next - b.yes}</b></div>
+    <div class="prog"><i style="width:${Math.round(Math.min(1, p) * 100)}%"></i></div>
+    <div class="mst">${b.ms.slice(0, Math.max(4, b.got + 2)).map(v => `<span class="${v <= b.yes ? "on" : ""}">${v} → +${BONUS}</span>`).join("")}</div>
+    <h3 class="sub">Команда</h3>${rows.map(r => `<div class="undo" style="padding:4px 0"><span>${esc(r.n)}${r.n === me ? " (ты)" : ""} · ${r.yes} дог.</span><b style="color:${r.sum ? "var(--gold)" : "var(--mut)"}">${esc(money(r.sum))}</b></div>`).join("")}
+    <div class="note">+500 ₸ за 2, 5 и 10 «договорились» за месяц, дальше — за каждые 5 (15, 20, 25…). Считается по отмеченным итогам, с 1-го числа заново.</div></div>`;
+}
+
 /* ---------- Статистика ---------- */
 /* серии и ачивки: считаются из истории звонков, ничего не хранится отдельно */
 const dayKey = ts => { const d = new Date(ts); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
@@ -835,6 +861,7 @@ function renderStats() {
   $("#main").innerHTML = `<div class="seg"><button data-per="day" aria-pressed="${per === "day"}">Сегодня</button><button data-per="week" aria-pressed="${per === "week"}">Неделя</button><button data-per="all" aria-pressed="${per === "all"}">Всё время</button></div>
   <div class="card"><h2 class="sec">Команда</h2><div class="kpi"><div><b>${tot.calls}</b><span>звонков</span></div><div><b>${tot.reached}</b><span>дозвонов</span></div><div><b>${tot.yes}</b><span>договорились</span></div></div>
   <div class="note">Конверсия из дозвона в «договорились»: ${tot.conv}%</div></div>
+  ${bonusCard()}
   ${myAch()}
   <div class="card"><h2 class="sec">Лидерборд</h2>
   <div class="lb-row h"><span></span><span></span><span>звон.</span><span>дозв.</span><span>дог.</span><span>конв.</span></div>
@@ -1079,6 +1106,7 @@ const GUIDE = [
   <li>Скидки и сроки решает только Ануар. Цену ниже 50 000 не называем.</li>
   <li>Пример сайта под клиента и точную цену показывает Ануар. Звонящий не обещает «бесплатно».</li>
   <li>Не придумываем клиентов, отзывы и цифры.</li></ul>`],
+["Премия", `<p><b>+500 ₸</b> за каждую веху «договорились» за месяц: 2, 5, 10, дальше каждые 5 (15, 20, 25…).</p><p>Например, 10 «договорились» за месяц = 1 500 ₸. Считаются только честно отмеченные итоги, с 1-го числа заново. Прогресс — вверху на вкладке «Звонить» и в «Статистике». Бот поздравляет в группе с каждой вехой.</p>`],
  ["Контакты", `<p>Портфолио: <a href="https://anuarstudio.vercel.app" target="_blank" rel="noopener">anuarstudio.vercel.app</a></p>
   <p>Ануар: <a href="tel:+77780095029">+7 778 009 50 29</a> · <a href="https://wa.me/77780095029" target="_blank" rel="noopener">WhatsApp</a></p>`]];
 function renderGuide() {
@@ -1362,7 +1390,9 @@ document.addEventListener("click", e => {
   if (t.id === "toBoss") {
     const l = leads.find(x => x.id === sid), cn = $("#cn").value.trim(), cw = $("#cw").value.trim();
     const contact = [cn, cw].filter(Boolean).join(", ");
+    const b0 = bonus(me).got;
     finish(sid, {status: "yes", contact}, "yes", {note: [contact, logNote(l)].filter(Boolean).join(" · ")}); confetti(); buzz();
+    const b1 = bonus(me); if (b1.got > b0) setTimeout(() => toast(`💰 +${BONUS} ₸ премии! За месяц уже ${money(b1.sum)}`), 2100);
     const txt = ["Новый лид от " + me, "Бизнес: " + l.name, "Ниша: " + l.niche + ", " + l.city, "Телефон: " + l.phone, cw ? "WhatsApp ЛПР: " + cw : "", cn ? "Кто решает: " + cn : "", l.instagram ? "Instagram: " + l.instagram : "", "Зацепка: " + (l.hook || "-"), l.note ? "Заметка: " + l.note : ""].filter(Boolean).join("\n");
     window.open("https://wa.me/" + BOSS + "?text=" + encodeURIComponent(txt), "_blank"); return;
   }
