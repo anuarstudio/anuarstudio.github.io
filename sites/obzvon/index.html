@@ -58,7 +58,10 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .hook{background:var(--soft);border:1px solid rgba(123,108,246,.25);border-radius:14px;padding:10px 12px;margin:12px 0;font-size:15px}
 .hook b{display:block;font-size:12px;color:var(--hot2);margin-bottom:2px}
 .phone{font-size:28px;font-weight:800;white-space:nowrap;margin:6px 0 2px;letter-spacing:-.01em}
-.btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}.btns>.b.call{flex:1 1 100%}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--hot2);border:1px solid rgba(123,108,246,.3)}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick .chip{padding:7px 12px;font-size:13px}
+.brief dt{font-size:12px;color:var(--mut);margin-top:8px}.brief dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .b{border-radius:16px;padding:14px 8px;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line)}
 .b.call{grid-column:1/-1;background:var(--grad);color:#fff;border-color:transparent;font-size:19px;padding:18px;box-shadow:0 10px 30px rgba(91,100,240,.35)}
 .b.ok{background:linear-gradient(135deg,#2fb97c,#1f9e68);color:#fff;border-color:transparent;box-shadow:0 8px 24px rgba(47,185,124,.28)}
@@ -221,11 +224,11 @@ const cache = ls.get("cache2") || {};
 /* вход по личному коду: код сам определяет человека; общий PIN больше не используется */
 try { localStorage.removeItem("obz_pin"); } catch (e) {}
 let me = ls.get("me") || "", role = ls.get("role") || "", code = ls.get("code") || "", admin = null, seen = {}, skew = 0, loginMsg = "";
-let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, ver = "", online = false;
+let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, rems = cache.rems || [], ver = "", online = false;
 if (!code) { me = ""; leads = []; calls = []; deals = []; }
 let tab = ls.get("tab") || "call", src = "call", flt = "todo", scope = "me", igf = "due", per = "day", qtext = "";
 let pending = (ls.get("queue2") || []), lastSync = 0, skipped = [], curNote = "", pendCall = ls.get("call"), lastDone = ls.get("last");
-const persist = () => ls.set("cache2", {leads, calls, deals, goals, team});
+const persist = () => ls.set("cache2", {leads, calls, deals, goals, team, rems});
 const goal = n => +goals[n] || 40;
 const cityOf = n => (team.find(p => p.n === n) || {}).c || "";
 const isOn = n => Date.now() + skew - (+seen[n] || 0) < 30000;
@@ -327,6 +330,7 @@ function applyPending() {
     if (p.t === "a") { if (!leads.some(x => x.id === p.lead.id)) leads.push(normLead(p.lead)); return; }
     if (p.t === "g") { goals[p.name] = p.goal; return; }
     if (p.t === "x") { calls = calls.filter(c => !(c.ts === p.ts && c.id === p.id && c.by === me)); return; }
+    if (p.t === "t") { const l = leads.find(x => x.id === p.id); if (l && !tlog(l).some(t => t[0] === p.ts)) l.tlog = JSON.stringify([...tlog(l), [p.ts, me, p.kind, p.text]]); return; }
     if (p.t === "d") { const i = deals.findIndex(x => x.id === p.deal.id); i < 0 ? deals.push(normDeal(p.deal)) : Object.assign(deals[i], p.deal); return; }
     const l = leads.find(x => x.id === p.id); if (l) Object.assign(l, p.patch);
     if (p.log && l) calls.push({ts: p.log.ts, by: me, id: p.id, name: l.name, r: p.log.result, reason: p.log.reason || "", note: p.log.note || ""});
@@ -357,7 +361,7 @@ async function load() {
     leads = j.leads.map(normLead);
     calls = (j.calls || []).map(c => ({ts: +c[0], by: String(c[1]), id: String(c[2]), name: String(c[3]), r: String(c[4]), reason: String(c[5] || ""), note: String(c[6] || "")}));
     deals = (j.deals || []).map(normDeal);
-    goals = j.goals || {}; ver = String(j.ver || "");
+    goals = j.goals || {}; rems = j.rems || []; ver = String(j.ver || "");
     applyPending(); persist(); lastSync = Date.now(); evCache = null;
   } catch (e) { online = false; if (!me) loginMsg = "Нет связи с таблицей. Проверь интернет и попробуй ещё раз."; /* офлайн: работаем с кэшем */ }
   finally { loading = false; }
@@ -407,6 +411,7 @@ async function flushRun() {
       else if (p.t === "a") await send({action: "add", lead: p.lead});
       else if (p.t === "g") await send({action: "goal", name: p.name, goal: p.goal});
       else if (p.t === "x") await send({action: "undoCall", ts: p.ts, by: me, id: p.id, r: p.r});
+      else if (p.t === "t") await send({action: "touch", id: p.id, kind: p.kind, text: p.text});
       else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
     }
     catch (e) {
@@ -592,7 +597,9 @@ function leadHead(l) {
   return `<h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)}${badge(l)}</div>
   ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
   <div class="phone">${esc(l.phone)}</div>
+  ${tagChips(l)}
   ${l.callback && ["later", "think", "admin"].includes(st(l)) ? `<div class="meta">Перезвонить: ${esc(dshow(l.callback))}</div>` : ""}
+  ${remsOf(l.id).length ? `<div class="meta">⏰ Напомню: ${remsOf(l.id).map(r => esc(remWhen(r.at))).join(", ")}</div>` : ""}
   ${l.contact ? `<div class="meta">Кто решает: ${esc(l.contact)}</div>` : ""}
   ${l.note ? `<div class="meta">Заметка: ${esc(l.note)}</div>` : ""}`;
 }
@@ -600,15 +607,61 @@ function actions(l) {
   const d = digits(l.phone), ig = https(l.instagram), gis = https(l.gis);
   return `<div class="btns">
     ${d ? `<a class="b call" href="tel:+${d}" data-call="${esc(l.id)}">Позвонить</a>` : ""}
-    ${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : `<span></span>`}
-    ${d ? `<button class="b" data-wa="${esc(l.id)}">WhatsApp</button>` : `<span></span>`}
+    ${d ? `<button class="b" data-wa="${esc(l.id)}">WhatsApp</button>` : ""}
+    ${igName(l.instagram) ? `<button class="b" data-igq="${esc(l.id)}">Instagram</button>` : ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}
+    <button class="b" data-rem="${esc(l.id)}">⏰ Напомнить</button>
     <button class="b" data-result="${esc(l.id)}">Итог</button>
   </div>${gis ? `<a class="skip" href="${gis}" target="_blank" rel="noopener">Открыть в 2ГИС</a>` : ""}`;
 }
 const undoKey = c => [c.ts, c.by, c.id, c.r].join("|");
+/* история касаний: звонки + сообщения в WhatsApp/Instagram (колонка tlog) */
+const TOUCH = {wa: "WhatsApp", ig: "Instagram", note: "Заметка"};
+const tlog = l => { try { const v = JSON.parse(l.tlog || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; } };
 function history(l, max = 8) {
-  const h = histOf(l.id), adm = role === "admin" && !DEMO;
-  return h.length ? `<ul class="hist">${h.slice(0, max).map(c => `<li${adm ? ` class="undo"` : ""}><div>${evLine(c)}</div>${adm ? `<button class="b mini danger" data-undo="${esc(undoKey(c))}">Отменить</button>` : ""}</li>`).join("")}</ul>${h.length > max ? `<div class="note">и ещё ${h.length - max}</div>` : ""}` : `<div class="note">Звонков ещё не было.</div>`;
+  const adm = role === "admin" && !DEMO;
+  const h = [...histOf(l.id).map(c => ({ts: c.ts, c})), ...tlog(l).map(t => ({ts: +t[0], t}))].sort((a, b) => b.ts - a.ts);
+  const row = x => x.c ? `<li${adm ? ` class="undo"` : ""}><div>📞 ${evLine(x.c)}</div>${adm ? `<button class="b mini danger" data-undo="${esc(undoKey(x.c))}">Отменить</button>` : ""}</li>`
+    : `<li><div>✉️ <span class="t">${esc(tshow(x.t[0]))}</span> · ${esc(x.t[1])} · <b>${esc(TOUCH[x.t[2]] || x.t[2])}</b>${x.t[3] ? `<div class="meta">${esc(x.t[3])}</div>` : ""}</div></li>`;
+  return h.length ? `<ul class="hist">${h.slice(0, max).map(row).join("")}</ul>${h.length > max ? `<div class="note">и ещё ${h.length - max}</div>` : ""}` : `<div class="note">Касаний ещё не было.</div>`;
+}
+function touch(id, kind, text) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  const ts = Date.now(); l.tlog = JSON.stringify([...tlog(l), [ts, me, kind, text]].slice(-40)); persist();
+  if (!DEMO) { qPush({by: me, t: "t", id, kind, text, ts}); flush(); }
+}
+/* теги лида: быстрые + свои, хранятся строкой через запятую */
+const TAGS = ["🔥 горячий", "ЛПР найден", "звонить вечером", "дорого", "есть сайт", "сеть", "WhatsApp", "не сезон"];
+const tagsOf = l => String(l.tags || "").split(",").map(t => t.trim()).filter(Boolean);
+const tagChips = l => tagsOf(l).length ? `<div class="tags">${tagsOf(l).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
+/* напоминания: бот пишет в личку в нужное время */
+const remsOf = id => rems.filter(r => r.lead === id && r.at > Date.now() - 6e4).sort((a, b) => a.at - b.at);
+const remWhen = at => { const d = new Date(at), t = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); return (dkey(d) === today() ? "сегодня " : dkey(d) === plus(1) ? "завтра " : dshow(dkey(d)) + " ") + t; };
+function remSheet(id) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  const at = (dd, h, m) => { const d = new Date(); d.setDate(d.getDate() + dd); d.setHours(h, m, 0, 0); return d.getTime(); };
+  const now = new Date(), q = [["Через час", Date.now() + 36e5], ...[[0, 15], [0, 18], [1, 10], [1, 15]].map(([dd, h]) => [(dd ? "Завтра " : "Сегодня ") + h + ":00", at(dd, h, 0)]).filter(x => x[1] > Date.now() + 5 * 6e4)].slice(0, 4);
+  openSheet(`<h3>⏰ Напомнить перезвонить</h3><div class="meta">${esc(l.name)} · бот напишет тебе в личку Telegram</div>
+  <div class="grid2 row">${q.map(([t, v]) => `<button class="b" data-remat="${v}">${esc(t)}</button>`).join("")}</div>
+  <div class="grid2" style="margin-top:8px"><input type="date" id="rmD" value="${today()}" min="${today()}" aria-label="День"><input type="time" id="rmT" value="${String(Math.min(21, now.getHours() + 1)).padStart(2, "0")}:00" aria-label="Время"></div>
+  <input id="rmX" style="margin-top:8px" maxlength="200" placeholder="Что сказать (необязательно)">
+  <button class="b ok wide" data-remat="x">Поставить напоминание</button>
+  ${remsOf(id).length ? `<h3 class="sub">Уже стоят</h3>${remsOf(id).map(r => `<div class="undo" style="padding:6px 0"><span>⏰ ${esc(remWhen(r.at))}${r.text ? " · " + esc(r.text) : ""}</span><button class="b mini danger" data-remdel="${esc(r.id)}">Убрать</button></div>`).join("")}` : ""}
+  <p class="hint">Telegram ещё не привязан? Напиши боту @anuar_obzvon_bot /start. Ещё можно прямо в боте: /remind 15:00 ${esc(l.name)}</p><button class="skip" data-close>Закрыть</button>`, id);
+}
+async function setRem(id, at, text) {
+  if (DEMO) { rems.push({id: "d" + Date.now(), lead: id, at, text, n: me}); closeSheet(); render(); return toast("Демо: напоминание " + remWhen(at)); }
+  if (!(at > Date.now())) return toast("Это время уже прошло");
+  try { const j = await send({action: "remind", id, at, text}); rems.push(j.rem); persist(); closeSheet(); render(); toast("⏰ Напомню " + remWhen(at) + (j.tg ? "" : ". Привяжи Telegram, иначе не дойдёт")); }
+  catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — напоминание ставится только онлайн"); }
+}
+/* Instagram: открыть директ и вставить готовый текст (Instagram не принимает текст в ссылке — копируем в буфер) */
+function igName(u) { const m = String(u || "").match(/instagram\.com\/([A-Za-z0-9_.]+)/); return m ? m[1] : ""; }
+function igQuick(id) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  const u = igName(l.instagram); if (!u) return toast("У лида нет Instagram");
+  openSheet(`<h3>Написать в Instagram</h3><div class="meta">${esc(l.name)} · @${esc(u)}. Текст скопируется — вставь его в директ.</div>
+  <div class="row">${waTexts(l).map(([k, t, txt]) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://ig.me/m/${esc(u)}" target="_blank" rel="noopener" data-igcopy="${esc(txt)}" data-touch="ig" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
+  <a class="b" href="https://instagram.com/${esc(u)}" target="_blank" rel="noopener">Открыть профиль</a></div><button class="skip" data-close>Закрыть</button>`, id);
 }
 /* звонок без итога: напоминаем, пока человек не отметит, как прошло */
 function pendBanner() {
@@ -672,7 +725,9 @@ function leadSheet(l) {
   const dealt = deals.some(d => d.leadId === l.id);
   openSheet(`<div class="big">${leadHead(l)}</div><div class="meta">Звонит: ${esc(l.caller)}</div>${actions(l)}
   ${["yes", "think"].includes(st(l)) && !dealt ? `<button class="b ok wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>` : dealt ? `<button class="b wide" data-tab="deals" data-close>Открыть сделки</button>` : ""}
-  <h3 style="margin-top:18px;font-size:17px">История звонков</h3>${history(l, 30)}
+  <h3 class="sub">Теги</h3><div class="tagpick">${[...new Set([...TAGS, ...tagsOf(l)])].map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${tagsOf(l).includes(t)}">${esc(t)}</button>`).join("")}</div>
+  <div class="grid2" style="margin-top:8px"><input id="tagX" maxlength="30" placeholder="Свой тег" aria-label="Свой тег"><button class="b" id="tagSave">Сохранить теги</button></div>
+  <h3 style="margin-top:18px;font-size:17px">История касаний</h3>${history(l, 30)}
   ${role === "admin" && !DEMO ? adminLeadBox(l) : ""}
   <button class="skip" data-close>Закрыть</button>`, l.id);
 }
@@ -712,6 +767,27 @@ function renderDeals() {
   ${deals.length ? "" : `<div class="card empty">Сделок пока нет. Лид с «Договорились» переводится в сделку из его карточки.</div>`}`;
 }
 let dealStage = "agreed";
+/* бриф клиента: анкета по секретной ссылке, ответы падают в сделку */
+const BRIEF_Q = [["biz", "Бизнес"], ["services", "Услуги"], ["prices", "Цены"], ["clients", "Клиенты и что спрашивают"], ["area", "Адрес / район"], ["hours", "Часы работы"], ["links", "Ссылки"], ["wa", "WhatsApp для кнопки"], ["style", "Стиль и цвета"], ["like", "Нравится"], ["extra", "Ещё"]];
+function briefBox(d) {
+  let a = {}; try { a = JSON.parse(d.briefAns || "{}") || {}; } catch (e) {}
+  const has = BRIEF_Q.filter(([k]) => a[k]);
+  return `<h3 class="sub">Бриф клиента${d.briefAt ? " · заполнен " + esc(tshow(+d.briefAt)) : ""}</h3>
+  ${has.length ? `<dl class="brief card" style="padding:4px 14px 12px;margin:0">${has.map(([k, t]) => `<dt>${esc(t)}</dt><dd>${esc(a[k])}</dd>`).join("")}</dl>` : `<div class="note">Анкета для клиента: услуги, цены, часы, стиль. Без лишних личных данных. Ответы появятся здесь.</div>`}
+  <button class="b wide" data-brief="${esc(d.id)}">${d.brief ? "Ссылка на бриф: скопировать / в WhatsApp" : "Создать ссылку на бриф"}</button>`;
+}
+async function briefLink(id) {
+  const d = deals.find(x => x.id === id); if (!d) return;
+  if (DEMO) return toast("В демо недоступно");
+  let t = d.brief;
+  if (!t) { try { t = (await send({action: "briefLink", id})).t; d.brief = t; persist(); } catch (e) { return toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи"); } }
+  const url = location.origin + "/sites/obzvon/brief/?t=" + t, l = d.leadId && leads.find(x => x.id === d.leadId), ph = l && digits(l.phone);
+  const txt = "Здравствуйте! Чтобы собрать сайт для «" + d.name + "», ответьте, пожалуйста, на несколько вопросов (2–3 минуты): " + url;
+  openSheet(`<h3>Бриф для «${esc(d.name)}»</h3><div class="meta">Отправь клиенту. Ответы сами появятся в сделке, бот напишет тебе.</div>
+  <div class="pc"><div class="note" style="overflow-wrap:anywhere;margin:0">${esc(url)}</div>
+  <div class="grid2" style="width:100%"><button class="b" data-copy="${esc(url)}">Скопировать ссылку</button>${ph ? `<a class="b ok" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">В WhatsApp</a>` : `<button class="b" data-copy="${esc(txt)}">Скопировать с текстом</button>`}</div></div>
+  <button class="b wide" data-deal="${esc(d.id)}">Назад к сделке</button><button class="skip" data-close>Закрыть</button>`);
+}
 function dealSheet(id, fromLead) {
   const d = id === "new" ? (fromLead || {id: "", name: "", stage: "agreed", sum: 50000, paid: 0}) : deals.find(x => x.id === id);
   if (!d) return;
@@ -725,6 +801,7 @@ function dealSheet(id, fromLead) {
   <label class="lb" for="dT">Условия</label><textarea id="dT" rows="3">${esc(d.terms)}</textarea>
   <label class="lb" for="dX">Следующий шаг</label><input id="dX" value="${esc(d.next)}">
   <label class="lb" for="dO">Заметка</label><textarea id="dO" rows="2">${esc(d.note)}</textarea>
+  ${d.id ? briefBox(d) : ""}
   <button class="b ok wide" id="dealSave">Сохранить</button><button class="skip" data-close>Закрыть</button>`);
   $("#sheetIn").dataset.deal = d.id || "";
   $("#sheetIn").dataset.lead = d.leadId || "";
@@ -775,9 +852,10 @@ async function adm(body, ok) {
   catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи. Админ-действия работают только онлайн"); return null; }
 }
 let af = {who: "", city: "", niche: "", st: ""};
+const POOL = "__pool", poolOpt = sel => `<option value="" ${sel ? "selected" : ""}>Запас (никому, раздаётся сам)</option>`;
 const AST = [["", "любой статус"], ["new", "Не звонили"], ["noanswer", "Не взяли"], ["cb", "Перезвонить / думает"], ["yes", "Договорились"], ["no", "Отказ / неверный"]];
 const stGroup = l => { const s = st(l); return s === "new" ? "new" : s === "noanswer" ? "noanswer" : ["later", "think", "admin"].includes(s) ? "cb" : ["yes", "deal"].includes(s) ? "yes" : ["no", "wrong"].includes(s) ? "no" : s; };
-const admPool = () => callLeads().filter(l => (!af.who || l.caller === af.who) && (!af.city || l.city === af.city) && (!af.niche || l.niche === af.niche) && (!af.st || stGroup(l) === af.st));
+const admPool = () => callLeads().filter(l => (!af.who || (af.who === POOL ? !l.caller : l.caller === af.who)) && (!af.city || l.city === af.city) && (!af.niche || l.niche === af.niche) && (!af.st || stGroup(l) === af.st));
 const opts = (list, cur, all) => `<option value="">${esc(all)}</option>` + list.map(v => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
 const uniq = k => [...new Set(callLeads().map(l => String(l[k] || "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
 /* дашборд, воронка, деньги, рейтинг — всё считается из уже загруженных данных */
@@ -808,6 +886,14 @@ function admRank(ev) {
   const byId = new Map(callLeads().map(l => [l.id, l])), agg = k => { const m = {}; ev.forEach(c => { const l = byId.get(c.id); if (!l) return; const v = String(l[k] || "—"); const o = m[v] = m[v] || {calls: 0, reached: 0, yes: 0}; o.calls++; if (REACHED.has(c.r)) o.reached++; if (c.r === "yes" || c.r === "deal") o.yes++; }); return Object.entries(m).filter(([, o]) => o.reached >= 3).map(([v, o]) => ({v, ...o, conv: pct(o.yes, o.reached)})).sort((a, b) => b.conv - a.conv || b.reached - a.reached).slice(0, 8); };
   const tbl = (t, rows) => `<h3 class="sub">${t}</h3>${rows.length ? rows.map(r => `<div class="hbar pp"><span>${esc(r.v)}</span><div class="tr"><i style="width:${Math.max(2, r.conv)}%"></i></div><span><b>${r.conv}%</b> · ${r.yes}/${r.reached}</span></div>`).join("") : `<div class="note">Мало данных: нужно от 3 дозвонов.</div>`}`;
   return `<div class="card"><h2 class="sec">Где лучше берут</h2>${tbl("Ниши", agg("niche"))}${tbl("Города", agg("city"))}<div class="note">Конверсия = договорились из дозвонов, за всё время.</div></div>`;
+}
+/* запас: новые лиды без звонящего по городам; когда у человека кончаются новые, сервер сам выдаёт ему 25 из запаса его города */
+function admStock() {
+  const L = callLeads(), isNew = l => st(l) === "new", cities = {};
+  L.filter(isNew).forEach(l => { const c = l.city || "—", o = cities[c] = cities[c] || {pool: 0, own: {}}; if (!l.caller) o.pool++; else o.own[l.caller] = (o.own[l.caller] || 0) + 1; });
+  const ks = Object.keys(cities).sort((a, b) => cities[b].pool - cities[a].pool || a.localeCompare(b, "ru"));
+  return `<div class="card"><h2 class="sec">Запас и авто-раздача</h2>${ks.length ? ks.map(c => `<div class="live-t" style="grid-template-columns:minmax(0,1fr) 70px"><div><b>${esc(c)}</b><div class="meta">новых у ребят: ${Object.entries(cities[c].own).map(([n, k]) => esc(n) + " " + k).join(", ") || "нет"}</div></div><span class="${cities[c].pool ? "" : "meta"}">запас <b>${cities[c].pool}</b></span></div>`).join("") : `<div class="note">Новых лидов нет.</div>`}
+    <div class="note">Когда у звонящего кончаются новые лиды, приложение само выдаёт ему 25 из запаса его города (город — в «Команде») и пишет тебе в Telegram. Запас пуст — бот тоже напишет. Положить в запас: «Загрузить список» или «Перекинуть» → «Запас».</div></div>`;
 }
 function admLog() {
   const L = (admin && admin.log) || [];
@@ -885,10 +971,11 @@ function renderAdmin() {
     <div class="grid2" style="margin-top:12px"><input id="mN" placeholder="Имя" maxlength="30" aria-label="Имя нового звонящего"><input id="mC" placeholder="Город" aria-label="Город"></div>
     <button class="b wide" data-mem="add">+ Добавить звонящего</button>
     <label class="lb" for="gAll">Цель звонков в день — всем</label><div class="grid2"><input id="gAll" inputmode="numeric" placeholder="Например, 40"><button class="b" id="goalAll">Поставить всем</button></div></div>
+  ${admStock()}
   <div class="card"><h2 class="sec">Перекинуть лидов</h2>
-    <div class="grid2"><select data-af="who" aria-label="Чьи">${opts([...new Set([...tn, ...uniq("caller")])], af.who, "чьи: все")}</select><select data-af="st" aria-label="Статус">${AST.map(([v, t]) => `<option value="${v}" ${af.st === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
+    <div class="grid2"><select data-af="who" aria-label="Чьи">${opts([...new Set([...tn, ...uniq("caller")])], af.who, "чьи: все")}<option value="${POOL}" ${af.who === POOL ? "selected" : ""}>запас</option></select><select data-af="st" aria-label="Статус">${AST.map(([v, t]) => `<option value="${v}" ${af.st === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>
     <select data-af="city" aria-label="Город">${opts(uniq("city"), af.city, "город: любой")}</select><select data-af="niche" aria-label="Ниша">${opts(uniq("niche"), af.niche, "ниша: любая")}</select></div>
-    <div class="grid2" style="margin-top:8px"><select id="afTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}</select><button class="b ok" id="reassign">Перекинуть <span id="afN">${n}</span></button></div>
+    <div class="grid2" style="margin-top:8px"><select id="afTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}${poolOpt(false)}</select><button class="b ok" id="reassign">Перекинуть <span id="afN">${n}</span></button></div>
     <div class="note">Подходит лидов: <b id="afN2">${n}</b>. История звонков остаётся, меняется только кто звонит.</div>
     <h3 class="sub">С отфильтрованными</h3>
     <div class="grid2"><button class="b" id="massQ">Вернуть в очередь</button><button class="b danger" id="massDel">Удалить</button></div>
@@ -904,7 +991,7 @@ function renderAdmin() {
   <div class="card"><h2 class="sec">Загрузить список</h2>
     <label class="lb" for="upTx">По строке на лида: Название; Телефон; Ниша; Город; Зацепка</label>
     <textarea id="upTx" rows="4" placeholder="Салон Айгерим; +7 701 000 00 00; Ногти; Астана; Нет сайта"></textarea>
-    <div class="grid2" style="margin-top:8px"><select id="upTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}</select><button class="b ok" id="upload">Загрузить</button></div>
+    <div class="grid2" style="margin-top:8px"><select id="upTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}${poolOpt(false)}</select><button class="b ok" id="upload">Загрузить</button></div>
     <div class="note">Можно вставить прямо из Google Таблицы (столбцы через Tab). Дубли по номеру пропускаются.</div></div>
   <div class="card"><h2 class="sec">Исправить ошибки</h2>
     <div class="note">Последние отметки команды. «Отменить» убирает запись из статистики (копия — в листе «Удалённые»). Вернуть лида в очередь или изменить его — в карточке лида.</div>
@@ -1110,7 +1197,7 @@ function waSheet(id, hint) {
   const d = digits(l.phone); if (!d) return toast("У лида нет телефона");
   const list = waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint));
   openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp.</div>
-  <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
+  <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
   <a class="b" href="https://wa.me/${esc(d)}" target="_blank" rel="noopener">Открыть чат без текста</a></div><button class="skip" data-close>Закрыть</button>`, id);
 }
 /* полоска «последний итог»: написать в WhatsApp или отменить (30 минут) */
@@ -1143,11 +1230,28 @@ document.addEventListener("click", e => {
     pending = []; ls.set("queue2", []); pendCall = null; ls.set("call", null); logout(); return;
   }
   if (d.copy) {
-    const ok = () => toast("Номер скопирован: " + d.copy);
+    const ok = () => toast(/^\+?\d+$/.test(d.copy) ? "Номер скопирован: " + d.copy : "Скопировано");
     if (navigator.clipboard) navigator.clipboard.writeText(d.copy).then(ok, () => toast(d.copy)); else toast(d.copy);
     return;
   }
   if (d.wa) { waSheet(d.wa, d.hint || (leads.find(x => x.id === d.wa) || {}).status); return; }
+  if (d.touch) { if (d.igcopy && navigator.clipboard) navigator.clipboard.writeText(d.igcopy).then(() => toast("Текст скопирован — вставь в директ"), () => {}); touch(d.tid, d.touch, d.tt || ""); return; }
+  if (d.igq) { igQuick(d.igq); return; }
+  if (d.rem) { remSheet(d.rem); return; }
+  if (d.remat) { const v = d.remat === "x" ? new Date(($("#rmD").value || today()) + "T" + ($("#rmT").value || "10:00")).getTime() : +d.remat; setRem(sid, v, (($("#rmX") || {}).value || "").trim()); return; }
+  if (d.remdel) {
+    const drop = () => { rems = rems.filter(r => r.id !== d.remdel); persist(); remSheet(sid); toast("Напоминание убрано"); };
+    if (DEMO) return drop();
+    send({action: "remindDel", rid: d.remdel}).then(drop, () => toast("Нет связи")); return;
+  }
+  if (d.tag !== undefined) { t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") !== "true"); return; }
+  if (t.id === "tagSave") {
+    const sel = [...document.querySelectorAll("[data-tag][aria-pressed=true]")].map(b => b.dataset.tag), x = $("#tagX").value.replace(/,/g, " ").trim();
+    const tags = [...new Set([...sel, x].filter(Boolean))].join(", ").slice(0, 300);
+    if (!leads.some(y => y.id === sid)) return;
+    save(sid, {tags}, null, "Теги сохранены"); leadSheet(leads.find(y => y.id === sid)); return;
+  }
+  if (d.brief) { briefLink(d.brief); return; }
   if (d.undolast) { if (confirm("Отменить последний итог?")) undoLast(); return; }
   if (d.dropcall) { pendCall = null; ls.set("call", null); renderFlow(); return; }
   if (d.undo) {
@@ -1184,8 +1288,8 @@ document.addEventListener("click", e => {
   if (t.id === "reassign") {
     const ids = admPool().map(l => l.id), to = $("#afTo").value;
     if (!ids.length) return toast("Под фильтр никто не попал");
-    if (!confirm(`Перекинуть ${ids.length} лидов на «${to}»?`)) return;
-    adm({action: "reassign", ids, to}, "Перекинуто на " + to); return;
+    if (!confirm(`Перекинуть ${ids.length} лидов ${to ? "на «" + to + "»" : "в запас"}?`)) return;
+    adm({action: "reassign", ids, to}, "Перекинуто " + (to ? "на " + to : "в запас")); return;
   }
   if (d.aper) { aper = d.aper; buzz(); $("#main").classList.remove("still"); renderAdmin(); return; }
   if (d.csv) { const n = exportCsv(d.csv); toast(n ? "Скачиваю: " + n + " строк" : "Пусто — нечего выгружать"); return; }
@@ -1211,7 +1315,8 @@ document.addEventListener("click", e => {
     const who = $("#upTo").value, rows = $("#upTx").value.split(/\r?\n/).map(r => r.split(/\t|;/).map(x => x.trim())).filter(r => r[0]);
     if (!rows.length) return toast("Вставь хотя бы одну строку");
     const list = rows.map((r, i) => ({id: "m" + Date.now() + "_" + i, name: r[0], phone: r[1] || "", niche: r[2] || "", city: r[3] || cityOf(who), hook: r[4] || "", caller: who, status: "new"}));
-    if (!confirm(`Загрузить ${list.length} лидов на «${who}»? Дубли по номеру пропущу.`)) return;
+    if (!who && list.some(l => !l.city)) return toast("Для запаса укажи город в каждой строке");
+    if (!confirm(`Загрузить ${list.length} лидов ${who ? "на «" + who + "»" : "в запас"}? Дубли по номеру пропущу.`)) return;
     adm({action: "add", leads: list}, null).then(j => { if (j) { toast(`Добавлено: ${j.added}${j.dup ? ", дублей пропущено: " + j.dup : ""}`); } }); return;
   }
   if (d.tab) { animTab = d.tab !== tab; if (animTab) buzz(); tab = d.tab; ls.set("tab", tab); if (d.close !== undefined) closeSheet(); render(); scrollTo(0, 0); return; }
