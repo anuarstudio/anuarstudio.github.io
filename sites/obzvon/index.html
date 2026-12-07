@@ -58,7 +58,7 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .hook{background:var(--soft);border:1px solid rgba(123,108,246,.25);border-radius:14px;padding:10px 12px;margin:12px 0;font-size:15px}
 .hook b{display:block;font-size:12px;color:var(--hot2);margin-bottom:2px}
 .phone{font-size:28px;font-weight:800;white-space:nowrap;margin:6px 0 2px;letter-spacing:-.01em}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 0;min-width:0;padding-left:6px;padding-right:6px}.btns>.b.call{flex:1 1 100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:14px}.btns>.b.call{flex:1 1 100%}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--hot2);border:1px solid rgba(123,108,246,.3)}
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick .chip{padding:7px 12px;font-size:13px}
 .brief dt{font-size:12px;color:var(--mut);margin-top:8px}.brief dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
@@ -609,7 +609,7 @@ function actions(l) {
     ${d ? `<a class="b call" href="tel:+${d}" data-call="${esc(l.id)}">Позвонить</a>` : ""}
     ${d ? `<button class="b" data-wa="${esc(l.id)}">WhatsApp</button>` : ""}
     ${igName(l.instagram) ? `<button class="b" data-igq="${esc(l.id)}">Instagram</button>` : ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}
-    <button class="b" data-rem="${esc(l.id)}">⏰ Напомнить</button>
+    <button class="b" data-rem="${esc(l.id)}">Напомнить</button>
     <button class="b" data-result="${esc(l.id)}">Итог</button>
   </div>${gis ? `<a class="skip" href="${gis}" target="_blank" rel="noopener">Открыть в 2ГИС</a>` : ""}`;
 }
