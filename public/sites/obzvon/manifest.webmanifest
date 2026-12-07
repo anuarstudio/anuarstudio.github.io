@@ -5,8 +5,8 @@
   "scope": "/sites/obzvon/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#ff4d3d",
-  "theme_color": "#ff4d3d",
+  "background_color": "#0e0f14",
+  "theme_color": "#0e0f14",
   "lang": "ru",
   "icons": [
     {"src": "/sites/obzvon/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
