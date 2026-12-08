@@ -69,6 +69,12 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .bchip{display:inline-flex;gap:6px;align-items:center;margin-top:8px;font-size:13px;font-weight:700;color:var(--gold);background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.3);border-radius:999px;padding:4px 10px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--hot2);border:1px solid rgba(123,108,246,.3)}
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick .chip{padding:7px 12px;font-size:13px}
+.qtags{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:2px;scrollbar-width:none}.qtags::-webkit-scrollbar{display:none}.qtags .chip{padding:7px 11px;font-size:13px}
+.voicebox{position:relative}.voicebox textarea{padding-right:56px}.b.mic{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:12px}.b.mic.on{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(240,138,138,.18)}}
+.chk{display:flex;gap:10px;align-items:center;margin:8px 2px 4px;font-size:14px;color:var(--mut);cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--hot);flex:none}
+.fun{display:flex;gap:3px;margin-top:10px}.fun i{flex:1;font-style:normal;font-size:10.5px;text-align:center;padding:5px 1px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fun i.on{background:var(--soft);color:var(--hot2)}.fun i.cur{background:var(--grad);color:#fff;font-weight:700}
+.task .acts{display:flex;gap:6px;margin-top:10px}.task .acts .b{flex:1}.task.done{opacity:.6}
 .brief dt{font-size:12px;color:var(--mut);margin-top:8px}.brief dd{margin:2px 0 0;white-space:pre-line;overflow-wrap:anywhere}
 .b{border-radius:16px;padding:14px 8px;font-weight:700;font-size:15px;background:var(--card2);border:1px solid var(--line)}
 .b.call{grid-column:1/-1;background:var(--grad);color:#fff;border-color:transparent;font-size:19px;padding:18px;box-shadow:var(--glow)}
@@ -205,10 +211,12 @@ const BOT = "https://t.me/anuar_obzvon_bot";
 const DEF_TEAM = [{n:"Ануар",c:"Астана",role:"admin"},{n:"Рахат",c:"Алматы",role:"caller"},{n:"Асхат",c:"Караганда",role:"caller"}];
 /* компьютер без сенсора: tel: не работает, показываем номер и QR */
 const DESK = !matchMedia("(pointer: coarse)").matches;
-const ST = {new:"Не звонили",dial:"Набор",yes:"Договорились",think:"Думает",later:"Перезвонить",noanswer:"Не взяли",admin:"Не тот человек",no:"Отказ",wrong:"Неверный номер",deal:"Сделка"};
-const TONE = {yes:"ok",deal:"ok",think:"warn",later:"warn",admin:"warn",no:"off",wrong:"off"};
+const ST = {new:"Не звонили",dial:"Набор",yes:"Договорились",think:"Думает",later:"Перезвонить",noanswer:"Не взяли",admin:"Не тот человек",no:"Отказ",wrong:"Неверный номер",deal:"Сделка",kp:"Скинуть КП",sent:"КП передано",other:"Другое",meet:"Встреча"};
+/* статусы с датой перезвона: попадают в очередь в свой день */
+const CBS = ["later", "think", "admin", "kp", "sent", "other", "meet"];
+const TONE = {yes:"ok",deal:"ok",think:"warn",later:"warn",admin:"warn",kp:"warn",sent:"warn",other:"warn",meet:"ok",no:"off",wrong:"off"};
 const REASONS = {price:"Дорого",site:"Есть сайт",noneed:"Не нужно",other:"Другое"};
-const REACHED = new Set(["yes","think","later","admin","no","deal"]);
+const REACHED = new Set(["yes","think","later","admin","no","deal","kp","sent","other","meet"]);
 const STAGES = [["agreed","Договорились"],["prepay","Предоплата"],["work","В работе"],["done","Сдан"],["paid","Оплачен"]];
 const STAGE = Object.fromEntries(STAGES);
 const MON = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
@@ -235,11 +243,11 @@ const cache = ls.get("cache2") || {};
 /* вход по личному коду: код сам определяет человека; общий PIN больше не используется */
 try { localStorage.removeItem("obz_pin"); } catch (e) {}
 let me = ls.get("me") || "", role = ls.get("role") || "", code = ls.get("code") || "", admin = null, seen = {}, skew = 0, loginMsg = "";
-let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, rems = cache.rems || [], ver = "", online = false;
+let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, rems = cache.rems || [], tasks = cache.tasks || [], ver = "", online = false;
 if (!code) { me = ""; leads = []; calls = []; deals = []; }
 let tab = ls.get("tab") || "call", src = "call", flt = "todo", scope = "me", igf = "due", per = "day", qtext = "";
 let pending = (ls.get("queue2") || []), lastSync = 0, skipped = [], curNote = "", pendCall = ls.get("call"), lastDone = ls.get("last");
-const persist = () => ls.set("cache2", {leads, calls, deals, goals, team, rems});
+const persist = () => ls.set("cache2", {leads, calls, deals, goals, team, rems, tasks});
 const goal = n => +goals[n] || 40;
 const cityOf = n => (team.find(p => p.n === n) || {}).c || "";
 const isOn = n => Date.now() + skew - (+seen[n] || 0) < 30000;
@@ -323,9 +331,12 @@ function demoData() {
     {id:"d2",caller:"Ануар",city:"Астана",name:"Демо-барбершоп",niche:"Барбершоп",phone:"+7 700 000 00 01",hook:"Запись только через директ",status:"noanswer",attempts:1},
     {id:"d3",caller:"Рахат",city:"Алматы",name:"Демо-кафе",niche:"Кафе",phone:"+7 700 000 00 02",hook:"Нет сайта, в 2ГИС мало фото",status:"yes",contact:"Айгерим"},
     {id:"d4",caller:"Асхат",city:"Караганда",name:"Демо-автомойка",niche:"Автомойка",phone:"+7 700 000 00 03",status:"no",reason:"price"},
+    {id:"d5",caller:"Асхат",city:"Караганда",name:"Демо-шугаринг",niche:"Шугаринг",phone:"+7 700 000 00 04",status:"kp",callback:plus(2),note:"Просили КП в WhatsApp",kp:"0".repeat(24),kpAt:n-50*h},
     {id:"ig1",source:"instagram",caller:"Ануар",city:"Павлодар",name:"@demo.flowers",niche:"Цветы",instagram:"https://instagram.com/demo.flowers",status:"new",answer:"нет",nextStep:"2-е касание с концептом",nextDate:today(),link:"https://anuarstudio.vercel.app/"},
     {id:"ig2",source:"instagram",caller:"Ануар",city:"Костанай",name:"@demo.barber",niche:"Барбершоп",instagram:"https://instagram.com/demo.barber",status:"new",answer:"да",interest:"да",nextStep:"написать в WhatsApp",nextDate:plus(1)}];
+  tasks = [normTask({id:"dt1",leadId:"d5",name:"Демо-шугаринг",phone:"+7 700 000 00 04",niche:"Шугаринг",city:"Караганда",what:"Скинуть КП: просили цены в WhatsApp",by:"Асхат",to:"Ануар",due:plus(1),status:"new",createdAt:n-2*h})];
   calls = [
+    {ts:n-2*h,by:"Асхат",id:"d5",name:"Демо-шугаринг",r:"kp",note:"Просили КП в WhatsApp"},
     {ts:n-5*h,by:"Рахат",id:"d3",name:"Демо-кафе",r:"dial"},{ts:n-5*h+6e4,by:"Рахат",id:"d3",name:"Демо-кафе",r:"yes",note:"Владелец Айгерим"},
     {ts:n-4*h,by:"Ануар",id:"d2",name:"Демо-барбершоп",r:"noanswer"},
     {ts:n-3*h,by:"Асхат",id:"d4",name:"Демо-автомойка",r:"no",reason:"price"},
@@ -372,7 +383,7 @@ async function load() {
     leads = j.leads.map(normLead);
     calls = (j.calls || []).map(c => ({ts: +c[0], by: String(c[1]), id: String(c[2]), name: String(c[3]), r: String(c[4]), reason: String(c[5] || ""), note: String(c[6] || "")}));
     deals = (j.deals || []).map(normDeal);
-    goals = j.goals || {}; rems = j.rems || []; ver = String(j.ver || "");
+    goals = j.goals || {}; rems = j.rems || []; tasks = (j.tasks || []).map(normTask); ver = String(j.ver || "");
     applyPending(); persist(); lastSync = Date.now(); evCache = null;
   } catch (e) { online = false; if (!me) loginMsg = "Нет связи с таблицей. Проверь интернет и попробуй ещё раз."; /* офлайн: работаем с кэшем */ }
   finally { loading = false; tried = true; }
@@ -423,7 +434,8 @@ async function flushRun() {
       else if (p.t === "g") await send({action: "goal", name: p.name, goal: p.goal});
       else if (p.t === "x") await send({action: "undoCall", ts: p.ts, by: me, id: p.id, r: p.r});
       else if (p.t === "t") await send({action: "touch", id: p.id, kind: p.kind, text: p.text});
-      else await send({action: "update", id: p.id, patch: p.patch, log: p.log});
+      else if (p.t === "k") await send({action: "taskAdd", leadId: p.leadId, what: p.what, to: p.to, due: p.due});
+      else await send({action: "update", id: p.id, patch: p.patch, log: p.log, task: p.task || null});
     }
     catch (e) {
       if (!e.server) { online = false; setLive(); }
@@ -440,12 +452,13 @@ async function flush() {
   finally { flushing = false; }
 }
 function done(msg) { if (DEMO) return toast("Демо: сохранено только у тебя"); flush().then(() => toast(pending.length ? "Сохранено на телефоне, отправлю при связи" : msg || "Сохранено")); }
-function save(id, patch, log, msg) {
+function save(id, patch, log, msg, task) {
   const l = leads.find(x => x.id === id); if (!l) return;
   Object.assign(l, patch, {updatedBy: me, updatedAt: Date.now()});
   if (log) { log.ts = log.ts || Date.now(); calls.push({ts: log.ts, by: me, id, name: l.name, r: log.result, reason: log.reason || "", note: log.note || ""}); evCache = null; }
   persist();
-  if (!DEMO) qPush({by: me, t: "u", id, patch, log: log || null});
+  if (task) tasks.push(localTask(l, task));
+  if (!DEMO) qPush({by: me, t: "u", id, patch, log: log || null, task: task || null});
   done(msg); render();
 }
 /* отмена своего последнего итога (30 минут): возвращаем лида как было и убираем звонок */
@@ -499,7 +512,7 @@ const st = l => l.status || "new";
 function due(l) {
   const s = st(l);
   const month = Date.now() - (+l.updatedAt || 0) > 30 * 864e5; /* недозвоны и «думает» через 30 дней снова в очереди */
-  return s === "new" || (s === "noanswer" && ((l.attempts || 0) < 3 || month)) || (s === "think" && month) || (["later", "think", "admin"].includes(s) && (!l.callback || l.callback <= today()));
+  return s === "new" || (s === "noanswer" && ((l.attempts || 0) < 3 || month)) || (s === "think" && month) || (CBS.includes(s) && (!l.callback || l.callback <= today()));
 }
 /* умная очередь: среди новых лидов первыми идут те, у кого выше шанс —
    ниша и город с лучшей конверсией по истории команды и бизнесы с большим числом отзывов в 2ГИС */
@@ -517,7 +530,7 @@ function chance(l) {
 }
 function queue() {
   /* недозвон меньше 2 часов назад — в самый конец, чтобы тот же номер не выпадал сразу снова */
-  const rank = l => ["later", "think", "admin"].includes(st(l)) ? 0 : st(l) === "new" ? 1 : Date.now() - (+l.updatedAt || 0) < 2 * 36e5 ? 3 : 2;
+  const rank = l => CBS.includes(st(l)) ? 0 : st(l) === "new" ? 1 : Date.now() - (+l.updatedAt || 0) < 2 * 36e5 ? 3 : 2;
   return mine().filter(due).filter(l => !skipped.includes(l.id)).sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? chance(b) - chance(a) : 0) || (a.attempts || 0) - (b.attempts || 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
 }
 const base = n => { const m = callLeads().filter(l => l.caller === n); return {all: m.length, done: m.filter(l => st(l) !== "new").length}; };
@@ -611,10 +624,12 @@ function leadHead(l) {
   ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
   <div class="phone">${esc(l.phone)}</div>
   ${tagChips(l)}
-  ${l.callback && ["later", "think", "admin"].includes(st(l)) ? `<div class="meta">Перезвонить: ${esc(dshow(l.callback))}</div>` : ""}
+  ${l.callback && CBS.includes(st(l)) ? `<div class="meta">Перезвонить: ${esc(dshow(l.callback))}</div>` : ""}
   ${remsOf(l.id).length ? `<div class="meta">⏰ Напомню: ${remsOf(l.id).map(r => esc(remWhen(r.at))).join(", ")}</div>` : ""}
   ${l.contact ? `<div class="meta">Кто решает: ${esc(l.contact)}</div>` : ""}
-  ${l.note ? `<div class="meta">Заметка: ${esc(l.note)}</div>` : ""}`;
+  ${l.note ? `<div class="meta">Заметка: ${esc(l.note)}</div>` : ""}
+  ${l.kp ? `<div class="meta">📄 КП: ${kpState(l)}</div>` : ""}
+  ${funBar(l)}`;
 }
 function actions(l) {
   const d = digits(l.phone), ig = https(l.instagram), gis = https(l.gis);
@@ -622,6 +637,7 @@ function actions(l) {
     ${d ? `<a class="b call" href="tel:+${d}" data-call="${esc(l.id)}">Позвонить</a>` : ""}
     ${d ? `<button class="b" data-wa="${esc(l.id)}">WhatsApp</button>` : ""}
     ${igName(l.instagram) ? `<button class="b" data-igq="${esc(l.id)}">Instagram</button>` : ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}
+    <button class="b" data-kp="${esc(l.id)}">КП</button>
     <button class="b" data-rem="${esc(l.id)}">Напомнить</button>
     <button class="b" data-result="${esc(l.id)}">Итог</button>
   </div>${gis ? `<a class="skip" href="${gis}" target="_blank" rel="noopener">Открыть в 2ГИС</a>` : ""}`;
@@ -642,8 +658,9 @@ function touch(id, kind, text) {
   const ts = Date.now(); l.tlog = JSON.stringify([...tlog(l), [ts, me, kind, text]].slice(-40)); persist();
   if (!DEMO) { qPush({by: me, t: "t", id, kind, text, ts}); flush(); }
 }
-/* теги лида: быстрые + свои, хранятся строкой через запятую */
-const TAGS = ["🔥 горячий", "ЛПР найден", "звонить вечером", "дорого", "есть сайт", "сеть", "WhatsApp", "не сезон"];
+/* теги лида: быстрые + свои, хранятся строкой через запятую; на карточке звонка — в один тап */
+const quickTags = l => `<div class="qtags">${TAGS.slice(0, 6).map(t => `<button class="chip" data-qtag="${esc(t)}" data-qid="${esc(l.id)}" aria-pressed="${tagsOf(l).includes(t)}">${esc(t)}</button>`).join("")}</div>`;
+const TAGS = ["🔥 горячий", "владелец", "админ", "звонить вечером", "злой", "ЛПР найден", "дорого", "есть сайт", "сеть", "не сезон"];
 const tagsOf = l => String(l.tags || "").split(",").map(t => t.trim()).filter(Boolean);
 const tagChips = l => tagsOf(l).length ? `<div class="tags">${tagsOf(l).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>` : "";
 /* напоминания: бот пишет в личку в нужное время */
@@ -699,7 +716,7 @@ function renderFlow() {
   if (!mine().length) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>Лидов пока нет</b><br>Ануар распределит базу — номера появятся здесь сами, ничего обновлять не нужно.<br><br>Пока можно почитать шпаргалку или добавить своего лида.<button class="b wide" data-tab="guide">Открыть гайд</button><button class="b wide" data-addlead="1">+ Добавить своего лида</button></div>`; return; }
   if (!l) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>На сегодня всё 🎉</b><br>Обзвонено ${base(me).done} из ${base(me).all}. Перезвоны появятся здесь в свой день, недозвоны — снова через время.${skipped.length ? `<br><button class="skip" id="unskip">Вернуть пропущенных (${skipped.length})</button>` : ""}</div>`; return; }
   $("#main").innerHTML = top + `<div class="meta" style="margin:14px 4px 8px">В очереди: ${q.length} · сначала перезвоны, потом новые</div>
-  <div class="card big">${leadHead(l)}${actions(l)}<p class="hint">После разговора нажми «Итог» — только так звонок засчитается.</p><button class="skip" data-skip="${esc(l.id)}">Пропустить пока</button></div>
+  <div class="card big">${leadHead(l)}${actions(l)}${quickTags(l)}<p class="hint">После разговора нажми «Итог» — только так звонок засчитается.</p><button class="skip" data-skip="${esc(l.id)}">Пропустить пока</button></div>
   ${histOf(l.id).length || tlog(l).length ? `<div class="card"><b>История касаний</b>${history(l, 4)}</div>` : ""}
   <div class="card cheat"><b>Говори так</b>${cheatShort(l)}<button class="b wide" data-tab="guide">Вся шпаргалка: возражения и ответы</button></div>`;
 }
@@ -726,7 +743,7 @@ function drawRows() {
     return;
   }
   const groups = [["todo", "Позвонить"], ["later", "Перезвонить"], ["yes", "Договорились"], ["noanswer", "Не взяли"], ["no", "Отказ"], ["all", "Все"]];
-  const inG = l => flt === "all" ? true : flt === "todo" ? due(l) : flt === "later" ? ["later", "think", "admin"].includes(st(l)) : flt === "yes" ? ["yes", "deal"].includes(st(l)) : flt === "no" ? ["no", "wrong"].includes(st(l)) : st(l) === flt;
+  const inG = l => flt === "all" ? true : flt === "todo" ? due(l) : flt === "later" ? CBS.includes(st(l)) : flt === "yes" ? ["yes", "deal"].includes(st(l)) : flt === "no" ? ["no", "wrong"].includes(st(l)) : st(l) === flt;
   const pool = scope === "me" ? mine() : callLeads();
   const list = pool.filter(inG).filter(hit);
   $("#lchips").innerHTML = `<div class="chips">${groups.map(([v, t]) => `<button class="chip" data-f="${v}" aria-pressed="${flt === v}">${t}</button>`).join("")}</div>
@@ -740,6 +757,7 @@ function leadSheet(l) {
   ${["yes", "think"].includes(st(l)) && !dealt ? `<button class="b ok wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>` : dealt ? `<button class="b wide" data-tab="deals" data-close>Открыть сделки</button>` : ""}
   <h3 class="sub">Теги</h3><div class="tagpick">${[...new Set([...TAGS, ...tagsOf(l)])].map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${tagsOf(l).includes(t)}">${esc(t)}</button>`).join("")}</div>
   <div class="grid2" style="margin-top:8px"><input id="tagX" maxlength="30" placeholder="Свой тег" aria-label="Свой тег"><button class="b" id="tagSave">Сохранить теги</button></div>
+  <h3 class="sub">Задачи</h3>${tasks.filter(t => t.leadId === l.id).slice(-5).map(taskRow).join("") || `<div class="note">Задач нет.</div>`}<button class="b wide" data-task="${esc(l.id)}">+ Задача</button>
   <h3 style="margin-top:18px;font-size:17px">История касаний</h3>${history(l, 30)}
   ${role === "admin" && !DEMO ? adminLeadBox(l) : ""}
   <button class="skip" data-close>Закрыть</button>`, l.id);
@@ -770,8 +788,113 @@ function igSheet(l) {
   <button class="skip" data-close>Закрыть</button>`, l.id);
 }
 
+/* ---------- Задачи: «Скинуть КП», «Другое», заметка Ануару. Лист «Задачи», бот шлёт с кнопками «Взял» / «Готово» ---------- */
+const TST = {new: "Новая", taken: "Взял", done: "Готово"};
+const normTask = t => ({...t, id: String(t.id), leadId: String(t.leadId || ""), due: dstr(t.due), createdAt: +t.createdAt || 0});
+const localTask = (l, x) => normTask({id: "loc" + Date.now(), leadId: l.id, name: l.name, phone: l.phone, niche: l.niche, city: l.city, what: x.what, by: me, to: x.to || ADMIN_N(), due: x.due || "", status: "new", createdAt: Date.now()});
+const ADMIN_N = () => (team.find(p => p.role === "admin") || {}).n || "Ануар";
+const openTasks = () => tasks.filter(t => t.status !== "done");
+const myTasks = () => openTasks().filter(t => t.to === me || t.by === me);
+let tview = null, tscope = "me";
+function taskRow(t) {
+  const late = t.due && t.due < today(), can = !String(t.id).startsWith("loc") && (role === "admin" || t.to === me || t.by === me);
+  return `<div class="card task ${t.status}"><div class="hrow"><div style="min-width:0"><b>${esc(t.what)}</b>
+    <div class="meta"><span ${t.leadId ? `data-open="${esc(t.leadId)}" role="button" tabindex="0" style="text-decoration:underline"` : ""}>${esc(t.name || "")}</span>${t.niche ? " · " + esc(t.niche) : ""}${t.phone ? " · " + esc(t.phone) : ""}</div>
+    <div class="meta">${esc(t.by)} → <b>${esc(t.to)}</b>${t.due ? ` · <span class="${late && t.status !== "done" ? "late" : ""}">до ${esc(dshow(t.due))}</span>` : ""} · ${esc(tshow(t.createdAt))}</div></div>
+    <span class="badge ${t.status === "done" ? "ok" : t.status === "taken" ? "warn" : ""}">${esc(TST[t.status] || t.status)}</span></div>
+    ${can && t.status !== "done" ? `<div class="acts">${t.status === "new" ? `<button class="b mini" data-tset="${esc(t.id)}" data-st="taken">🙋 Взял</button>` : ""}<button class="b ok mini" data-tset="${esc(t.id)}" data-st="done">✅ Готово</button></div>` : ""}</div>`;
+}
+function renderTasks() {
+  const list = (tscope === "me" ? tasks.filter(t => t.to === me || t.by === me) : tasks).slice().sort((a, b) => (a.status === "done") - (b.status === "done") || String(a.due || "9").localeCompare(String(b.due || "9")) || b.createdAt - a.createdAt);
+  const open = list.filter(t => t.status !== "done"), closed = list.filter(t => t.status === "done").slice(0, 15);
+  return `<div class="chips"><button class="chip" data-tscope="me" aria-pressed="${tscope === "me"}">Мои</button><button class="chip" data-tscope="all" aria-pressed="${tscope === "all"}">Все</button><span class="meta" style="align-self:center;margin-left:auto">открытых ${open.length}</span></div>
+  ${open.length ? open.map(taskRow).join("") : `<div class="card empty">Открытых задач нет. Задача появляется, когда звонящий отмечает «Скинуть КП», «Другое» с пометкой для Ануара или жмёт «+ Задача» в карточке лида.</div>`}
+  ${closed.length ? `<h2 class="chh">Сделано</h2>${closed.map(taskRow).join("")}` : ""}`;
+}
+async function taskSet(id, st) {
+  const t = tasks.find(x => x.id === id); if (!t) return;
+  if (DEMO) { t.status = st; render(); return toast("Демо: " + TST[st]); }
+  try { const j = await send({action: "taskSet", id, status: st}); Object.assign(t, normTask(j.task)); persist(); render(); toast(st === "done" ? "✅ Задача закрыта" : "🙋 Задача твоя"); }
+  catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — задачи меняются только онлайн"); }
+}
+function taskSheet(id, preset) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  openSheet(`<h3>📌 Задача по лиду</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
+  <label class="lb" for="tkW">Что сделать</label><div class="voicebox"><textarea id="tkW" rows="2" maxlength="300" placeholder="Например: скинуть КП в WhatsApp, им важны цены">${esc(preset || "")}</textarea>${micBtn("tkW")}</div>
+  <div class="grid2"><div><label class="lb" for="tkTo">Кому</label><select id="tkTo">${team.map(p => `<option ${p.n === ADMIN_N() ? "selected" : ""}>${esc(p.n)}</option>`).join("")}</select></div>
+  <div><label class="lb" for="tkD">До когда</label><input type="date" id="tkD" value="${plus(1)}" min="${today()}"></div></div>
+  <button class="b ok wide" id="tkSave">Создать задачу</button>
+  <p class="hint">Задача придёт в бота тому, кому назначена (кнопки «Взял» / «Готово»), и короткой строкой в группу.</p><button class="skip" data-close>Отмена</button>`, id);
+}
+function addTask(id, x) {
+  const l = leads.find(y => y.id === id); if (!l) return;
+  tasks.push(localTask(l, x)); persist();
+  if (!DEMO) qPush({by: me, t: "k", leadId: id, what: x.what, to: x.to, due: x.due});
+  closeSheet(); done("📌 Задача создана"); render();
+}
+
+/* ---------- КП по ссылке: своя страница для каждого лида, видно, открывали ли ---------- */
+const kpUrl = t => location.origin + "/sites/obzvon/kp/?t=" + t;
+const kpState = l => !l.kp ? "" : l.kpOpen ? `открыли ${esc(tshow(+l.kpOpen))}${+l.kpN > 1 ? " · " + (+l.kpN) + " " + plural(+l.kpN, "раз", "раза", "раз") : ""}` : `отправлено ${l.kpAt ? esc(tshow(+l.kpAt)) : ""}, ещё не открывали`;
+async function kpSheet(id) {
+  const l = leads.find(x => x.id === id); if (!l) return;
+  let t = l.kp;
+  if (!t && DEMO) t = "0".repeat(24);
+  if (!t) { try { t = (await send({action: "kpLink", id})).t; l.kp = t; l.kpAt = Date.now(); persist(); } catch (e) { return toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — ссылка на КП создаётся онлайн"); } }
+  const url = kpUrl(t), d = digits(l.phone);
+  const txt = "Здравствуйте! Как договаривались, отправляю предложение по сайту для «" + l.name + "»: цены, что входит и примеры работ — " + url + "\nЕсли будут вопросы, пишите сюда.";
+  openSheet(`<h3>📄 КП для «${esc(l.name)}»</h3><div class="meta">${kpState(l) ? "КП: " + kpState(l) : "Страница с ценами, что входит и примерами работ под нишу."}</div>
+  <div class="row">${d ? `<a class="b ok" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="КП">Отправить в WhatsApp</a>` : ""}
+  <div class="grid2"><button class="b" data-copy="${esc(url)}">Скопировать ссылку</button><a class="b" href="${esc(url)}&pv=1" target="_blank" rel="noopener">Посмотреть</a></div></div>
+  <p class="hint">Когда клиент откроет КП, тебе и Ануару придёт сообщение в бота. Не открыли 2 дня — бот напомнит. После отправки отметь итог «КП передано».</p>
+  <button class="skip" data-close>Закрыть</button>`, id);
+}
+
+/* ---------- воронка до оплаты: КП → ответ → договорились → предоплата → сайт → оплачен ---------- */
+const FUN = ["КП", "Ответ", "Договорились", "Предоплата", "Сайт", "Оплачен"];
+function funStage(l) {
+  const d = deals.find(x => x.leadId === l.id);
+  if (d) return {paid: 6, work: 5, done: 5, prepay: 4}[d.stage] || 3;
+  const s = st(l);
+  if (s === "yes" || s === "deal") return 3;
+  if (s === "meet" || (l.kp && l.kpOpen)) return 2;
+  if (l.kp || s === "kp" || s === "sent") return 1;
+  return 0;
+}
+const funBar = l => { const k = funStage(l); return k ? `<div class="fun">${FUN.map((t, i) => `<i class="${i < k ? "on" : ""}${i === k - 1 ? " cur" : ""}">${esc(t)}</i>`).join("")}</div>` : ""; };
+function renderFunnel() {
+  const pool = (tscope === "me" && role !== "admin" ? mine() : callLeads()).map(l => [l, funStage(l)]).filter(x => x[1]);
+  return FUN.map((t, i) => { const g = pool.filter(x => x[1] === i + 1); return `<h2 class="chh">${esc(t)} · ${g.length}</h2>${g.length ? g.slice(0, 40).map(([l]) => `<div class="card li" data-open="${esc(l.id)}" role="button" tabindex="0"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(l.caller)}${l.kp ? " · КП " + (l.kpOpen ? "открыли" : "не открывали") : ""}</div></div><div class="side">${badge(l)}</div></div>`).join("") : `<div class="note" style="margin:0 4px 8px">Пусто</div>`}`; }).join("") +
+    `<div class="note">КП — ссылка создана или итог «Скинуть КП» / «КП передано». Ответ — клиент открыл КП или назначена встреча. Дальше — этап сделки.</div>`;
+}
+
+/* ---------- голосовая заметка: Web Speech API (Chrome на Android работает через Google) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const micBtn = id => SR ? `<button class="b mic" type="button" data-mic="${id}" aria-label="Надиктовать голосом">🎤</button>` : "";
+let rec = null;
+function micToggle(btn) {
+  if (rec) { rec.stop(); return; }
+  const ta = $("#" + btn.dataset.mic); if (!ta || !SR) return toast("Голос не поддерживается — нажми микрофон на клавиатуре");
+  rec = new SR(); rec.lang = "ru-RU"; rec.interimResults = true; rec.continuous = true;
+  const base = ta.value ? ta.value.replace(/\s*$/, " ") : ""; let fin = "";
+  rec.onresult = e => { let tmp = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const r = e.results[i]; r.isFinal ? fin += r[0].transcript + " " : tmp += r[0].transcript; } ta.value = (base + fin + tmp).trim(); };
+  rec.onerror = e => { toast(e.error === "not-allowed" ? "Разреши доступ к микрофону" : e.error === "network" ? "Для голоса нужен интернет" : "Не расслышал, попробуй ещё"); };
+  rec.onend = () => { rec = null; btn.classList.remove("on"); btn.textContent = "🎤"; };
+  try { rec.start(); btn.classList.add("on"); btn.textContent = "■"; buzz(); } catch (e) { rec = null; }
+}
+
 /* ---------- Сделки ---------- */
 function renderDeals() {
+  if (tview == null) tview = myTasks().length ? "tasks" : "deals";
+  if (tview !== "deals") {
+    $("#main").innerHTML = `<div class="seg" style="margin-top:14px"><button data-tview="tasks" aria-pressed="${tview === "tasks"}">Задачи${myTasks().length ? " · " + myTasks().length : ""}</button><button data-tview="funnel" aria-pressed="${tview === "funnel"}">Воронка</button><button data-tview="deals">Сделки · ${deals.length}</button></div>` +
+      (tview === "funnel" ? renderFunnel() : renderTasks());
+    return;
+  }
+  dealsMain();
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="seg" style="margin-top:14px"><button data-tview="tasks">Задачи${myTasks().length ? " · " + myTasks().length : ""}</button><button data-tview="funnel">Воронка</button><button data-tview="deals" aria-pressed="true">Сделки · ${deals.length}</button></div>`);
+}
+function dealsMain() {
   const sum = deals.reduce((a, d) => a + d.sum, 0), paid = deals.reduce((a, d) => a + Math.min(d.paid, d.sum || d.paid), 0);
   $("#main").innerHTML = `<div class="card" style="margin-top:14px"><div class="kpi"><div><b>${deals.length}</b><span>сделок</span></div><div><b>${esc(money(sum))}</b><span>сумма</span></div><div><b>${esc(money(paid))}</b><span>оплачено</span></div></div>
   ${sum ? `<div class="prog"><i style="width:${Math.min(100, Math.round(paid / sum * 100))}%"></i></div><div class="note">Ждём оплат: ${esc(money(sum - paid))}</div>` : ""}</div>
@@ -888,7 +1011,7 @@ async function adm(body, ok) {
 let af = {who: "", city: "", niche: "", st: ""};
 const POOL = "__pool", poolOpt = sel => `<option value="" ${sel ? "selected" : ""}>Запас (никому, раздаётся сам)</option>`;
 const AST = [["", "любой статус"], ["new", "Не звонили"], ["noanswer", "Не взяли"], ["cb", "Перезвонить / думает"], ["yes", "Договорились"], ["no", "Отказ / неверный"]];
-const stGroup = l => { const s = st(l); return s === "new" ? "new" : s === "noanswer" ? "noanswer" : ["later", "think", "admin"].includes(s) ? "cb" : ["yes", "deal"].includes(s) ? "yes" : ["no", "wrong"].includes(s) ? "no" : s; };
+const stGroup = l => { const s = st(l); return s === "new" ? "new" : s === "noanswer" ? "noanswer" : CBS.includes(s) ? "cb" : ["yes", "deal"].includes(s) ? "yes" : ["no", "wrong"].includes(s) ? "no" : s; };
 const admPool = () => callLeads().filter(l => (!af.who || (af.who === POOL ? !l.caller : l.caller === af.who)) && (!af.city || l.city === af.city) && (!af.niche || l.niche === af.niche) && (!af.st || stGroup(l) === af.st));
 const opts = (list, cur, all) => `<option value="">${esc(all)}</option>` + list.map(v => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(v)}</option>`).join("");
 const uniq = k => [...new Set(callLeads().map(l => String(l[k] || "")).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ru"));
@@ -1104,11 +1227,14 @@ const GUIDE = [
   <li><b>Кольца вверху</b> — сколько звонков сегодня у тебя и у ребят. Нажми на своё кольцо, чтобы поменять цель на день.</li>
   <li><b>Звонить</b> — твоя очередь: сначала перезвоны на сегодня, потом новые, потом недозвоны (до 3 попыток). Недозвоны и «Думает» через 30 дней сами возвращаются в очередь.</li>
   <li>Жми <b>«Позвонить»</b>, поговори и отметь <b>итог</b>. Звонок попадает в кольцо и статистику только с итогом — просто набор не считается. На компьютере вместо звонка — номер, кнопка «Скопировать» и QR-код: наведи камеру телефона.</li>
-  <li><b>Итоги:</b> Договорились (впиши, кто решает, и отправь Ануару в WhatsApp) · Думает (вернётся в очередь через 2 дня) · Перезвонить (выбери день) · Не взяли · Не тот человек (вернётся завтра, в заметку — как застать владельца) · Отказ (причина одним тапом) · Неверный номер.</li>
+  <li><b>Итоги:</b> Договорились (впиши, кто решает, и отправь Ануару в WhatsApp) · Думает (вернётся в очередь через 2 дня) · Перезвонить (выбери день) · Не взяли · Не тот человек (вернётся завтра, в заметку — как застать владельца) · Отказ (причина одним тапом) · Неверный номер · <b>Скинуть КП</b> (задача Ануару или кому выберешь) · <b>КП передано</b> (через 2 дня бот напомнит узнать ответ) · <b>Встреча / созвон</b> (день и время, бот напомнит за 10 минут) · <b>Другое</b> (своим текстом).</li>
+  <li><b>Заметка</b> — можно надиктовать: кнопка 🎤 справа в поле. Галочка «Передать заметку задачей» — заметка уйдёт Ануару в бота с кнопками «Взял» / «Готово» и строкой в группу.</li>
+  <li><b>КП</b> — кнопка на карточке: своя страница предложения для лида (цены, что входит, примеры под нишу). «Отправить в WhatsApp» — в один тап. Видно, открывал ли клиент; когда откроет — придёт сообщение в бота, не открыли 2 дня — бот напомнит.</li>
+  <li><b>Теги в один тап</b> — под кнопками на карточке звонка: владелец, админ, звонить вечером, злой, горячий.</li>
   <li><b>Лиды</b> — все лиды с поиском и историей звонков. «Вся команда» — посмотреть лиды ребят. «+ Добавить лида» — свой лид сразу в очередь. Вкладка <b>Instagram</b> — директ Ануара, их не обзваниваем.</li>
   <li><b>Карточка лида</b> — теги (горячий, ЛПР найден…), история звонков и сообщений, <b>«Напомнить»</b>: бот напишет тебе в Telegram в нужное время. В «Перезвонить» можно сразу указать время — напоминание поставится само.</li>
   <li><b>Бот</b> <a href="https://t.me/anuar_obzvon_bot" target="_blank" rel="noopener">@anuar_obzvon_bot</a>: /next — следующий лид, /remind 15:00 салон — напоминание, /find — найти лида, /stat, /top, /week, /bonus — премия. Все команды — /help.</li>
-  <li><b>Сделки</b> — Договорились → Предоплата → В работе → Сдан → Оплачен. Лид с «Договорились» переводится в сделку из карточки.</li>
+  <li><b>Сделки</b> — три раздела: <b>Задачи</b> (что сделать, кому, до когда, статус), <b>Воронка</b> (КП → ответ → договорились → предоплата → сайт → оплачен, видно каждого лида) и <b>Сделки</b>. Лид с «Договорились» переводится в сделку из карточки.</li>
   <li><b>Статистика</b> — одна на всех, обновляется сама каждые 5 секунд.</li>
   <li>Нет интернета — записи копятся в телефоне и отправятся сами, когда появится связь.</li>
   <li><b>Вход</b> — личный код от бота <a href="https://t.me/anuar_obzvon_bot" target="_blank" rel="noopener">@anuar_obzvon_bot</a>. Забыл — напиши боту /code. Код никому не давай: всё, что отмечено с ним, записывается на тебя. Чужой телефон — нажми «Выйти» вверху.</li></ol>`],
@@ -1175,15 +1301,20 @@ function closeSheet() { $("#sheet").classList.remove("on"); }
 function resultSheet(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
   openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
-  <div class="row"><textarea id="nt" rows="2" placeholder="Заметка: что сказали, как зовут (необязательно)">${esc(l.note)}</textarea></div>
+  <div class="row voicebox"><textarea id="nt" rows="2" placeholder="Заметка: что сказали, как зовут (необязательно)">${esc(l.note)}</textarea>${micBtn("nt")}</div>
+  <label class="chk"><input type="checkbox" id="ntTask"> 📌 Передать заметку ${esc(ADMIN_N())} задачей (бот + группа)</label>
   <div class="res row">
     <button class="b ok" data-set="yes">Договорились</button>
     <button class="b" data-set="noanswer">Не взяли</button>
+    <button class="b" data-set="kp">📄 Скинуть КП</button>
+    <button class="b" data-set="sent">КП передано</button>
+    <button class="b" data-set="meet">📅 Встреча / созвон…</button>
     <button class="b" data-set="later">Перезвонить…</button>
     <button class="b" data-set="think">Думает</button>
     <button class="b" data-set="admin">Не тот человек</button>
     <button class="b" data-set="no">Отказ…</button>
     <button class="b" data-set="wrong">Неверный номер</button>
+    <button class="b" data-set="other">Другое…</button>
   </div>
   <button class="skip" data-close>Закрыть</button>`, id);
 }
@@ -1193,6 +1324,19 @@ function laterSheet(id) {
   <div class="row"><input type="date" id="dd" min="${today()}" aria-label="Другая дата"><button class="b" data-day="x">Сохранить дату</button></div>
   <label class="lb" for="dt">Во сколько? Бот напомнит в Telegram (необязательно)</label><input type="time" id="dt">
   <p class="hint">Сначала выбери время, потом день.</p><button class="skip" data-close>Отмена</button>`, id);
+}
+function meetSheet(id) {
+  openSheet(`<h3>📅 Встреча или созвон</h3><div class="meta">Бот напомнит тебе за 10 минут, в группу уйдёт строка «назначил встречу».</div>
+  <div class="grid2"><div><label class="lb" for="mD">День</label><input type="date" id="mD" value="${plus(1)}" min="${today()}"></div><div><label class="lb" for="mT">Время</label><input type="time" id="mT" value="11:00"></div></div>
+  <label class="lb" for="mW">С кем и о чём (необязательно)</label><input id="mW" maxlength="150" placeholder="Например: созвон Ануара с владельцем">
+  <button class="b ok wide" id="meetSave">Сохранить встречу</button><button class="skip" data-close>Отмена</button>`, id);
+}
+function otherSheet(id) {
+  openSheet(`<h3>Другое</h3><div class="meta">Что случилось или что нужно сделать</div>
+  <div class="voicebox"><textarea id="oT" rows="3" maxlength="300" placeholder="Например: попросили перезвонить после праздников, нужен прайс">${esc(curNote)}</textarea>${micBtn("oT")}</div>
+  <label class="chk"><input type="checkbox" id="oTask"> 📌 Нужна задача ${esc(ADMIN_N())}</label>
+  <label class="lb" for="oD">Вернуть в очередь</label><input type="date" id="oD" value="${plus(1)}" min="${today()}">
+  <button class="b ok wide" id="otherSave">Сохранить</button><button class="skip" data-close>Отмена</button>`, id);
 }
 function reasonSheet(id) {
   openSheet(`<h3>Почему отказ?</h3><div class="res row">${Object.entries(REASONS).map(([k, t]) => `<button class="b" data-reason="${k}">${t}</button>`).join("")}</div><button class="skip" data-close>Отмена</button>`, id);
@@ -1214,17 +1358,23 @@ function askResult(minMs) {
   p.armed = 0; ls.set("call", p); resultSheet(p.id);
 }
 const logNote = l => curNote && curNote !== (l.note || "") ? curNote : "";
-function finish(id, patch, result, extra) {
+function finish(id, patch, result, extra, task) {
   const l = leads.find(x => x.id === id); if (!l) return;
   const note = logNote(l);
+  /* «передать заметку задачей»: заметка → карточка, бот Ануару, группа */
+  if (!task && noteTask && curNote.trim()) task = {what: curNote.trim().slice(0, 300), to: ADMIN_N(), due: plus(1)};
+  noteTask = false;
   if (pendCall && pendCall.id === id) { pendCall = null; ls.set("call", null); }
   closeSheet();
   const full = {...patch, note: curNote || l.note || ""}, log = {result, note, ...(extra || {}), ts: Date.now()};
   const prev = Object.fromEntries(Object.keys(full).map(k => [k, l[k] ?? (k === "attempts" ? 0 : k === "status" ? "new" : "")]));
   lastDone = {id, name: l.name, r: result, ts: log.ts, prev}; ls.set("last", lastDone);
   const nxt = tab === "call" ? queue().filter(x => x.id !== id)[0] : null;
-  save(id, full, log, "Записал: " + (ST[result] || result) + (nxt ? " · дальше " + nxt.name : ""));
+  save(id, full, log, "Записал: " + (ST[result] || result) + (task ? " · задача → " + task.to : "") + (nxt ? " · дальше " + nxt.name : ""), task);
 }
+let noteTask = false;
+/* напоминание в бота, не мешая итогу (ошибку покажем тостом) */
+const remAt = (dayStr, hm) => new Date(dayStr + "T" + (hm || "10:00")).getTime();
 /* шаблоны WhatsApp: человек сам отправляет из своего WhatsApp */
 function waTexts(l) {
   const intro = me === "Ануар" ? "Это Ануар, делаю сайты для бизнеса" : "Это " + me + " из команды Ануара, мы делаем сайты для бизнеса";
@@ -1393,9 +1543,18 @@ document.addEventListener("click", e => {
     buzz();
     const l = leads.find(x => x.id === sid); if (!l) return;
     curNote = ($("#nt") || {}).value ?? (l.note || "");
+    noteTask = !!($("#ntTask") || {}).checked;
     if (d.set === "later") return laterSheet(sid);
     if (d.set === "yes") return yesSheet(sid);
     if (d.set === "no") return reasonSheet(sid);
+    if (d.set === "meet") return meetSheet(sid);
+    if (d.set === "other") return otherSheet(sid);
+    if (d.set === "kp") { noteTask = false; taskSheet(sid, "Скинуть КП" + (curNote.trim() ? ": " + curNote.trim() : "")); $("#tkSave").dataset.kp = "1"; $("#tkSave").textContent = "Сохранить итог и задачу"; return; }
+    if (d.set === "sent") {
+      finish(sid, {status: "sent", callback: plus(2)}, "sent");
+      setRem(sid, remAt(plus(2), "10:00"), "КП передано 2 дня назад — узнай ответ");
+      return;
+    }
     const patch = {status: d.set};
     if (d.set === "think") patch.callback = plus(2);
     if (d.set === "admin") patch.callback = plus(1);
@@ -1408,8 +1567,40 @@ document.addEventListener("click", e => {
     if (!day) return toast("Выбери дату");
     const tm = ($("#dt") || {}).value || "";
     finish(sid, {status: "later", callback: day}, "later", {note: "перезвонить " + dshow(day) + (tm ? " в " + tm : "")});
-    if (tm) setRem(sid, new Date(day + "T" + tm).getTime(), "");
+    if (tm) { const at = remAt(day, tm); setRem(sid, at - 10 * 6e4 > Date.now() ? at - 10 * 6e4 : at, "Через 10 минут перезвон"); }
     return;
+  }
+  if (t.id === "meetSave") {
+    const day = $("#mD").value, tm = $("#mT").value, w = $("#mW").value.trim();
+    if (!day || !tm) return toast("Выбери день и время");
+    const at = remAt(day, tm), txt = "встреча " + dshow(day) + " в " + tm + (w ? " · " + w : "");
+    curNote = [curNote.trim(), txt].filter(Boolean).join(" · ");
+    finish(sid, {status: "meet", callback: day}, "meet", {note: txt});
+    setRem(sid, at - 10 * 6e4 > Date.now() ? at - 10 * 6e4 : at, "Через 10 минут встреча" + (w ? ": " + w : ""));
+    return;
+  }
+  if (t.id === "otherSave") {
+    const txt = $("#oT").value.trim(), day = $("#oD").value || plus(1);
+    if (!txt) return toast("Напиши, что случилось");
+    curNote = txt; noteTask = $("#oTask").checked;
+    return finish(sid, {status: "other", callback: day}, "other");
+  }
+  if (t.id === "tkSave") {
+    const what = $("#tkW").value.trim(), to = $("#tkTo").value, due = $("#tkD").value;
+    if (!what) return toast("Напиши, что сделать");
+    if (t.dataset.kp) return finish(sid, {status: "kp", callback: plus(2)}, "kp", null, {what, to, due});
+    return addTask(sid, {what, to, due});
+  }
+  if (d.mic) return micToggle(t);
+  if (d.tset) return taskSet(d.tset, d.st);
+  if (d.tview) { tview = d.tview; return render(); }
+  if (d.tscope) { tscope = d.tscope; return render(); }
+  if (d.kp) return kpSheet(d.kp);
+  if (d.task) return taskSheet(d.task, "");
+  if (d.qtag !== undefined) {
+    const l = leads.find(x => x.id === d.qid); if (!l) return;
+    const cur = tagsOf(l), tags = (cur.includes(d.qtag) ? cur.filter(x => x !== d.qtag) : [...cur, d.qtag]).join(", ");
+    buzz(); save(l.id, {tags}, null, cur.includes(d.qtag) ? "Тег убран" : "Тег: " + d.qtag); return;
   }
   if (t.id === "toBoss") {
     const l = leads.find(x => x.id === sid), cn = $("#cn").value.trim(), cw = $("#cw").value.trim();
