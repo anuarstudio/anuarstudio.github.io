@@ -143,6 +143,7 @@ h3.sub{font-size:14px;color:var(--mut);margin:16px 0 4px;font-weight:700}
 .sheet h3{margin:0 0 4px;font-size:21px}
 .sheet .row{display:grid;gap:8px;margin-top:12px}
 .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.b:disabled{opacity:.38;pointer-events:none}
 .stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.stages .b{padding:11px 4px;font-size:13px}
 .login{padding-top:40px}.login .who3{display:grid;gap:8px;margin:14px 0}
 .login .who3 button{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);font-weight:700;font-size:17px;text-align:left}
@@ -245,10 +246,12 @@ const cache = ls.get("cache2") || {};
 try { localStorage.removeItem("obz_pin"); } catch (e) {}
 let me = ls.get("me") || "", role = ls.get("role") || "", code = ls.get("code") || "", admin = null, seen = {}, skew = 0, loginMsg = "";
 let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, rems = cache.rems || [], tasks = cache.tasks || [], ver = "", online = false;
+const PLAN0 = {cities: {}, bonus: 0, wins: [], pay: {}};
+let plan = cache.plan || PLAN0;
 if (!code) { me = ""; leads = []; calls = []; deals = []; }
 let tab = ls.get("tab") || "call", src = "call", flt = "todo", scope = "me", igf = "due", per = "day", qtext = "";
 let pending = (ls.get("queue2") || []), lastSync = 0, skipped = [], curNote = "", pendCall = ls.get("call"), lastDone = ls.get("last");
-const persist = () => ls.set("cache2", {leads, calls, deals, goals, team, rems, tasks});
+const persist = () => ls.set("cache2", {leads, calls, deals, goals, team, rems, tasks, plan});
 const goal = n => +goals[n] || 40;
 const cityOf = n => (team.find(p => p.n === n) || {}).c || "";
 const isOn = n => Date.now() + skew - (+seen[n] || 0) < 30000;
@@ -342,7 +345,8 @@ function demoData() {
     {ts:n-4*h,by:"Ануар",id:"d2",name:"Демо-барбершоп",r:"noanswer"},
     {ts:n-3*h,by:"Асхат",id:"d4",name:"Демо-автомойка",r:"no",reason:"price"},
     {ts:n-26*h,by:"Асхат",id:"d4",name:"Демо-автомойка",r:"admin"}];
-  deals = [{id:"dd1",leadId:"d3",name:"Демо-кафе",niche:"Кафе",city:"Алматы",owner:"Рахат",stage:"prepay",sum:50000,paid:25000,terms:"50/50",next:"Собрать фото и меню"}];
+  deals = [{id:"dd1",leadId:"d3",name:"Демо-кафе",niche:"Кафе",city:"Алматы",owner:"Рахат",stage:"prepay",sum:50000,paid:25000,terms:"50/50",next:"Собрать фото и меню",site:"design",siteNote:"Ждём фото меню"}];
+  plan = {cities: {"Астана": 200, "Алматы": 250, "Караганда": 150}, bonus: 0, wins: [], pay: {}};
 }
 
 /* ---------- данные ---------- */
@@ -384,7 +388,7 @@ async function load() {
     leads = j.leads.map(normLead);
     calls = (j.calls || []).map(c => ({ts: +c[0], by: String(c[1]), id: String(c[2]), name: String(c[3]), r: String(c[4]), reason: String(c[5] || ""), note: String(c[6] || "")}));
     deals = (j.deals || []).map(normDeal);
-    goals = j.goals || {}; rems = j.rems || []; tasks = (j.tasks || []).map(normTask); ver = String(j.ver || "");
+    goals = j.goals || {}; plan = Object.assign({}, PLAN0, j.plan || {}); rems = j.rems || []; tasks = (j.tasks || []).map(normTask); ver = String(j.ver || "");
     applyPending(); persist(); lastSync = Date.now(); evCache = null;
   } catch (e) { online = false; if (!me) loginMsg = "Нет связи с таблицей. Проверь интернет и попробуй ещё раз."; /* офлайн: работаем с кэшем */ }
   finally { loading = false; tried = true; }
@@ -899,9 +903,122 @@ function dealsMain() {
   const sum = deals.reduce((a, d) => a + d.sum, 0), paid = deals.reduce((a, d) => a + Math.min(d.paid, d.sum || d.paid), 0);
   $("#main").innerHTML = `<div class="card" style="margin-top:14px"><div class="kpi"><div><b>${deals.length}</b><span>сделок</span></div><div><b>${esc(money(sum))}</b><span>сумма</span></div><div><b>${esc(money(paid))}</b><span>оплачено</span></div></div>
   ${sum ? `<div class="prog"><i style="width:${Math.min(100, Math.round(paid / sum * 100))}%"></i></div><div class="note">Ждём оплат: ${esc(money(sum - paid))}</div>` : ""}</div>
-  <button class="b wide" data-deal="new" style="margin-bottom:12px">+ Новая сделка</button>
+  <div class="grid2" style="margin-bottom:12px"><button class="b" data-deal="new">+ Новая сделка</button>${role === "admin" || DEMO ? `<button class="b" id="payCfg">Оплата и отзывы</button>` : `<button class="b" data-tab="guide">Гайд</button>`}</div>
   ${STAGES.map(([k, t]) => { const g = deals.filter(d => (d.stage || "agreed") === k); return g.length ? `<h2 class="chh">${esc(t)} · ${g.length}</h2>` + g.map(d => `<div class="card li" data-deal="${esc(d.id)}" role="button" tabindex="0"><div><h3>${esc(d.name)}</h3><div class="meta">${esc([d.niche, d.city, d.owner].filter(Boolean).join(" · "))}</div>${d.next ? `<div class="meta">→ ${esc(d.next)}</div>` : ""}</div><div class="side"><b>${esc(money(d.sum))}</b><div class="meta">оплачено ${esc(money(d.paid))}</div></div></div>`).join("") : ""; }).join("")}
   ${deals.length ? "" : `<div class="card empty">Сделок пока нет. Лид с «Договорились» переводится в сделку из его карточки.</div>`}`;
+}
+/* ---------- План по городам на неделю, рейтинг и бонус лучшему ----------
+ * Город звонка — город лида (если пусто — первый город звонящего). Цели и бонус задаёт админ, хранятся в Свойствах скрипта. */
+const ncity = s => String(s || "").trim().toLowerCase();
+const citySplit = c => String(c || "").split(/[+,;/]|\sи\s/).map(s => s.trim()).filter(Boolean);
+const OWNER = () => (team.find(p => p.role === "admin") || {}).n;
+const byYes = (a, b) => b.yes - a.yes || b.reached - a.reached || b.calls - a.calls;
+function cityWeek(ev) {
+  const G = plan.cities || {}, o = {}, byId = new Map(leads.map(l => [l.id, l]));
+  const put = c => { const k = ncity(c); if (k && !o[k]) o[k] = {c: String(c).trim(), goal: 0, ev: []}; return k; };
+  Object.keys(G).forEach(c => { const k = put(c); if (k) o[k].goal = +G[c] || 0; });
+  team.forEach(p => citySplit(p.c).forEach(put));
+  ev.forEach(c => { const l = byId.get(c.id), cc = l && String(l.city || "").trim() ? l.city : citySplit(cityOf(c.by))[0], k = cc ? put(cc) : ""; if (k) o[k].ev.push(c); });
+  return Object.values(o).map(x => ({c: x.c, goal: x.goal, ...score(x.ev)}))
+    .sort((a, b) => (b.goal ? b.calls / b.goal : -1) - (a.goal ? a.calls / a.goal : -1) || byYes(a, b));
+}
+function weekCard() {
+  const ev = events().filter(c => c.ts >= since("week")), rows = cityWeek(ev), own = OWNER();
+  const ppl = team.map(p => ({n: p.n, ...score(ev.filter(c => c.by === p.n))})).sort(byYes);
+  const lead = ppl.find(r => r.n !== own && r.calls), medal = ["🥇", "🥈", "🥉"];
+  const wins = (plan.wins || []).slice(-4).reverse();
+  return `<div class="card"><h2 class="sec">🏙 План по городам · неделя</h2>
+  ${rows.map((x, i) => `<div style="margin:10px 0 0"><div class="undo" style="padding:0"><span><b>${i + 1}. ${esc(x.c)}</b></span><span class="meta">${x.calls}${x.goal ? " из " + x.goal : ""} зв. · ${x.yes} дог.${x.reached ? " · " + x.conv + "%" : ""}</span></div>
+    ${x.goal ? `<div class="prog"><i style="width:${Math.min(100, Math.round(x.calls / x.goal * 100))}%"></i></div>` : `<div class="meta">цель не задана</div>`}</div>`).join("")}
+  <h3 class="sub">Звонящие недели</h3>
+  ${ppl.map((r, i) => `<div class="undo" style="padding:4px 0"><span>${r.calls ? medal[i] || "•" : "▫️"} ${esc(r.n)}${r.n === me ? " (ты)" : ""}</span><span class="meta">${r.calls} зв. · ${r.reached} дозв. · <b>${r.yes} дог.</b></span></div>`).join("")}
+  <div class="note">${+plan.bonus ? `🏆 Бонус лучшему за неделю: <b>${esc(money(plan.bonus))}</b>. ${lead ? "Сейчас впереди: <b>" + esc(lead.n) + "</b>." : ""}` : "🏆 Бонус лучшему за неделю: размер задаёт Ануар."} Лучший — по «договорились», при равенстве — по дозвонам. Итог — в воскресенье в 19:00 в боте.${own ? " Ануар в бонусе не участвует." : ""}</div>
+  ${wins.length ? `<h3 class="sub">Прошлые недели</h3>${wins.map(w => `<div class="undo" style="padding:3px 0"><span>с ${esc(dshow(w.w))} · ${esc(w.n)}</span><span class="meta">${+w.yes || 0} дог.${+w.sum ? " · " + esc(money(w.sum)) : ""}</span></div>`).join("")}` : ""}
+  ${role === "admin" || DEMO ? `<button class="b wide" id="planEdit" style="margin-top:10px">Изменить план и бонус</button>` : ""}</div>`;
+}
+function planSheet() {
+  const G = plan.cities || {}, gv = c => { const k = Object.keys(G).find(x => ncity(x) === ncity(c)); return k ? G[k] : ""; };
+  const cs = cityWeek([]).map(x => x.c);
+  openSheet(`<h3>План на неделю</h3><div class="note">Цель — звонков с итогом за неделю по городу. Пусто — без цели.</div>
+  ${cs.map((c, i) => `<label class="lb" for="pc${i}">${esc(c)}</label><input id="pc${i}" data-pcity="${esc(c)}" inputmode="numeric" value="${esc(gv(c))}" placeholder="например, 200">`).join("")}
+  <label class="lb" for="pcNew">Ещё город</label><div class="grid2"><input id="pcNew" placeholder="Город"><input id="pcNewV" inputmode="numeric" placeholder="звонков"></div>
+  <label class="lb" for="pBonus">Бонус лучшему за неделю, ₸</label><input id="pBonus" inputmode="numeric" value="${esc(+plan.bonus || "")}" placeholder="0 — без бонуса">
+  <div class="note">Лучшего бот объявит в воскресенье в 19:00. Ануар в бонусе не участвует.</div>
+  <button class="b ok wide" id="planSave">Сохранить</button><button class="skip" data-close>Отмена</button>`);
+}
+function planSave() {
+  const num = v => +String(v || "").replace(/[^\d]/g, "") || 0, cities = {};
+  document.querySelectorAll("[data-pcity]").forEach(i => { if (num(i.value)) cities[i.dataset.pcity] = num(i.value); });
+  const nc = $("#pcNew").value.trim(); if (nc && num($("#pcNewV").value)) cities[nc] = num($("#pcNewV").value);
+  const bonus = num($("#pBonus").value);
+  if (DEMO) { plan = {...plan, cities, bonus}; closeSheet(); render(); return toast("Демо: сохранено только у тебя"); }
+  adm({action: "plan", cities, bonus}, "План сохранён").then(j => j && closeSheet());
+}
+
+/* ---------- Оплата по ссылке Kaspi: ссылку и реквизиты вписывает Ануар. Приложение деньги не трогает — только текст, QR и отметка «оплачено». ---------- */
+const payParts = d => { const pre = Math.round(d.sum / 2); return {pre, rest: Math.max(0, d.sum - d.paid), preDone: pre > 0 && d.paid >= pre, allDone: d.sum > 0 && d.paid >= d.sum}; };
+function payBox(d) {
+  const x = payParts(d), P = plan.pay || {}, has = P.kaspi || P.note;
+  return `<h3 class="sub">Оплата</h3>
+  <div class="note" style="margin-top:0">Предоплата 50%: <b>${esc(money(x.pre))}</b>${x.preDone ? " ✓" + (d.prepayAt ? " " + esc(tshow(+d.prepayAt)) : "") : ""} · Осталось получить: <b>${esc(money(x.rest))}</b>${x.allDone ? " ✓ всё оплачено" + (d.paidAt ? " " + esc(tshow(+d.paidAt)) : "") : ""}</div>
+  ${has ? `<div class="grid2"><button class="b" data-paylink="${esc(d.id)}" data-part="pre" ${x.preDone ? "disabled" : ""}>Ссылка: предоплата</button><button class="b" data-paylink="${esc(d.id)}" data-part="rest" ${x.allDone || !x.rest ? "disabled" : ""}>Ссылка: остаток</button></div>`
+    : `<div class="note">Ссылку Kaspi Pay и реквизиты вписывает Ануар: «Оплата и отзывы» во вкладке «Сделки».</div>`}
+  <div class="grid2" style="margin-top:8px"><button class="b ok" data-paid="pre" ${x.preDone || !d.sum ? "disabled" : ""}>✓ Предоплата пришла</button><button class="b ok" data-paid="all" ${x.allDone || !d.sum ? "disabled" : ""}>✓ Оплачено всё</button></div>
+  <div class="note">Отметку ставь, только когда деньги реально пришли. Приложение платежи не проводит.</div>`;
+}
+function paySheet(id, part) {
+  const d = deals.find(x => x.id === id); if (!d) return;
+  const x = payParts(d), P = plan.pay || {}, sum = part === "pre" ? x.pre : x.rest;
+  const l = d.leadId && leads.find(y => y.id === d.leadId), ph = l && digits(l.phone);
+  const txt = (part === "pre" ? "Предоплата 50%" : "Оплата остатка") + " за сайт «" + d.name + "»: " + money(sum) + "." + (P.kaspi ? "\nОплатить через Kaspi: " + P.kaspi : "") + (P.note ? "\n" + P.note : "") + "\nПосле оплаты пришлите, пожалуйста, чек сюда. Спасибо!";
+  const qr = P.kaspi ? qrSvg(P.kaspi) : "";
+  openSheet(`<h3>${part === "pre" ? "Предоплата" : "Остаток"} · ${esc(money(sum))}</h3><div class="meta">${esc(d.name)}. Отправь клиенту; когда деньги придут — отметь «оплачено».</div>
+  <div class="pc">${qr ? `<div class="qr">${qr}</div><div class="meta">QR со ссылкой Kaspi Pay — клиент может навести камеру. Сумму он вводит сам: ${esc(money(sum))}.</div>` : ""}
+  <div class="note" style="white-space:pre-line;text-align:left;margin:0">${esc(txt)}</div>
+  <div class="grid2" style="width:100%"><button class="b" data-copy="${esc(txt)}">Скопировать текст</button>${ph ? `<a class="b ok" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">В WhatsApp</a>` : P.kaspi ? `<button class="b" data-copy="${esc(P.kaspi)}">Только ссылку</button>` : ""}</div></div>
+  <button class="b wide" data-deal="${esc(d.id)}">Назад к сделке</button><button class="skip" data-close>Закрыть</button>`);
+}
+function markPaid(id, kind) {
+  const d = deals.find(x => x.id === id); if (!d) return;
+  const x = payParts(d), all = kind === "all";
+  if (!confirm(all ? `Отметить, что «${d.name}» оплатил всё (${money(d.sum)})?` : `Отметить, что пришла предоплата ${money(x.pre)} от «${d.name}»?`)) return;
+  const dd = all ? {id, paid: d.sum, paidAt: Date.now(), stage: "paid"} : {id, paid: Math.max(d.paid, x.pre), prepayAt: Date.now(), ...(["agreed", ""].includes(d.stage || "") ? {stage: "prepay"} : {})};
+  if (all && !d.prepayAt) dd.prepayAt = Date.now();
+  saveDeal(dd); dealSheet(id);
+}
+function payCfgSheet() {
+  const P = plan.pay || {};
+  openSheet(`<h3>Оплата и отзывы</h3><div class="note">Видят все в команде: подставляется в сообщение клиенту. Приложение деньги не трогает.</div>
+  <label class="lb" for="pkK">Ссылка Kaspi Pay (https://…)</label><input id="pkK" inputmode="url" value="${esc(P.kaspi || "")}" placeholder="https://pay.kaspi.kz/…">
+  <label class="lb" for="pkN">Реквизиты текстом (необязательно)</label><textarea id="pkN" rows="2" placeholder="Например: Kaspi Gold, получатель Ануар А.">${esc(P.note || "")}</textarea>
+  <label class="lb" for="pkR">Ссылка для отзыва (2ГИС, Google, Instagram)</label><input id="pkR" inputmode="url" value="${esc(P.review || "")}" placeholder="https://…">
+  <div class="note">Через 7 дней после «Сдан» или «Оплачен» бот пришлёт ведущему сделки готовый текст просьбы об отзыве с этой ссылкой. Клиенту бот сам ничего не пишет.</div>
+  <button class="b ok wide" id="payCfgSave">Сохранить</button><button class="skip" data-close>Отмена</button>`);
+}
+
+/* ---------- Статус сайта для клиента: этап ставят в сделке, клиент видит по секретной ссылке ---------- */
+const SITE = [["brief", "Бриф"], ["design", "Дизайн"], ["edits", "Правки"], ["launch", "Запуск"]];
+let dealSite = "";
+function siteBox(d) {
+  const can = role === "admin" || d.owner === me;
+  return `<h3 class="sub">Статус сайта для клиента</h3>
+  <div class="stages sitest" style="grid-template-columns:repeat(4,minmax(0,1fr))">${SITE.map(([k, t]) => `<button class="b" data-site="${k}" aria-pressed="${dealSite === k}">${t}</button>`).join("")}</div>
+  <label class="lb" for="dSn">Заметка для клиента (её видит клиент)</label><input id="dSn" value="${esc(d.siteNote)}" placeholder="Например: ждём фото меню">
+  <label class="lb" for="dSu">Адрес готового сайта (клиент увидит на этапе «Запуск»)</label><input id="dSu" inputmode="url" value="${esc(d.siteUrl)}" placeholder="https://…">
+  ${can ? `<button class="b wide" data-track="${esc(d.id)}" style="margin-top:8px">${d.track ? "Ссылка на статус: скопировать / в WhatsApp" : "Создать ссылку на статус"}</button>` : `<div class="note">Ссылку на статус создаёт Ануар или тот, кто ведёт сделку.</div>`}
+  <div class="note">Этап и заметку сохрани кнопкой «Сохранить» внизу.</div>`;
+}
+async function trackLink(id) {
+  const d = deals.find(x => x.id === id); if (!d) return;
+  if (DEMO) return toast("В демо недоступно");
+  let t = d.track;
+  if (!t) { try { t = (await send({action: "trackLink", id})).t; d.track = t; persist(); } catch (e) { return toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи"); } }
+  const url = location.origin + "/sites/obzvon/status/?t=" + t, l = d.leadId && leads.find(x => x.id === d.leadId), ph = l && digits(l.phone);
+  const txt = "Здравствуйте! Здесь видно, на каком этапе ваш сайт «" + d.name + "»: " + url;
+  openSheet(`<h3>Статус для «${esc(d.name)}»</h3><div class="meta">Клиент видит только название, этап и заметку для клиента. Суммы и контакты не видны.</div>
+  <div class="pc"><div class="note" style="overflow-wrap:anywhere;margin:0">${esc(url)}</div>
+  <div class="grid2" style="width:100%"><button class="b" data-copy="${esc(url)}">Скопировать ссылку</button>${ph ? `<a class="b ok" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">В WhatsApp</a>` : `<button class="b" data-copy="${esc(txt)}">Скопировать с текстом</button>`}</div></div>
+  <button class="b wide" data-deal="${esc(d.id)}">Назад к сделке</button><button class="skip" data-close>Закрыть</button>`);
 }
 let dealStage = "agreed";
 /* бриф клиента: анкета по секретной ссылке, ответы падают в сделку */
@@ -929,7 +1046,7 @@ async function briefLink(id) {
 function dealSheet(id, fromLead) {
   const d = id === "new" ? (fromLead || {id: "", name: "", stage: "agreed", sum: 50000, paid: 0}) : deals.find(x => x.id === id);
   if (!d) return;
-  dealStage = d.stage || "agreed";
+  dealStage = d.stage || "agreed"; dealSite = d.site || "";
   const l = d.leadId && leads.find(x => x.id === d.leadId), ph = l && digits(l.phone);
   openSheet(`<h3>${d.id ? esc(d.name) : "Новая сделка"}</h3>${d.id ? `<div class="meta">${esc([d.niche, d.city, d.owner].filter(Boolean).join(" · "))}</div>` : ""}
   ${ph ? `<div class="btns"><a class="b call" href="tel:+${ph}" data-call="${esc(l.id)}">Позвонить</a><a class="b" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></div>` : ""}
@@ -939,7 +1056,7 @@ function dealSheet(id, fromLead) {
   <label class="lb" for="dT">Условия</label><textarea id="dT" rows="3">${esc(d.terms)}</textarea>
   <label class="lb" for="dX">Следующий шаг</label><input id="dX" value="${esc(d.next)}">
   <label class="lb" for="dO">Заметка</label><textarea id="dO" rows="2">${esc(d.note)}</textarea>
-  ${d.id ? briefBox(d) : ""}
+  ${d.id ? payBox(d) + siteBox(d) + briefBox(d) : ""}
   <button class="b ok wide" id="dealSave">Сохранить</button><button class="skip" data-close>Закрыть</button>`);
   $("#sheetIn").dataset.deal = d.id || "";
   $("#sheetIn").dataset.lead = d.leadId || "";
@@ -992,6 +1109,7 @@ function renderStats() {
   $("#main").innerHTML = `<div class="seg"><button data-per="day" aria-pressed="${per === "day"}">Сегодня</button><button data-per="week" aria-pressed="${per === "week"}">Неделя</button><button data-per="all" aria-pressed="${per === "all"}">Всё время</button></div>
   <div class="card"><h2 class="sec">Команда</h2><div class="kpi"><div><b>${tot.calls}</b><span>звонков</span></div><div><b>${tot.reached}</b><span>дозвонов</span></div><div><b>${tot.yes}</b><span>договорились</span></div></div>
   <div class="note">Конверсия из дозвона в «договорились»: ${tot.conv}%</div></div>
+  ${weekCard()}
   ${bonusCard()}
   ${myAch()}
   <div class="card"><h2 class="sec">Лидерборд</h2>
@@ -1150,6 +1268,7 @@ function renderAdmin() {
     <div class="grid2" style="margin-top:8px"><button class="b" id="gsOpen">Открыть поиск</button><button class="b ok" id="gsApi">Найти по API</button></div>
     <details style="margin-top:8px"><summary class="meta">Ключ 2GIS API ${ls.get("gisKey") ? "· сохранён" : "· не задан"}</summary>
       <input id="gsKey" type="password" autocomplete="off" placeholder="Ключ из dev.2gis.com" aria-label="Ключ 2GIS API" style="margin-top:8px"><button class="b wide" id="gsKeySave">Сохранить ключ на этом устройстве</button></details>
+    <div class="note">Автопоиск раз в неделю (пн 7:00): ${A.gis && A.gis.key ? `ключ есть${A.gis.last ? ", последний раз " + esc(tshow(A.gis.last.ts)) + " — " + (+A.gis.last.n || 0) + " в запас" : ", ещё не запускался"}. Запустить сейчас — /gis в боте.` : "<b>нет ключа</b> — Ануар вписывает его в Apps Script → Настройки проекта → Свойства скрипта → <b>GIS_KEY</b>."}</div>
     <div class="note">С ключом официального API находит бизнесы без сайта и вставляет их в «Загрузить список» ниже — проверь и нажми «Загрузить». Без ключа — «Открыть поиск», а нужных впиши строками ниже. Ключ хранится только в этом браузере.</div></div>
   <div class="card" id="a-up"><h2 class="sec">Загрузить список</h2>
     <label class="lb" for="upTx">По строке на лида: Название; Телефон; Ниша; Город; Зацепка</label>
@@ -1489,6 +1608,14 @@ document.addEventListener("click", e => {
   if (d.wa) { waSheet(d.wa, d.hint || (leads.find(x => x.id === d.wa) || {}).status); return; }
   if (d.touch) { if (d.igcopy && navigator.clipboard) navigator.clipboard.writeText(d.igcopy).then(() => toast("Текст скопирован — вставь в директ"), () => {}); touch(d.tid, d.touch, d.tt || ""); return; }
   if (d.igq) { igQuick(d.igq); return; }
+  if (d.site !== undefined && t.closest(".sitest")) { dealSite = d.site; document.querySelectorAll(".sitest [data-site]").forEach(b => b.setAttribute("aria-pressed", b.dataset.site === dealSite)); return; }
+  if (d.paylink) { paySheet(d.paylink, d.part); return; }
+  if (d.paid) { markPaid($("#sheetIn").dataset.deal, d.paid); return; }
+  if (d.track) { trackLink(d.track); return; }
+  if (t.id === "planEdit") { planSheet(); return; }
+  if (t.id === "planSave") { planSave(); return; }
+  if (t.id === "payCfg") { payCfgSheet(); return; }
+  if (t.id === "payCfgSave") { const v = k => $("#" + k).value.trim(); if ([v("pkK"), v("pkR")].some(u => u && !/^https:\/\/\S+$/.test(u))) return toast("Ссылки — только https://…"); if (DEMO) { plan = {...plan, pay: {kaspi: v("pkK"), note: v("pkN"), review: v("pkR")}}; closeSheet(); render(); return toast("Демо: сохранено только у тебя"); } adm({action: "payCfg", kaspi: v("pkK"), note: v("pkN"), review: v("pkR")}, "Сохранено").then(j => j && closeSheet()); return; }
   if (d.gniche) { guideNiche = d.gniche; const y = scrollY; renderGuide(); scrollTo(0, y); return; }
   if (d.rem) { remSheet(d.rem); return; }
   if (d.remat) { const v = d.remat === "x" ? new Date(($("#rmD").value || today()) + "T" + ($("#rmT").value || "10:00")).getTime() : +d.remat; setRem(sid, v, (($("#rmX") || {}).value || "").trim()); return; }
@@ -1709,6 +1836,7 @@ document.addEventListener("click", e => {
   if (t.id === "dealSave") {
     const s = $("#sheetIn"), id = s.dataset.deal, num = v => +String(v).replace(/[^\d]/g, "") || 0;
     const dd = {id: id || "deal" + Date.now(), stage: dealStage, sum: num($("#dS").value), paid: num($("#dP").value), terms: $("#dT").value.trim(), next: $("#dX").value.trim(), note: $("#dO").value.trim()};
+    if ($("#dSu")) { const u = $("#dSu").value.trim(); if (u && !/^https:\/\/\S+$/.test(u)) return toast("Ссылка на сайт должна начинаться с https://"); Object.assign(dd, {site: dealSite, siteUrl: u, siteNote: $("#dSn").value.trim()}); }
     if (!id) {
       Object.assign(dd, {leadId: s.dataset.lead || "", name: $("#dN").value.trim(), niche: $("#dNi").value.trim(), city: $("#dC").value.trim(), owner: (leads.find(x => x.id === s.dataset.lead) || {}).caller || me});
       if (!dd.name) return toast("Впиши название");
