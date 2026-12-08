@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /sites/obzvon/
+
+Sitemap: https://anuarstudio.vercel.app/sitemap.xml
