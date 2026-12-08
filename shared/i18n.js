@@ -1,9 +1,9 @@
 // Мини-i18n: RU / KZ / EN. Тексты — в словаре, разметка — data-i18n="ключ".
 const LANGS = ['ru', 'kz', 'en'];
 
-export function createI18n(dict) {
+export function createI18n(dict, def = 'ru') {
   const q = new URLSearchParams(location.search).get('lang');
-  let lang = q || localStorage.getItem('lang') || 'ru';
+  let lang = q || localStorage.getItem('lang') || def; // def — язык сайта по умолчанию, не сохраняется
   if (!LANGS.includes(lang)) lang = 'ru';
   const subs = [];
 

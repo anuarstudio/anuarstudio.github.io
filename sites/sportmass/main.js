@@ -321,9 +321,7 @@ const dict = {
   },
 };
 
-const i18n = createI18n(dict);
-const q = new URLSearchParams(location.search);
-if (!q.get('lang') && !localStorage.getItem('lang')) i18n.set('kz'); // их аудитория пишет по-казахски
+const i18n = createI18n(dict, 'kz'); // их аудитория пишет по-казахски; выбор не навязываем другим сайтам
 protoBanner(i18n, 'Sportmass');
 const t = i18n.t;
 const L = () => (i18n.lang === 'kz' ? 5 : 4);

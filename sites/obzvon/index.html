@@ -61,7 +61,7 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .hook{background:var(--soft);border:1px solid rgba(123,108,246,.25);border-radius:14px;padding:10px 12px;margin:12px 0;font-size:15px}
 .hook b{display:block;font-size:12px;color:var(--hot2);margin-bottom:2px}
 .phone{font-size:28px;font-weight:800;white-space:nowrap;margin:6px 0 2px;letter-spacing:-.01em}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 0;min-width:0;padding-left:4px;padding-right:4px;font-size:14px}.btns>.b.call{flex:1 1 100%}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btns>.b{flex:1 1 auto;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px;font-size:14px}.btns>.b.call{flex:1 1 100%}
 .bonus{position:relative;overflow:hidden;border-color:rgba(255,209,102,.35);background:linear-gradient(140deg,rgba(255,209,102,.16),rgba(255,255,255,.04) 55%,rgba(139,108,255,.12))}
 .bonus .big{font-size:34px;font-weight:800;color:var(--gold);letter-spacing:-.02em;line-height:1.1}
 .bonus .prog i{background:linear-gradient(90deg,#ffd166,#ff9f43)}
@@ -1556,17 +1556,26 @@ const remAt = (dayStr, hm) => new Date(dayStr + "T" + (hm || "10:00")).getTime()
 function waTexts(l) {
   const intro = me === "Ануар" ? "Это Ануар, делаю сайты для бизнеса" : "Это " + me + " из команды Ануара, мы делаем сайты для бизнеса";
   const n = "«" + (l.name || "вашего бизнеса") + "»";
+  const ex = {salon: "arai-start", food: "komir-grill", dental: "ulybka-business", auto: "blesk-start", fitness: "sila-pro", shop: "aru-skin"}[nicheOf(l)] || "arai-start";
+  const where = l.source === "instagram" ? "Смотрел ваш профиль" : "Нашёл " + n + " в 2ГИС";
+  const q = [(l.niche || "").toLowerCase(), l.city || ""].filter(Boolean).join(" ") || "ваши услуги";
+  const who = me === "Ануар" ? "Я Ануар, делаю сайты для бизнеса" : "Я " + me + " из команды Ануара, мы делаем сайты для бизнеса";
+  /* первое касание по уроку: про них → потеря → пример → нагрузка на нас → цена в конце → вопрос без «нет». Факт про них дописать в WhatsApp перед отправкой */
   return [
+    ["first", "Первое касание", `Здравствуйте! ${where}. Но кто ищет «${q}» в Google, вас там не находит и уходит к тем, у кого есть сайт.
+${who}. Вот как это выглядит: anuarstudio.vercel.app/sites/${ex}/ — для ${n} сделаем так же с вашими фото и ценами, от вас только они.
+От 50 000 ₸, половина после запуска. И уже вижу, что у вас стоит поставить первым — рассказать?`],
     ["noanswer", "Не дозвонился", `Здравствуйте! ${intro}. Не получилось до вас дозвониться насчёт сайта для ${n}. Когда вам удобно коротко поговорить?`],
     ["think", "Примеры и цена", `Здравствуйте! ${intro}, сегодня говорили по телефону про сайт для ${n}. Наши работы: anuarstudio.vercel.app\nСайт-визитка — 50 000 ₸: половина до старта, вторая — когда сайт готов и вам нравится. Если будут вопросы, пишите сюда.`],
     ["later", "Перезвон", `Здравствуйте! ${intro}. Договаривались созвониться насчёт сайта для ${n}. Когда вам удобно?`],
     ["admin", "Найти владельца", `Здравствуйте! ${intro}. Подскажите, пожалуйста, как связаться с владельцем ${n} по поводу сайта?`]];
 }
 function waSheet(id, hint) {
+  if (!hint || hint === "new") hint = "first";
   const l = leads.find(x => x.id === id); if (!l) return;
   const d = digits(l.phone); if (!d) return toast("У лида нет телефона");
   const list = waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint));
-  openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp.</div>
+  openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp. Перед отправкой допиши 1 факт про них (цены, фото, отзыв) — так не похоже на рассылку.</div>
   <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
   <a class="b" href="https://wa.me/${esc(d)}" target="_blank" rel="noopener">Открыть чат без текста</a></div><button class="skip" data-close>Закрыть</button>`, id);
 }
