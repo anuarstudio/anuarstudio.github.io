@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Денталь Салон — стоматология в Павлодаре · прототип</title>
+    <meta name="description" content="Прототип сайта для «Денталь Салон» (Павлодар): запись в WhatsApp в одно нажатие, имплантация, детское отделение, врачи, отзывы 2ГИС." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Денталь Салон — детская и взрослая стоматология, Павлодар" />
+    <meta property="og:description" content="Имплантация у главврача со стажем 30 лет, детское отделение, рассрочка до 24 месяцев. 4,9 в 2ГИС." />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/dental-pvl/family.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a2a6b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Unbounded:wght@600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="tooth" viewBox="0 0 32 32"><path fill="currentColor" d="M10.2 3.5c2.4 0 3.6 1.2 5.8 1.2s3.4-1.2 5.8-1.2c4 0 6.7 3.1 6.7 7.6 0 3.3-1.4 5.6-2.4 8.3-1 2.8-1.2 6.4-2.3 8.6-.6 1.2-1.5 1.8-2.4 1.5-1.2-.4-1.4-2-1.8-4.2-.5-2.7-1.1-4.8-3.6-4.8s-3.1 2.1-3.6 4.8c-.4 2.2-.6 3.8-1.8 4.2-.9.3-1.8-.3-2.4-1.5-1.1-2.2-1.3-5.8-2.3-8.6-1-2.7-2.4-5-2.4-8.3 0-4.5 2.7-7.6 6.7-7.6Z"/></symbol>
+      <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6Z"/></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></symbol>
+    </svg>
+
+    <header class="nav">
+      <a class="logo" href="#top"><svg class="mk"><use href="#tooth" /></svg><span>Денталь Салон<small data-i18n="logo"></small></span></a>
+      <nav class="links">
+        <a href="#services" data-i18n="nav.services"></a>
+        <a href="#implant" data-i18n="nav.implant"></a>
+        <a href="#kids" data-i18n="nav.kids"></a>
+        <a href="#team" data-i18n="nav.team"></a>
+        <a href="#reviews" data-i18n="nav.reviews"></a>
+        <a href="#where" data-i18n="nav.where"></a>
+      </nav>
+      <div class="nav-r">
+        <div class="lang" id="lang"></div>
+        <a class="btn btn-wa nav-wa" data-wa="adult" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="nav.book"></span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-in">
+          <a class="rate" href="https://2gis.kz/pavlodar/firm/70000001020159938/tab/reviews" target="_blank" rel="noopener">
+            <b>4,9</b><span class="stars"><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg></span><span data-i18n="hero.rate"></span>
+          </a>
+          <h1 data-i18n-html="hero.t"></h1>
+          <p class="lead" data-i18n-html="hero.p"></p>
+          <div class="who">
+            <a class="who-btn" data-wa="adult" target="_blank" rel="noopener">
+              <svg><use href="#wa" /></svg><span><b data-i18n="hero.adult"></b><small data-i18n="hero.adultS"></small></span>
+            </a>
+            <a class="who-btn kid" data-wa="kids" target="_blank" rel="noopener">
+              <svg><use href="#wa" /></svg><span><b data-i18n="hero.kids"></b><small data-i18n="hero.kidsS"></small></span>
+            </a>
+          </div>
+          <p class="hours" id="hours"></p>
+        </div>
+        <figure class="hero-ph">
+          <img src="../../media/dental-pvl/family.webp" alt="" fetchpriority="high" width="1186" height="666" />
+          <figcaption class="doc-chip">
+            <img src="../../media/dental-pvl/sharipov.webp" alt="" />
+            <span><b data-i18n="hero.chipT"></b><small data-i18n="hero.chipS"></small></span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="facts">
+        <ul class="wrap facts-in" id="facts"></ul>
+      </section>
+
+      <section class="sec" id="services">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="over" data-i18n="svc.k"></p>
+              <h2 data-i18n-html="svc.t"></h2>
+            </div>
+            <div class="tabs" id="svcTabs"></div>
+          </div>
+          <p class="price-note" data-i18n-html="svc.note"></p>
+          <div class="svc" id="svcList"></div>
+        </div>
+      </section>
+
+      <section class="sec navy" id="implant">
+        <div class="wrap imp">
+          <div class="imp-ph rv">
+            <img src="../../media/dental-pvl/implant.webp" alt="" loading="lazy" width="1186" height="666" />
+            <div class="imp-doc">
+              <img src="../../media/dental-pvl/sharipov.webp" alt="" loading="lazy" />
+              <div><b data-i18n="imp.docN"></b><span data-i18n="imp.docS"></span></div>
+            </div>
+          </div>
+          <div class="imp-tx">
+            <p class="over" data-i18n="imp.k"></p>
+            <h2 data-i18n-html="imp.t"></h2>
+            <p class="lead" data-i18n="imp.p"></p>
+            <ol class="steps" id="impSteps"></ol>
+            <div class="plan-box">
+              <p data-i18n="imp.payT"></p>
+              <div class="terms" id="terms"></div>
+              <p class="muted small" data-i18n="imp.payN"></p>
+            </div>
+            <a class="btn btn-wa btn-big" id="impBook" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="imp.cta"></span></a>
+            <blockquote class="quote" id="impQuote"></blockquote>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec kids-sec" id="kids">
+        <div class="wrap kids">
+          <div class="kids-tx">
+            <p class="over" data-i18n="kids.k"></p>
+            <h2 data-i18n-html="kids.t"></h2>
+            <p class="lead" data-i18n="kids.p"></p>
+            <ul class="kid-list" id="kidList"></ul>
+            <a class="btn btn-wa btn-big" data-wa="kids" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="kids.cta"></span></a>
+          </div>
+          <div class="kids-side">
+            <figure class="kids-doc rv">
+              <img src="../../media/dental-pvl/temirzhanova.webp" alt="" loading="lazy" />
+              <figcaption><b data-i18n="kids.docN"></b><span data-i18n="kids.docS"></span></figcaption>
+            </figure>
+            <div class="bubbles" id="kidRev"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec ice" id="team">
+        <div class="wrap">
+          <div class="head">
+            <div>
+              <p class="over" data-i18n="team.k"></p>
+              <h2 data-i18n-html="team.t"></h2>
+            </div>
+            <div class="tabs" id="teamTabs"></div>
+          </div>
+          <div class="team" id="teamList"></div>
+          <p class="also" id="also"></p>
+        </div>
+      </section>
+
+      <section class="sec" id="reviews">
+        <div class="wrap">
+          <div class="rv-head">
+            <div class="big-rate">
+              <b>4,9</b>
+              <span class="stars"><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg></span>
+              <small data-i18n="rev.n"></small>
+            </div>
+            <div>
+              <p class="over" data-i18n="rev.k"></p>
+              <h2 data-i18n-html="rev.t"></h2>
+              <a class="btn btn-line" href="https://2gis.kz/pavlodar/firm/70000001020159938/tab/reviews" target="_blank" rel="noopener" data-i18n="rev.all"></a>
+            </div>
+          </div>
+          <div class="reviews" id="revList"></div>
+        </div>
+      </section>
+
+      <section class="sec ice" id="faq">
+        <div class="wrap two">
+          <div>
+            <p class="over" data-i18n="faq.k"></p>
+            <h2 data-i18n-html="faq.t"></h2>
+          </div>
+          <div class="faq" id="faqList"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="where">
+        <div class="wrap where">
+          <div class="where-tx">
+            <p class="over" data-i18n="where.k"></p>
+            <h2 data-i18n-html="where.t"></h2>
+            <ul class="contacts" id="contacts"></ul>
+            <div class="ctas">
+              <a class="btn btn-wa" data-wa="adult" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="where.adult"></span></a>
+              <a class="btn btn-wa kid" data-wa="kids" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="where.kids"></span></a>
+              <a class="btn btn-line" href="https://2gis.kz/pavlodar/firm/70000001020159938" target="_blank" rel="noopener" data-i18n="where.route"></a>
+            </div>
+          </div>
+          <div class="map" id="map"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p class="logo"><svg class="mk"><use href="#tooth" /></svg><span>Денталь Салон<small data-i18n="logo"></small></span></p>
+      <p class="muted" data-i18n="foot"></p>
+    </footer>
+
+    <div class="dock" id="dock">
+      <a class="btn btn-wa" data-wa="adult" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="dock.adult"></span></a>
+      <a class="btn btn-wa kid" data-wa="kids" target="_blank" rel="noopener"><svg><use href="#wa" /></svg><span data-i18n="dock.kids"></span></a>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
