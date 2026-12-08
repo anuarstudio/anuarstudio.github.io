@@ -189,6 +189,7 @@ input.code{letter-spacing:.35em;font-size:28px;font-weight:800;text-align:center
 .steps a{color:var(--hot2)}
 .mem{padding:12px 0;border-top:1px solid var(--line)}.mem:first-of-type{border-top:0}
 .mem .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.citybtn{all:unset;cursor:pointer;font-size:13px;color:var(--hot2);border:1px dashed rgba(184,193,255,.4);border-radius:999px;padding:2px 9px;margin-left:4px;white-space:nowrap}.citybtn:focus-visible{outline:2px solid var(--hot2)}
 .mact{margin-top:6px}.mact>summary{cursor:pointer;list-style:none;display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px}.mact>summary::-webkit-details-marker{display:none}.mact[open]>summary{color:var(--hot2)}
 .live-t{display:grid;grid-template-columns:minmax(0,1fr) 58px 52px 46px;gap:6px;font-size:14px;padding:9px 0;border-top:1px solid var(--line);align-items:center;text-align:right}.live-t>:first-child{text-align:left}.live-t.h{border-top:0;font-size:11px;color:var(--mut);padding-top:0}
 .undo{display:flex;justify-content:space-between;gap:8px;align-items:center}
@@ -1109,7 +1110,7 @@ function renderAdmin() {
   }).join("");
   const reqs = (A.reqs || []).map(r => `<div class="mem"><b>${esc(r.who)}</b><div class="meta">хочет быть: <b>${esc(r.n)}</b> · ${esc(ago(r.ts))}</div>
     <div class="acts"><button class="b ok mini" data-appr="${esc(r.id)}" data-ok="1">Одобрить</button><button class="b mini danger" data-appr="${esc(r.id)}" data-ok="0">Отклонить</button></div></div>`).join("");
-  const mem = A.team.map(m => `<div class="mem"><div class="hrow"><div><b>${esc(m.n)}</b> <span class="meta">${esc(m.c || "город не задан")}${m.role === "admin" ? " · админ" : ""}</span>
+  const mem = A.team.map(m => `<div class="mem"><div class="hrow"><div><b>${esc(m.n)}</b> <button class="citybtn" data-mem="city" data-n="${esc(m.n)}" aria-label="Сменить город ${esc(m.n)}">📍 ${esc(m.c || "задать город")} ✎</button>${m.role === "admin" ? " <span class=meta>· админ</span>" : ""}
     <div class="meta">${m.tg ? "✈️ " + esc(m.tgName) : `<span class="late">Telegram не привязан — пусть напишет боту /start</span>`}</div></div>
     <button class="b mini" data-mem="show" data-n="${esc(m.n)}">Код: <span data-codeof="${esc(m.n)}" data-code="${esc(m.code)}">•••• ${esc(String(m.code).slice(-2))}</span></button></div>
     <details class="mact" data-mact="${esc(m.n)}" ${mOpen.has(m.n) ? "open" : ""}><summary class="meta">Действия</summary><div class="acts"><button class="b mini" data-mem="code" data-n="${esc(m.n)}">Новый код</button><button class="b mini" data-mem="city" data-n="${esc(m.n)}">Город</button>${m.tg ? `<button class="b mini" data-mem="unbind" data-n="${esc(m.n)}">Отвязать Telegram</button>` : ""}${m.role === "admin" ? "" : `<button class="b mini danger" data-mem="del" data-n="${esc(m.n)}">Убрать</button>`}</div></details></div>`).join("");
