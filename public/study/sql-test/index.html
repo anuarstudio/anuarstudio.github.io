@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Деректер қоры: №1–5 зертханалық жұмыстар бойынша тест — Ахметов Ануар, 11-ПО-26</title>
+<style>
+:root{
+  --bg:#eef0f3;--panel:#fff;--line:#d5d9e0;--line2:#e8ebef;--ink:#1b1f24;--mute:#5d6673;
+  --acc:#0e639c;--acc2:#e7f1fa;--ok:#1f7a3a;--okbg:#e6f4ea;--bad:#b3261e;--badbg:#fbe9e7;
+  --kw:#0000ff;--str:#a31515;--num:#098658;--fn:#795e26;--cm:#008000;
+  --mono:Consolas,"Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+/* title bar */
+.title{display:flex;align-items:center;gap:12px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.title svg{flex:none}
+.title h1{font-size:15px;margin:0;font-weight:600;line-height:1.3}
+.title h1 small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.who{margin-left:auto;text-align:right;font-size:13px;line-height:1.35}
+.who b{display:block;font-size:14px}
+.who span{color:var(--mute)}
+/* toolbar */
+.bar{display:flex;align-items:center;gap:14px;padding:6px 16px;background:#f7f8fa;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute);flex-wrap:wrap}
+.crumb{font-family:var(--mono);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.crumb b{color:var(--ink);font-weight:400}
+.prog{flex:none;display:flex;align-items:center;gap:10px}
+.track{width:140px;height:6px;background:var(--line2);border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.pill{font-variant-numeric:tabular-nums;color:var(--ink)}
+/* layout */
+.app{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
+.explorer{background:#fff;border-right:1px solid var(--line);padding:10px 0;font-size:13.5px}
+.explorer h2{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:0 14px 8px}
+.node{display:flex;align-items:center;gap:7px;padding:4px 14px;color:var(--ink);white-space:nowrap}
+.node.root{font-weight:600}
+.labs{list-style:none;margin:0;padding:0}
+.labs button{width:100%;display:grid;grid-template-columns:16px 1fr auto;align-items:center;gap:7px;padding:6px 14px 6px 30px;border:0;background:none;text-align:left;font-size:13.5px}
+.labs button:hover{background:#f2f6fb}
+.labs button.on{background:var(--acc2);box-shadow:inset 3px 0 0 var(--acc)}
+.labs button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.labs em{font-style:normal;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.labs button.full em{color:var(--ok)}
+.ico{width:16px;height:16px;flex:none}
+/* editor */
+.main{display:flex;flex-direction:column;min-width:0;padding:14px 18px 18px;gap:12px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:-2px 0 0}
+.tab{font-family:var(--mono);font-size:12.5px;padding:6px 12px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0;position:relative;top:1px;color:var(--ink)}
+.tab.dim{background:transparent;color:var(--mute);border-color:transparent}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.q{padding:18px 20px 6px}
+.cm{font-family:var(--mono);font-size:12.5px;color:var(--cm);margin:0 0 6px}
+.q h3{font-size:18px;line-height:1.4;margin:0 0 14px;font-weight:600}
+pre.sql{margin:0 0 14px;padding:10px 0;background:#fbfbfc;border:1px solid var(--line2);border-radius:4px;font:13.5px/1.55 var(--mono);overflow-x:auto;counter-reset:ln}
+pre.sql div{padding:0 14px 0 0;white-space:pre}
+pre.sql div::before{counter-increment:ln;content:counter(ln);display:inline-block;width:34px;padding-right:12px;text-align:right;color:#2b91af;opacity:.7;user-select:none}
+.k{color:var(--kw)}.s{color:var(--str)}.n{color:var(--num)}.f{color:var(--fn)}
+/* results grid */
+.grid-h{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;color:var(--mute);padding:6px 20px;border-top:1px solid var(--line2);background:#f7f8fa}
+.opts{list-style:none;margin:0;padding:0}
+.opt{display:grid;grid-template-columns:44px 1fr 26px;align-items:center;width:100%;border:0;border-top:1px solid var(--line2);background:#fff;text-align:left;padding:0;min-height:48px}
+.opt:hover:not(:disabled){background:#f2f6fb}
+.opt:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.opt .no{align-self:stretch;display:flex;align-items:center;justify-content:center;background:#f7f8fa;border-right:1px solid var(--line2);font-family:var(--mono);font-size:13px;color:var(--mute)}
+.opt .tx{padding:10px 14px;line-height:1.45}
+.opt .tx code,.msg code,.rev code{font-family:var(--mono);font-size:.92em;background:#f1f3f6;padding:1px 4px;border-radius:3px}
+.opt .mk{font-weight:700;text-align:center}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--okbg)}.opt.right .no{background:#cfe9d6;color:var(--ok)}.opt.right .mk{color:var(--ok)}
+.opt.wrong{background:var(--badbg)}.opt.wrong .no{background:#f6d4cf;color:var(--bad)}.opt.wrong .mk{color:var(--bad)}
+.opt.fade{opacity:.55}
+/* messages */
+.msgs .grid-h{border-top:0}
+.msg{padding:12px 20px 14px;font-size:14.5px;min-height:52px;color:var(--mute)}
+.msg b.ok{color:var(--ok)}.msg b.bad{color:var(--bad)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:4px;padding:10px 18px;font-weight:600}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.sec{background:#fff;color:var(--acc)}
+.hint{font-size:12.5px;color:var(--mute)}
+kbd{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:3px;padding:0 5px;background:#fff}
+/* status bar */
+.status{display:flex;gap:18px;align-items:center;padding:5px 16px;background:var(--acc);color:#fff;font-size:12.5px}
+.status.ok{background:var(--ok)}.status.bad{background:var(--bad)}
+.status span:last-child{margin-left:auto;opacity:.9}
+/* start + result */
+.intro{padding:22px 22px 20px}
+.intro h2{font-size:22px;margin:0 0 6px;line-height:1.3}
+.intro p{margin:0 0 14px;color:var(--mute)}
+table.t{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 16px}
+.t th,.t td{border:1px solid var(--line2);padding:7px 10px;text-align:left}
+.t th{background:#f7f8fa;font-weight:600;font-size:12.5px;color:var(--mute)}
+.t td.c{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t td.idx{width:44px;text-align:center;font-family:var(--mono);color:var(--mute);background:#fbfbfc}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.big b{font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.big span{color:var(--mute)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.rev{margin:16px 0 0;padding:0;list-style:none}
+.rev li{border:1px solid var(--line2);border-left:3px solid var(--bad);border-radius:4px;padding:10px 12px;margin:0 0 8px;font-size:14px}
+.rev li div{color:var(--mute);font-size:13px;margin-top:3px}
+.rev li div.y{color:var(--ok)}
+[hidden]{display:none!important}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr}
+  .explorer{border-right:0;border-bottom:1px solid var(--line);padding:8px 0 6px;overflow-x:auto}
+  .explorer h2,.explorer .node{display:none}
+  .labs{display:flex;gap:6px;padding:0 12px}
+  .labs button{grid-template-columns:auto auto;padding:6px 10px;border:1px solid var(--line);border-radius:16px;white-space:nowrap;width:auto}
+  .labs button .ico,.labs button span{display:none}
+  .labs button::before{content:attr(data-short);font-weight:600}
+  .labs button.on{box-shadow:none;border-color:var(--acc)}
+  .main{padding:10px 10px 14px}
+  .q{padding:14px 14px 4px}.q h3{font-size:16.5px}
+  .grid-h,.msg{padding-left:14px;padding-right:14px}
+  .track{width:70px}
+  .title{padding:8px 12px}.bar{padding:6px 12px}
+  .who{font-size:12px}.who b{font-size:13px}
+  .crumb{display:none}.prog{width:100%;justify-content:space-between}
+  .tab.dim{display:none}
+  .opt{grid-template-columns:36px 1fr 22px}
+  .foot .hint{display:none}
+  .btn{flex:1}
+  .intro{padding:16px 14px}
+  .status span:nth-child(2){display:none}
+}
+@media print{
+  .bar,.explorer,.status,.row,.tabs{display:none!important}
+  .app{display:block}.card{border:0}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header class="title">
+  <svg class="ico" style="width:30px;height:30px" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="7" rx="11" ry="4" fill="#0e639c"/><path d="M5 7v18c0 2.2 4.9 4 11 4s11-1.8 11-4V7c0 2.2-4.9 4-11 4S5 9.2 5 7z" fill="#1777bd"/><path d="M5 13c0 2.2 4.9 4 11 4s11-1.8 11-4M5 19c0 2.2 4.9 4 11 4s11-1.8 11-4" fill="none" stroke="#e7f1fa" stroke-width="1.4"/></svg>
+  <h1>Деректер қоры: тест<small>№1–5 зертханалық жұмыстар · MS SQL Server</small></h1>
+  <div class="who"><b>Ахметов Ануар</b><span>Тобы: 11-ПО-26</span></div>
+</header>
+<div class="bar">
+  <div class="crumb">localhost › <b>Учебная</b> › Тест › <b id="crumbFile">Кіріспе.sql</b></div>
+  <div class="prog"><span class="pill" id="pos">0 / 0</span><div class="track"><i id="fill"></i></div><span class="pill" id="score">Дұрыс: 0</span></div>
+</div>
+<div class="app">
+  <aside class="explorer">
+    <h2>Объектілер шолғышы</h2>
+    <div class="node root"><svg class="ico" viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2" fill="#1777bd"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9c0 1.1-2.5 2-5.5 2s-5.5-.9-5.5-2z" fill="#0e639c"/></svg>Учебная</div>
+    <div class="node" style="padding-left:22px"><svg class="ico" viewBox="0 0 16 16"><path d="M1.5 3.5h5l1.5 1.5h6.5v8.5h-13z" fill="#dcb67a"/></svg>Зертханалық жұмыстар</div>
+    <ul class="labs" id="labs"></ul>
+  </aside>
+  <main class="main">
+    <div class="tabs"><div class="tab" id="tabName">Кіріспе.sql</div><div class="tab dim">Нәтижелер</div></div>
+
+    <section class="card" id="startView">
+      <div class="intro">
+        <p class="cm" style="color:var(--cm)">-- Мамедли Р.Э. «Базы данных: лабораторный практикум», №1–5 жұмыстар</p>
+        <h2>Деректер қоры бойынша тест</h2>
+        <p>Әр сұрақта бір дұрыс жауап бар. Жауапты таңдағаннан кейін дұрыс-бұрысы және қысқа түсіндірме бірден шығады. Соңында нәтиже зертханалар бойынша көрсетіледі.</p>
+        <table class="t" id="planTbl"><thead><tr><th>№</th><th>Зертханалық жұмыс</th><th class="c">Сұрақ</th></tr></thead><tbody></tbody></table>
+        <div class="row"><button class="btn" id="startBtn">Тестті бастау</button><button class="btn sec" id="resumeBtn" hidden>Жалғастыру</button></div>
+      </div>
+    </section>
+
+    <section class="card" id="qView" hidden>
+      <div class="q">
+        <p class="cm" id="qLab"></p>
+        <h3 id="qText"></h3>
+        <pre class="sql" id="qCode" hidden></pre>
+      </div>
+      <div class="grid-h"><span>Жауап нұсқалары</span><span class="hint"><kbd>1</kbd>–<kbd>4</kbd> таңдау · <kbd>Enter</kbd> келесі</span></div>
+      <ul class="opts" id="opts"></ul>
+    </section>
+
+    <section class="card msgs" id="msgView" hidden>
+      <div class="grid-h"><span>Хабарламалар</span></div>
+      <div class="msg" id="msg">Жауапты таңдаңыз.</div>
+      <div class="grid-h foot" style="border-top:1px solid var(--line2);background:#fff;padding-top:10px;padding-bottom:10px">
+        <button class="btn sec" id="prevBtn">← Алдыңғы</button>
+        <button class="btn" id="nextBtn" disabled>Келесі сұрақ →</button>
+      </div>
+    </section>
+
+    <section class="card" id="resView" hidden>
+      <div class="intro">
+        <p class="cm" style="color:var(--cm)" id="resDate"></p>
+        <h2>Нәтиже</h2>
+        <p>Ахметов Ануар · 11-ПО-26</p>
+        <div class="big"><b id="resPct">0%</b><span id="resCnt"></span></div>
+        <table class="t"><thead><tr><th>№</th><th>Зертханалық жұмыс</th><th class="c">Дұрыс</th><th class="c">%</th></tr></thead><tbody id="resTbl"></tbody></table>
+        <div class="row"><button class="btn sec" id="revBtn">Қателерді көру</button><button class="btn sec" id="printBtn">Басып шығару</button><button class="btn" id="againBtn">Қайта тапсыру</button></div>
+        <ul class="rev" id="rev" hidden></ul>
+      </div>
+    </section>
+  </main>
+</div>
+<footer class="status" id="status"><span id="stText">Дайын</span><span>localhost · Учебная</span><span id="stTime"></span></footer>
+
+<script>
+const LABS = [
+  "MS SQL Server-мен танысу",
+  "SELECT командасы",
+  "Деректерді сүзгілеу",
+  "Деректер типтері және кірістірілген функциялар",
+  "Агрегаттық функциялар"
+];
+/* a[0] — дұрыс жауап; көрсеткенде нұсқалар араласады */
+const Q = [
+/* №1 */
+{l:1,q:"Деректер қоры (ДҚ) дегеніміз не?",a:["Ұйымның ақпараттық қажеттіліктерін қанағаттандыруға арналған, ортақ пайдаланылатын, логикалық байланысқан деректер жиынтығы (және олардың сипаттамасы)","Компьютердің қатты дискісіндегі кез келген файлдар жиынтығы","SQL сұраныстарын жазуға арналған мәтіндік редактор","Тек бір пайдаланушыға арналған электрондық кесте"],e:"Практикумдағы анықтама: ДҚ — ортақ пайдаланылатын, логикалық байланысқан деректер жиынтығы және олардың сипаттамасы."},
+{l:1,q:"ДҚБЖ (деректер қорын басқару жүйесі) — бұл…",a:["Пайдаланушыларға ДҚ-ны анықтауға, құруға, қолдауға және оған бақыланатын қол жеткізуге мүмкіндік беретін бағдарламалық қамтамасыз ету","Деректер сақталатын бір кесте","SQL тілінің стандарты","Серверге арналған операциялық жүйе"],e:"ДҚБЖ (СУБД, DBMS) — деректер қорын құру, жүргізу және оған қол жеткізуді басқаруға арналған бағдарлама. MS SQL Server — осындай ДҚБЖ."},
+{l:1,q:"MS SQL Server деректерді ұйымдастыру үшін қандай модельді пайдаланады?",a:["Реляциялық модельді","Иерархиялық модельді","Желілік модельді","Құжаттық (NoSQL) модельді"],e:"Реляциялық модельді 1970 жылы Эдгар Кодд жасаған: деректер жолдар мен бағандардан тұратын кестелерде сақталады. Жол — жеке объект, баған — оның атрибуты."},
+{l:1,q:"MS SQL Server-де SQL тілінің қандай процедуралық нұсқасы қолданылады?",a:["Transact-SQL (T-SQL)","PL/SQL","PL/pgSQL","PSQL"],e:"PL/SQL — Oracle, PL/pgSQL — PostgreSQL, PSQL — InterBase және Firebird. MS SQL Server-де — Transact-SQL."},
+{l:1,q:"Деректерді таңдау, қосу, жаңарту және жою командалары SQL-дің қай ішкі жиынына жатады?",a:["DML","DDL","DCL","XML"],e:"DML (Data Manipulation Language) — деректерді басқару тілі. DDL — ДҚ, кесте, индекс сияқты объектілерді құру. DCL — қол жеткізу құқықтарын басқару."},
+{l:1,q:"Деректерге қол жеткізу құқықтарын басқаратын командалар қай ішкі жиынға жатады?",a:["DCL","DDL","DML","T-SQL"],e:"DCL (Data Control Language) — деректерге қол жеткізуді басқару тілі."},
+{l:1,q:"Windows аутентификациясы режимінің ерекшелігі қандай?",a:["Тек Windows логиндері қолданылады: Windows желісіне кірген пайдаланушы құпиясөзді қайта енгізбейді","Әр қосылған сайын SQL Server логині мен құпиясөзі сұралады","Бұл режим тек Linux жүйесінде жұмыс істейді","Бұл режимде серверге ешкім қосыла алмайды"],e:"Әдепкі режим — Windows аутентификациясы. SQL Server аутентификациясында алдымен SQL Server-дің өзінде логин мен құпиясөзі бар есептік жазба құрылады."},
+{l:1,q:"Деректер қорының бірінші резервтік көшірмесін жасағанда қандай түрі таңдалады?",a:["Толық (Полная)","Айырмашылықты (Разностная)","Транзакция журналының көшірмесі","Тек кестелер құрылымы"],e:"Бірінші резервтік көшірме үшін тек толық түрі қолданылады. Көшірме бар болса, өзгерістерді айырмашылықты (разностная) көшірмемен сақтауға болады."},
+{l:1,q:"SSMS-те жазылған сұранысты орындау үшін қандай перне басылады?",a:["F5","Ctrl+N","F1","Ctrl+S"],e:"Ctrl+N — жаңа сұраныс терезесін ашады, F5 — «Орындау» (Выполнить)."},
+/* №2 */
+{l:2,q:"SELECT сұранысында қандай сөйлемдер міндетті?",a:["SELECT және FROM","SELECT және WHERE","FROM және ORDER BY","SELECT, WHERE және GROUP BY"],e:"SELECT пен FROM міндетті. WHERE, GROUP BY, HAVING, ORDER BY мәнмәтінге қарай қосылады."},
+{l:2,q:"SELECT сұранысының элементтері қандай ретпен өңделеді?",a:["FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY","SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY","FROM → SELECT → WHERE → ORDER BY → GROUP BY → HAVING","WHERE → FROM → SELECT → HAVING → GROUP BY → ORDER BY"],e:"Алдымен FROM кестелерді анықтайды, ең соңында ORDER BY нәтижені сұрыптайды. Сөйлемдердің жазылу ретін өзгертуге болмайды."},
+{l:2,q:"Бұл сұраныс не шығарады?",c:"SELECT DISTINCT Специализация\nFROM Академики",a:["Қайталанбайтын мамандықтар тізімін","Барлық мамандықтарды қайталаулармен бірге","Мамандықтар санын","Алфавит бойынша сұрыпталған академиктерді"],e:"DISTINCT қайталанатын жолдарды алып тастайды. ALL (әдепкі) барлық жолдарды шығарады."},
+{l:2,q:"ORDER BY-да сұрыптау түрі көрсетілмесе, жолдар қалай сұрыпталады?",a:["Өсу бойынша (ASC)","Кему бойынша (DESC)","Кездейсоқ ретпен","Сұрыптау орындалмайды"],e:"ASC (ascending) — әдепкі мән, оны жазбауға болады. DESC (descending) — кему бойынша."},
+{l:2,q:"WITH TIES не істейді?",c:"SELECT TOP 4 WITH TIES *\nFROM Академики\nORDER BY Год_присвоения_звания",a:["Соңғы таңдалған жолдағы мәнмен бірдей мәні бар жолдарды да нәтижеге қосады","Дәл 4 жолды ғана қайтарады","Жолдардың 4 пайызын қайтарады","Қайталанатын жолдарды алып тастайды"],e:"TOP 4 алғашқы 4 жолды алады, ал WITH TIES 4-жолдағы жылмен бірдей жылы бар барлық академиктерді қосады."},
+{l:2,q:"Нәтижеге қай жолдар шығады?",c:"SELECT *\nFROM Академики\nORDER BY ФИО\nOFFSET 2 ROWS\nFETCH NEXT 8 ROWS ONLY",a:["3-тен 10-ға дейінгі жолдар","2-ден 8-ге дейінгі жолдар","Алғашқы 8 жол","2-ден 10-ға дейінгі жолдар"],e:"OFFSET 2 ROWS алғашқы 2 жолды өткізіп жібереді, FETCH NEXT 8 ROWS ONLY келесі 8 жолды қайтарады: 3-тен 10-ға дейін."},
+{l:2,q:"Бос орыны бар баған атауын қалай жазу керек?",a:["Тік жақшада: <code>[Через год]</code>","Бір тырнақшада: <code>'Через год'</code>","Жай жақшада: <code>(Через год)</code>","Мұндай атау беруге болмайды"],e:"Атау бірнеше сөзден тұрса, оны тік жақшаға [ ] алады."},
+{l:2,q:"Есептелетін бағанға қалай ат береді?",a:["<code>AS</code> кілт сөзімен немесе <code>&lt;Жаңа өріс&gt; = &lt;өрнек&gt;</code> түрінде","Тек <code>NAME</code> кілт сөзімен","Тек <code>ORDER BY</code> ішінде","Есептелетін бағанға ат беруге болмайды"],e:"Мысалы: <code>... AS Информация</code> немесе <code>[Через год] = Год_присвоения_звания + 1</code>."},
+{l:2,q:"TOP командасымен бірге PERCENT не береді?",c:"SELECT TOP 30 PERCENT *\nFROM Академики\nORDER BY Год_присвоения_звания",a:["Жолдардың көрсетілген пайызын таңдайды","Сандарды пайызға айналдырады","Жолдарды пайыз бойынша сұрыптайды","Әр жолдың үлесін есептейді"],e:"TOP 30 PERCENT — сұрыпталған кестенің алғашқы 30% жолы."},
+/* №3 */
+{l:3,q:"Деректерді сүзгілеу үшін қандай оператор қолданылады?",a:["WHERE","ORDER BY","DISTINCT","TOP"],e:"Синтаксис: <code>WHERE &lt;шарт&gt;</code>. Жол нәтижеге шарт ақиқат болғанда ғана түседі."},
+{l:3,q:"<code>!&gt;</code> операторы нені білдіреді?",c:"SELECT Название\nFROM Страны\nWHERE Население !> 1000000",a:["«Артық емес», яғни ≤ 1 000 000","«Артық», яғни > 1 000 000","«Тең емес»","«Кем емес», яғни ≥ 1 000 000"],e:"!&gt; — артық емес, !&lt; — кем емес. Теңсіздік: &lt;&gt; немесе !=."},
+{l:3,q:"NOT, AND, OR операторларының орындалу реті қандай?",a:["NOT → AND → OR","OR → AND → NOT","AND → OR → NOT","Барлығы солдан оңға қарай бірдей"],e:"Ең жоғары басымдылық — NOT, ең төмені — OR. Шарттарды жақшамен жазу — жақсы әдет."},
+{l:3,q:"BETWEEN шекаралық мәндерді қамти ма?",c:"WHERE Население BETWEEN 10000000 AND 100000000",a:["Иә, бастапқы және соңғы мәндер аралыққа кіреді","Жоқ, екі шекара да кірмейді","Тек бастапқы мән кіреді","Тек соңғы мән кіреді"],e:"BETWEEN бастапқы және соңғы мәнді қоса алғандағы аралықпен салыстырады."},
+{l:3,q:"Бұл шаблон қандай елдерді таңдайды?",c:"WHERE Название LIKE '_а%я'",a:["Екінші әрпі «а», соңғы әрпі «я» болатын","«а» әрпінен басталып, «я» әрпімен аяқталатын","Атауында «а» және «я» әріптері бар кез келген","Тек үш әріптен тұратын атаулар"],e:"<code>_</code> — кез келген бір символ, <code>%</code> — кез келген символдар тізбегі (бос болуы да мүмкін)."},
+{l:3,q:"Бұл шаблон нені білдіреді?",c:"WHERE Название LIKE '[А-Г]%'",a:["А-дан Г-ға дейінгі әріптердің бірінен басталатын атаулар","Тек «А» немесе «Г» әрпінен басталатын атаулар","А-дан Г-ға дейінгі әріптерден басталмайтын атаулар","Ішінде «А-Г» мәтіні бар атаулар"],e:"<code>[ - ]</code> — аралықтағы бір символ, <code>[ ]</code> — жақшадағы символдардың бірі, <code>[^ ]</code> — көрсетілмеген символ."},
+{l:3,q:"Астанасы енгізілмеген елдерді қалай табуға болады?",a:["<code>WHERE Столица IS NULL</code>","<code>WHERE Столица = NULL</code>","<code>WHERE Столица = ''</code>","<code>WHERE Столица = 0</code>"],e:"NULL — белгісіз мән. Оны салыстыру операторларымен тексеруге болмайды, тек IS NULL немесе IS NOT NULL."},
+{l:3,q:"IN операторы не істейді?",c:"WHERE Континент IN ('Европа', 'Азия', 'Африка')",a:["Мәнді жақшадағы тізіммен салыстырады: тізімдегі мәндердің біріне тең болса, жол таңдалады","Тізімдегі барлық мәндерге бір мезгілде тең жолдарды таңдайды","Тізімдегі мәндерді кестеге қосады","Тізімде жоқ жолдарды таңдайды"],e:"IN — мәндер жиынымен салыстыру. Тізім жақшада жазылады."},
+{l:3,q:"Шарттарда символдық тұрақтылар қалай жазылады?",a:["Бір тырнақшада: <code>'Африка'</code>","Тырнақшасыз: <code>Африка</code>","Тік жақшада: <code>[Африка]</code>","Қос тырнақшада: <code>\"Африка\"</code>"],e:"Символдық тұрақтылар — бір тырнақшада. Сандық тұрақтылар мен баған атаулары тырнақшасыз жазылады."},
+/* №4 */
+{l:4,q:"TINYINT типі қандай мәндерді сақтайды?",a:["0-ден 255-ке дейін","-128-ден 127-ге дейін","-32768-ден 32767-ге дейін","Тек 0 немесе 1"],e:"BIT — 0 немесе 1, TINYINT — 0…255, SMALLINT — -32768…32767."},
+{l:4,q:"Unicode-тағы айнымалы ұзындықты жол үшін қандай тип қолданылады?",a:["NVARCHAR","CHAR","VARCHAR","NCHAR"],e:"CHAR/NCHAR — бекітілген ұзындық, VARCHAR — айнымалы ұзындық. N әрпі Unicode дегенді білдіреді."},
+{l:4,q:"Нәтиже қандай болады?",c:"SELECT SUBSTRING('химик', 2, 4)",a:["имик","хими","ими","мик"],e:"SUBSTRING(жол, бастапқы позиция, ұзындық): 2-позициядан бастап 4 символ — «имик»."},
+{l:4,q:"Нәтиже қандай болады?",c:"SELECT ROUND(123.456, -1)",a:["120.000","123.500","123.000","100.000"],e:"Теріс дәлдік бүтін бөлікті дөңгелектейді: -1 — ондыққа дейін, -2 — жүздікке дейін."},
+{l:4,q:"Нәтиже қандай болады?",c:"SELECT CEILING(123.456), FLOOR(123.456)",a:["124 және 123","123 және 124","123 және 123","124 және 124"],e:"CEILING — берілген саннан үлкен немесе тең ең кіші бүтін сан, FLOOR — кіші немесе тең ең үлкен бүтін сан."},
+{l:4,q:"Бұл сұраныс не есептейді?",c:"SELECT DATEDIFF(DAY, '18950708', '19710412')",a:["Екі күн арасындағы күндер санын (И.Е. Тамм өмір сүрген күндер)","Екі күннің қосындысын","1895 жылдың 8 шілдесіне 1971 күн қосады","Күндерді жолға түрлендіреді"],e:"DATEDIFF(бөлік, басы, соңы) — екі күн арасындағы айырманы көрсетілген бөлікпен (мұнда — күнмен) қайтарады."},
+{l:4,q:"IIF функциясы қалай жұмыс істейді?",c:"IIF(Год_присвоения_звания - YEAR(Дата_рождения) <= 45,\n    'Молодой', 'Старый')",a:["Шарт ақиқат болса бірінші мәнді, жалған болса екінші мәнді қайтарады","Шарт ақиқат болса жолды жояды","Екі мәнді бір жолға біріктіреді","Әрқашан бірінші мәнді қайтарады"],e:"IIF(шарт, ақиқат_болса, жалған_болса)."},
+{l:4,q:"CASE өрнегінің қандай екі форматы бар?",a:["Қарапайым CASE және іздеу (поисковое) CASE","Ішкі және сыртқы CASE","Скалярлық және агрегаттық CASE","Статикалық және динамикалық CASE"],e:"Қарапайым CASE өрнекті мәндер жиынымен салыстырады, іздеу CASE логикалық өрнектерді тексереді. Екеуі де ELSE қолдайды."},
+{l:4,q:"ISNULL функциясы не істейді?",c:"SELECT Название, ISNULL(Столица, 'белгісіз')\nFROM Страны",a:["NULL мәнін көрсетілген мәнмен ауыстырады","Мән NULL болса, жолды жояды","Мәннің NULL екенін 1 немесе 0 түрінде қайтарады","Бос жолды NULL-ға айналдырады"],e:"ISNULL(өрнек, алмастыру). 1/0 қайтаратындар — ISDATE және ISNUMERIC."},
+{l:4,q:"Скалярлық функция мен агрегаттық функцияның айырмасы неде?",a:["Скалярлық функция бір мәнді өңдеп, бір мән қайтарады; агрегаттық функция көп жолдың баған мәндерімен жұмыс істейді","Скалярлық функциялар тек сандармен жұмыс істейді","Агрегаттық функцияларды SELECT-те қолдануға болмайды","Айырмашылық жоқ"],e:"Скалярлық: LEN, ROUND, GETDATE т.б. Агрегаттық: SUM, MAX, MIN, AVG, COUNT."},
+/* №5 */
+{l:5,q:"Қай функция агрегаттық функцияға жатпайды?",a:["LEN","SUM","MAX","COUNT"],e:"Агрегаттық функциялар: SUM, MAX, MIN, AVG, COUNT. LEN — скалярлық жол функциясы."},
+{l:5,q:"COUNT(*) нені санайды?",a:["Таңдаудағы барлық жолдарды, ешбірін алып тастамай","Тек NULL емес мәндерді","Тек бірегей мәндерді","Кестедегі бағандар санын"],e:"COUNT үшін * аргументін көрсетуге болады — сонда барлық жолдар саналады."},
+{l:5,q:"Бұл сұраныс нені қайтарады?",c:"SELECT COUNT(DISTINCT Континент)\nFROM Страны",a:["Елдер бар континенттердің (қайталанбайтын) санын","Барлық елдер санын","Ең үлкен континенттің атауын","Әр континенттегі елдер санын"],e:"DISTINCT есептеуді тек бірегей мәндермен жүргізеді."},
+{l:5,q:"HAVING сөйлемі не үшін қолданылады?",a:["GROUP BY арқылы алынған топтарды агрегаттық функциялардың мәні бойынша сүзу үшін","Жеке жолдарды топтауға дейін сүзу үшін","Нәтижені сұрыптау үшін","Кестеге жаңа баған қосу үшін"],e:"HAVING пішіні WHERE-ге ұқсас, бірақ шартта агрегаттық функциялардың мәні қолданылады. GROUP BY-дан кейін жазылады."},
+{l:5,q:"GROUP BY сұраныста қай жерде жазылады?",a:["WHERE-ден кейін, HAVING-тен бұрын","SELECT-тен бұрын","ORDER BY-дан кейін","FROM-нан бұрын"],e:"Реті: SELECT … FROM … WHERE … GROUP BY … HAVING … ORDER BY."},
+{l:5,q:"Топтау бағанында NULL мәндері болса, не болады?",a:["NULL мәні бар жолдар бөлек топ құрайды","Олар нәтижеден алынып тасталады","Сұраныс қатемен аяқталады","Олар бірінші топқа қосылады"],e:"Практикум бойынша NULL мәндері бар жолдар жеке топ болады."},
+{l:5,q:"SUM және AVG функцияларына қандай баған берілуі керек?",a:["Сандық мәндері бар баған","Кез келген мәтіндік баған","Тек күн/уақыт бағаны","Тек PRIMARY KEY бағаны"],e:"SUM және AVG үшін баған сандық болуы керек. MAX, MIN, COUNT басқа типтермен де жұмыс істейді."},
+{l:5,q:"Бұл сұраныс дұрыс па?",c:"SELECT MAX(SUM(Население))\nFROM Страны",a:["Жоқ, агрегаттық функцияларды бір-біріне салуға болмайды","Иә, ең көп халық санын қайтарады","Иә, бірақ тек GROUP BY болмаса","Иә, бірақ тек DISTINCT-пен"],e:"Агрегаттық функцияларды бір-біріне салуға болмайды. Бірақ олардан өрнек құруға болады: <code>MAX(Население) - MIN(Население)</code>."},
+{l:5,q:"Сұраныс не шығарады?",c:"SELECT Континент, COUNT(Название) AS Количество_Стран\nFROM Страны\nGROUP BY Континент\nORDER BY Количество_Стран DESC",a:["Әр континенттегі елдер санын, кему ретімен","Барлық елдердің жалпы санын","Тек ең көп елі бар континентті","Елдерді алфавит бойынша"],e:"GROUP BY әр континентке бір жол береді, COUNT әр топтағы елдерді санайды, ORDER BY … DESC кему бойынша сұрыптайды."}
+];
+
+const KEY = "db-test-11po26-v1";
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const KW = /^(SELECT|DISTINCT|ALL|FROM|WHERE|GROUP|BY|HAVING|ORDER|ASC|DESC|TOP|PERCENT|WITH|TIES|OFFSET|FETCH|NEXT|ROWS|ONLY|AS|AND|OR|NOT|BETWEEN|LIKE|IN|IS|NULL|CASE|WHEN|THEN|ELSE|END|DAY)$/i;
+const FN = /^(COUNT|SUM|MAX|MIN|AVG|SUBSTRING|ROUND|CEILING|FLOOR|DATEDIFF|IIF|YEAR|ISNULL|LEN)$/i;
+function hl(line){
+  return line.replace(/('[^']*')|(\b\d+(?:\.\d+)?\b)|([A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*)|([^'\wА-Яа-яЁё]+)/g,(m,s,n,w,o)=>{
+    if(s) return `<span class="s">${esc(s)}</span>`;
+    if(n) return `<span class="n">${n}</span>`;
+    if(w) return KW.test(w)?`<span class="k">${w}</span>`:FN.test(w)?`<span class="f">${w}</span>`:esc(w);
+    return esc(o);
+  });
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function fresh(){return {orders:Q.map(q=>shuffle(q.a.map((_,i)=>i))),ans:{},cur:0,started:false,finished:null}}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.orders||S.orders.length!==Q.length) S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const labCount=l=>Q.filter(q=>q.l===l).length;
+const labRight=l=>Q.reduce((n,q,i)=>n+(q.l===l&&S.ans[i]===0?1:0),0);
+const labDone=l=>Q.reduce((n,q,i)=>n+(q.l===l&&S.ans[i]!=null?1:0),0);
+const right=()=>Object.values(S.ans).filter(v=>v===0).length;
+const fileOf=l=>`Зертхана_${l}.sql`;
+
+function renderLabs(){
+  $("labs").innerHTML=LABS.map((t,k)=>{const l=k+1,on=S.started&&!S.finished&&Q[S.cur].l===l,full=labDone(l)===labCount(l);
+    return `<li><button data-lab="${l}" data-short="№${l}" class="${on?"on":""} ${full?"full":""}" title="${t}"><svg class="ico" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1" fill="#fff" stroke="#6b7785"/><path d="M1.5 6h13M6 6v7.5" stroke="#6b7785"/></svg><span>№${l} ${t}</span><em>${labDone(l)}/${labCount(l)}</em></button></li>`}).join("");
+}
+function renderBar(){
+  const done=Object.keys(S.ans).length;
+  $("pos").textContent=S.started&&!S.finished?`Сұрақ ${S.cur+1} / ${Q.length}`:`${done} / ${Q.length}`;
+  $("fill").style.width=(done/Q.length*100)+"%";
+  $("score").textContent="Дұрыс: "+right();
+}
+function setStatus(cls,text){const st=$("status");st.className="status"+(cls?" "+cls:"");$("stText").textContent=text}
+function show(view){["startView","qView","msgView","resView"].forEach(v=>$(v).hidden=!view.includes(v))}
+function setFile(name){$("crumbFile").textContent=name;$("tabName").textContent=name}
+
+function renderStart(){
+  show(["startView"]);setFile("Кіріспе.sql");setStatus("","Дайын");
+  $("planTbl").tBodies[0].innerHTML=LABS.map((t,k)=>`<tr><td class="idx">${k+1}</td><td>${t}</td><td class="c">${labCount(k+1)}</td></tr>`).join("")+`<tr><td></td><td><b>Барлығы</b></td><td class="c"><b>${Q.length}</b></td></tr>`;
+  const part=Object.keys(S.ans).length;
+  $("resumeBtn").hidden=!(part>0&&!S.finished);
+  $("startBtn").textContent=part>0?"Басынан бастау":"Тестті бастау";
+  renderLabs();renderBar();
+}
+function renderQ(){
+  const i=S.cur,q=Q[i],chosen=S.ans[i];
+  show(["qView","msgView"]);setFile(fileOf(q.l));
+  $("qLab").textContent=`-- №${q.l} зертхана · ${LABS[q.l-1]} · сұрақ ${i+1}/${Q.length}`;
+  $("qText").innerHTML=q.q;
+  const code=$("qCode");code.hidden=!q.c;code.innerHTML=q.c?q.c.split("\n").map(l=>`<div>${hl(l)||" "}</div>`).join(""):"";
+  $("opts").innerHTML=S.orders[i].map((oi,k)=>{
+    let cls="";if(chosen!=null){if(oi===0)cls="right";else if(oi===chosen)cls="wrong";else cls="fade"}
+    const mk=chosen==null?"":oi===0?"✓":oi===chosen?"✕":"";
+    return `<li><button class="opt ${cls}" data-o="${oi}" ${chosen!=null?"disabled":""}><span class="no">${k+1}</span><span class="tx">${q.a[oi]}</span><span class="mk">${mk}</span></button></li>`}).join("");
+  if(chosen==null){$("msg").innerHTML="Жауапты таңдаңыз.";setStatus("","Сұраныс орындалуды күтуде…")}
+  else if(chosen===0){$("msg").innerHTML=`<b class="ok">Дұрыс.</b> ${q.e}`;setStatus("ok","Сұраныс сәтті орындалды")}
+  else{$("msg").innerHTML=`<b class="bad">Қате.</b> Дұрыс жауап: «${q.a[0]}». ${q.e}`;setStatus("bad","Сұраныс қатемен аяқталды")}
+  $("nextBtn").disabled=chosen==null;
+  $("nextBtn").textContent=i===Q.length-1?"Нәтижені көру →":"Келесі сұрақ →";
+  $("prevBtn").disabled=i===0;
+  renderLabs();renderBar();
+}
+function answer(oi){
+  if(S.ans[S.cur]!=null)return;
+  S.ans[S.cur]=oi;save();renderQ();
+  $("nextBtn").focus({preventScroll:true});
+}
+function next(){
+  if(S.ans[S.cur]==null)return;
+  if(S.cur<Q.length-1){S.cur++;save();renderQ();scrollTop()}
+  else finish();
+}
+function finish(){
+  const first=Q.findIndex((_,i)=>S.ans[i]==null);
+  if(first>=0){S.cur=first;save();renderQ();$("msg").innerHTML=`<b class="bad">Жауапсыз сұрақ қалды.</b> Алдымен осы сұраққа жауап беріңіз.`;return}
+  if(!S.finished)S.finished=Date.now();save();renderRes();scrollTop();
+}
+function renderRes(){
+  show(["resView"]);setFile("Нәтиже.sql");
+  const r=right(),pct=Math.round(r/Q.length*100);
+  $("resPct").textContent=pct+"%";
+  $("resCnt").textContent=`Дұрыс жауаптар: ${r} / ${Q.length}`;
+  const d=new Date(S.finished);
+  $("resDate").textContent=`-- Аяқталды: ${d.toLocaleDateString("ru-RU")} ${d.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}`;
+  $("resTbl").innerHTML=LABS.map((t,k)=>{const l=k+1,c=labCount(l),g=labRight(l);return `<tr><td class="idx">${l}</td><td>${t}</td><td class="c">${g} / ${c}</td><td class="c">${Math.round(g/c*100)}%</td></tr>`}).join("")+`<tr><td></td><td><b>Барлығы</b></td><td class="c"><b>${r} / ${Q.length}</b></td><td class="c"><b>${pct}%</b></td></tr>`;
+  const wrong=Q.map((q,i)=>[q,i]).filter(([q,i])=>S.ans[i]!==0);
+  $("revBtn").hidden=!wrong.length;
+  $("rev").hidden=true;
+  $("rev").innerHTML=wrong.map(([q,i])=>`<li><b>№${q.l}.${Q.slice(0,i+1).filter(x=>x.l===q.l).length}</b> ${q.q}${q.c?` <code>${esc(q.c.replace(/\n/g," "))}</code>`:""}<div>Сіздің жауабыңыз: ${q.a[S.ans[i]]}</div><div class="y">Дұрыс жауап: ${q.a[0]}</div></li>`).join("");
+  setStatus(pct>=50?"ok":"bad",`Тест аяқталды: ${pct}%`);
+  renderLabs();renderBar();
+}
+const scrollTop=()=>window.scrollTo({top:0,behavior:"smooth"});
+
+$("startBtn").onclick=()=>{S=fresh();S.started=true;save();renderQ()};
+$("resumeBtn").onclick=()=>{S.started=true;const f=Q.findIndex((_,i)=>S.ans[i]==null);S.cur=f<0?S.cur:f;save();renderQ()};
+$("nextBtn").onclick=next;
+$("prevBtn").onclick=()=>{if(S.cur>0){S.cur--;save();renderQ()}};
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.o)};
+$("labs").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(!S.started){S.started=true}
+  S.finished=null;S.cur=Q.findIndex(q=>q.l===+b.dataset.lab);save();renderQ()};
+$("againBtn").onclick=()=>{S=fresh();S.started=true;save();renderQ();scrollTop()};
+$("revBtn").onclick=()=>{$("rev").hidden=!$("rev").hidden};
+$("printBtn").onclick=()=>window.print();
+document.addEventListener("keydown",e=>{
+  if($("qView").hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[1-4]$/.test(e.key)){const o=S.orders[S.cur][+e.key-1];if(o!=null)answer(o)}
+  else if(e.key==="Enter"&&S.ans[S.cur]!=null){e.preventDefault();next()}
+});
+setInterval(()=>{$("stTime").textContent=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})},1000);
+$("stTime").textContent=new Date().toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+
+if(S.finished)renderRes();else if(S.started)renderQ();else renderStart();
+</script>
+</body>
+</html>
