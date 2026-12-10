@@ -70,8 +70,8 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);color:var(--hot2);border:1px solid rgba(123,108,246,.3)}
 .tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick .chip{padding:7px 12px;font-size:13px}
 .qtags{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:2px;scrollbar-width:none}.qtags::-webkit-scrollbar{display:none}.qtags .chip{padding:7px 11px;font-size:13px}
-.voicebox{position:relative}.voicebox textarea{padding-right:56px}.b.mic{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:12px}.b.mic.on{background:var(--bad);color:#fff;animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(240,138,138,.18)}}
+.voicebox{position:relative}.voicebox textarea{padding-right:56px}.b.mic{position:absolute;right:6px;top:6px;width:44px;min-height:44px;padding:0;display:grid;place-items:center;font-size:18px;border-radius:12px}.b.mic.on{background:var(--bad);color:#fff;animation:micpulse 1.2s infinite}
+@keyframes micpulse{50%{box-shadow:0 0 0 8px rgba(240,138,138,.18)}}
 .chk{display:flex;gap:10px;align-items:center;margin:8px 2px 4px;font-size:14px;color:var(--mut);cursor:pointer}.chk input{width:20px;height:20px;min-height:0;accent-color:var(--hot);flex:none}
 .fun{display:flex;gap:3px;margin-top:10px}.fun i{flex:1;font-style:normal;font-size:10.5px;text-align:center;padding:5px 1px;border-radius:6px;background:rgba(255,255,255,.06);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fun i.on{background:var(--soft);color:var(--hot2)}.fun i.cur{background:var(--grad);color:#fff;font-weight:700}
 .task .acts{display:flex;gap:6px;margin-top:10px}.task .acts .b{flex:1}.task.done{opacity:.6}
@@ -93,7 +93,7 @@ h1{font-size:28px;line-height:1.1;margin:0;font-weight:800;letter-spacing:-.02em
 .chh{font-size:20px;margin:18px 4px 8px;scroll-margin-top:12px;letter-spacing:-.01em}
 .card[id]{scroll-margin-top:12px}
 .qa{padding:0}.qa summary{cursor:pointer;font-weight:700;padding:15px 16px;list-style-position:inside}.qa p{margin:0;padding:0 16px 16px}
-.cheat p{margin:8px 0}.cheat .nq{border-top:1px solid var(--line)}.cheat .nq summary{padding:12px 0}.cheat .nq p{padding:0 0 12px}
+.cheat p{margin:8px 0}.cheat h4{margin:14px 0 0;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--hot2)}.cheat h4+p{margin-top:4px}.cheat .nq{border-top:1px solid var(--line)}.cheat .nq summary{padding:12px 0}.cheat .nq p{padding:0 0 12px}
 .guide p,.guide li{margin:6px 0}.guide ul,.guide ol{padding-left:20px;margin:6px 0}.guide a{color:var(--hot2)}
 a.chip{color:inherit;text-decoration:none}
 .chip{flex:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:14px;background:var(--card)}
@@ -105,13 +105,16 @@ header .hcard,nav.tabs,.sheet .in{-webkit-backdrop-filter:var(--blur);backdrop-f
 .li h3{margin:0;font-size:17px;overflow-wrap:anywhere}
 .li .side{text-align:right;flex:none;max-width:45%}
 .empty{text-align:center;color:var(--mut);padding:30px 16px}
+.hours{margin:6px 0;font-size:15px;font-weight:700}.hours.on{color:#7fe3b4}.hours.off{color:#ffc15a}.hours span{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .hist{list-style:none;margin:8px 0 0;padding:0;font-size:14px}
 .hist li{padding:8px 0;border-top:1px solid var(--line)}
 .hist .t{color:var(--mut)}
 .sheet{position:fixed;inset:0;display:flex;align-items:flex-end;z-index:20;visibility:hidden;pointer-events:none;background:rgba(0,0,0,0);transition:background .3s ease,visibility 0s linear .4s}
 .sheet.on{visibility:visible;pointer-events:auto;background:rgba(0,0,0,.5);transition:background .3s ease}
-.sheet .in{background:rgba(24,25,33,.97);width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto;overscroll-behavior:contain;transform:translate3d(0,105%,0);transition:transform .42s cubic-bezier(.32,.72,0,1);will-change:transform}
+.sheet .in{background:rgba(24,25,33,.97);width:100%;max-width:640px;margin:0 auto;border-radius:28px 28px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-height:min(90vh,calc(100% - env(safe-area-inset-top) - 8px));overflow:auto;overscroll-behavior:contain;transform:translate3d(0,105%,0);transition:transform .42s cubic-bezier(.32,.72,0,1);will-change:transform}
 .sheet.on .in{transform:none}.sheet .in.drag{transition:none}
+html.lock,html.lock body{overflow:hidden}
+.sheet .x{float:right;position:sticky;top:0;z-index:3;width:36px;height:36px;margin:-6px -4px 4px 10px;border-radius:50%;display:grid;place-items:center;background:#2b2c38;border:1px solid var(--line);color:var(--mut);font-size:15px}
 .sheet .in.swap>*{animation:fadeIn .22s ease}
 @keyframes fadeIn{from{opacity:0;transform:translate3d(0,6px,0)}}
 /* вкладки: пружинный вход; нажатия: лёгкое «проседание» как в iOS */
@@ -132,10 +135,10 @@ h3.sub{font-size:14px;color:var(--mut);margin:16px 0 4px;font-weight:700}
 .hbar .tr{position:relative}.hbar .tr i.r{position:absolute;left:0;top:0;background:rgba(255,255,255,.55)}
 .hbar .tr i{transform-origin:left;animation:grow .7s cubic-bezier(.2,1,.3,1)}
 @keyframes grow{from{transform:scaleX(0)}}
-.fun{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0}
+.afun{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0}
 .fb{position:relative;height:36px;border-radius:12px;background:rgba(255,255,255,.05);overflow:hidden;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:14px}
 .fb::before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:linear-gradient(90deg,rgba(107,92,240,.6),rgba(74,116,232,.35));border-radius:12px;transform-origin:left;animation:grow .8s cubic-bezier(.2,1,.3,1)}
-.fb span,.fb b{position:relative}.fun .meta{text-align:right}
+.fb span,.fb b{position:relative}.afun .meta{text-align:right}
 .jr{list-style:none;padding:0;margin:8px 0 0;font-size:13px}.jr li{padding:7px 0;border-top:1px solid var(--line)}.jr .t{color:var(--mut)}
 .rings.many{grid-template-columns:1.3fr repeat(2,minmax(0,1fr))}.rings.many .ring.me{grid-row:span 2;align-self:center}.rings.many .ring:not(.me) svg{max-width:58px}
 .sheet .in::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 14px}
@@ -395,7 +398,7 @@ function applyPending() {
   });
 }
 function logout(msg) {
-  loading = false; code = ""; me = ""; role = ""; admin = null; leads = []; calls = []; deals = []; msgs = []; evCache = null;
+  loading = false; code = ""; me = ""; role = ""; admin = null; leads = []; calls = []; deals = []; msgs = []; tasks = []; rems = []; evCache = null;
   ["code", "me", "role"].forEach(k => ls.set(k, "")); ls.set("cache2", {}); loginMsg = msg || ""; render();
 }
 let loading = false, tried = false;
@@ -429,7 +432,7 @@ async function load() {
 /* живая синхронизация: каждые 5 с спрашиваем только «версию» таблицы, полная загрузка — если кто-то что-то записал */
 let pinging = false;
 async function ping() {
-  if (DEMO || !API || !code || !me || pinging || Q().length) { if (pending.length && !DEMO && me) load(); return; }
+  if (DEMO || !API || !code || !me || pinging || Q().length) { if (pending.length && !DEMO && me) busy() ? flush() : load(); return; }
   pinging = true;
   try {
     const j = await (await fetch(API + "?ping=1&code=" + encodeURIComponent(code) + "&t=" + Date.now())).json();
@@ -628,8 +631,11 @@ function renderMsgFlow(top) {
   <div class="card"><h2 class="sec">⏰ Не ответили — напиши ещё раз · ${F.length}</h2>${F.length ? F.slice(0, 15).map(x => mrow(x.l, sub(x.l) + ` · молчат ${esc(fuDays(x.ts))}${x.n > 1 ? " · без ответа " + x.n + " сообщ." : ""}`, "follow")).join("") : `<div class="note">Никого. Если клиент молчит ${FU_DAYS} дня после сообщения, он появится здесь, а бот утром напомнит.</div>`}</div>
   <div class="card"><h2 class="sec">✉️ Кому написать · ${W.length}</h2>${W.length ? W.slice(0, 12).map(l => mrow(l, sub(l) + (st(l) !== "new" ? " · " + esc(ST[st(l)] || st(l)) : ""), st(l) === "noanswer" ? "noanswer" : st(l) === "new" ? "first" : st(l))).join("") + (W.length > 12 ? `<div class="note">и ещё ${W.length - 12}. Сначала — тёплые и недозвоны.</div>` : "") : `<div class="note">Всем твоим клиентам уже писали 👍</div>`}</div>
   <div class="card guide"><b>Как продавать текстом</b><ul>
-    <li>Первое сообщение — про них: что ты увидел у них и что они теряют. Допиши 1 факт (цены, фото, отзыв), чтобы не было похоже на рассылку.</li>
-    <li>Одно сообщение — один вопрос. Цену не прячь, но говори её в конце.</li>
+    <li>Перед отправкой спроси себя: что я хочу, чтобы он сделал? Одно сообщение — одна цель.</li>
+    <li>Начинай с них: что хорошего увидел и что они теряют без сайта. Допиши 1 факт, который есть только у них.</li>
+    <li>Снимай заботы: «всё делаем сами, от вас только фото и цены».</li>
+    <li>Заканчивай вопросом из двух «да»: «сегодня или завтра?», а не «интересно?».</li>
+    <li>В первом сообщении без цены. Спросят — тогда «от 50 000 ₸».</li>
     <li>Не ответили ${FU_DAYS} дня — коротко напомни о себе. После третьего без ответа — лучше позвонить.</li>
     <li>Ответили — отметь «Ответил». Согласились — «Договорились по переписке»: это та же премия, что и по звонку.</li></ul></div>`;
 }
@@ -784,11 +790,35 @@ function onboarding() {
   <button class="b call wide" data-close>Понятно, начинаем</button>`);
 }
 
+/* ---------- часы работы из 2ГИС ----------
+ * hours.json: ключ — свёртка номера (чтобы не выкладывать телефоны), значение — расписание. Нет данных — ничего не пишем. */
+let HOURS = null;
+const phash = p => { let h = 2166136261; for (const c of digits(p)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(36); };
+const DAYS = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+function hoursOf(l) {
+  const i = HOURS && l && digits(l.phone) ? HOURS.p[phash(l.phone)] : undefined; if (i === undefined) return null;
+  const v = HOURS.s[i]; if (v === "24") return Array(7).fill("00:00-24:00");
+  const d = v.split("|"); return d.length === 7 ? d : Array(7).fill(d[0]);
+}
+function hoursLine(l) {
+  const w = hoursOf(l); if (!w) return "";
+  const k = new Date(Date.now() + 5 * 36e5), day = (k.getUTCDay() + 6) % 7, now = k.getUTCHours() * 60 + k.getUTCMinutes(); /* Казахстан: UTC+5 */
+  const mins = t => +t.slice(0, 2) * 60 + +t.slice(3);
+  const spans = d => d ? d.split(",").map(x => { const [a, b] = x.split("-"); const f = mins(a); let t = mins(b); if (t <= f) t += 1440; return [f, t, a, b]; }) : [];
+  const show = d => !d ? "выходной" : d === "00:00-24:00" || d === "00:00-00:00" ? "круглосуточно" : d.split(",").map(x => x.replace("-", "–")).join(", ");
+  const T = spans(w[day]), open = T.find(x => now >= x[0] && now < x[1]) || spans(w[(day + 6) % 7]).find(x => now + 1440 < x[1]), next = T.find(x => x[0] > now);
+  const state = open ? "открыто сейчас" : next ? "откроется в " + next[2] : T.length ? "уже закрыто" : "";
+  const groups = []; w.forEach((d, i) => { const g = groups[groups.length - 1]; g && g[2] === d ? g[1] = i : groups.push([i, i, d]); });
+  const week = groups.length > 1 ? groups.map(([a, b, d]) => DAYS[a] + (b > a ? "–" + DAYS[b] : "") + " " + show(d)).join(" · ") : "каждый день одинаково";
+  return `<div class="hours ${open ? "on" : "off"}">🕒 Сегодня ${esc(show(w[day]))}${state && show(w[day]) !== "круглосуточно" ? " · " + state : ""}<span>${esc(week)} · по 2ГИС</span></div>`;
+}
+
 /* ---------- Звонить ---------- */
 function leadHead(l) {
   return `<h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)}${badge(l)}</div>
   ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
   <div class="phone">${esc(l.phone)}</div>
+  ${hoursLine(l)}
   ${tagChips(l)}
   ${l.callback && CBS.includes(st(l)) ? `<div class="meta">Перезвонить: ${esc(dshow(l.callback))}</div>` : ""}
   ${remsOf(l.id).length ? `<div class="meta">⏰ Напомню: ${remsOf(l.id).map(r => esc(remWhen(r.at))).join(", ")}</div>` : ""}
@@ -841,17 +871,17 @@ function remSheet(id) {
   const now = new Date(), q = [["Через час", Date.now() + 36e5], ...[[0, 15], [0, 18], [1, 10], [1, 15]].map(([dd, h]) => [(dd ? "Завтра " : "Сегодня ") + h + ":00", at(dd, h, 0)]).filter(x => x[1] > Date.now() + 5 * 6e4)].slice(0, 4);
   openSheet(`<h3>⏰ Напомнить перезвонить</h3><div class="meta">${esc(l.name)} · бот напишет тебе в личку Telegram</div>
   <div class="grid2 row">${q.map(([t, v]) => `<button class="b" data-remat="${v}">${esc(t)}</button>`).join("")}</div>
-  <div class="grid2" style="margin-top:8px"><input type="date" id="rmD" value="${today()}" min="${today()}" aria-label="День"><input type="time" id="rmT" value="${String(Math.min(21, now.getHours() + 1)).padStart(2, "0")}:00" aria-label="Время"></div>
+  <div class="grid2" style="margin-top:8px"><input type="date" id="rmD" value="${now.getHours() < 21 ? today() : plus(1)}" min="${today()}" aria-label="День"><input type="time" id="rmT" value="${now.getHours() < 21 ? String(now.getHours() + 1).padStart(2, "0") : "10"}:00" aria-label="Время"></div>
   <input id="rmX" style="margin-top:8px" maxlength="200" placeholder="Что сказать (необязательно)">
   <button class="b ok wide" data-remat="x">Поставить напоминание</button>
   ${remsOf(id).length ? `<h3 class="sub">Уже стоят</h3>${remsOf(id).map(r => `<div class="undo" style="padding:6px 0"><span>⏰ ${esc(remWhen(r.at))}${r.text ? " · " + esc(r.text) : ""}</span><button class="b mini danger" data-remdel="${esc(r.id)}">Убрать</button></div>`).join("")}` : ""}
   <p class="hint">Telegram ещё не привязан? Напиши боту @anuar_obzvon_bot /start. Ещё можно прямо в боте: /remind 15:00 ${esc(l.name)}</p><button class="skip" data-close>Закрыть</button>`, id);
 }
 async function setRem(id, at, text) {
-  if (DEMO) { rems.push({id: "d" + Date.now(), lead: id, at, text, n: me}); closeSheet(); render(); return toast("Демо: напоминание " + remWhen(at)); }
-  if (!(at > Date.now())) return toast("Это время уже прошло");
-  try { const j = await send({action: "remind", id, at, text}); rems.push(j.rem); persist(); closeSheet(); render(); toast("⏰ Напомню " + remWhen(at) + (j.tg ? "" : ". Привяжи Telegram, иначе не дойдёт")); }
-  catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — напоминание ставится только онлайн"); }
+  if (!(at > Date.now())) { toast("Это время уже прошло"); return false; }
+  if (DEMO) { rems.push({id: "d" + Date.now(), lead: id, at, text, n: me}); render(); toast("Демо: напоминание " + remWhen(at)); return true; }
+  try { const j = await send({action: "remind", id, at, text}); rems.push(j.rem); persist(); render(); toast("⏰ Напомню " + remWhen(at) + (j.tg ? "" : ". Привяжи Telegram, иначе не дойдёт")); return true; }
+  catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — напоминание ставится только онлайн"); return false; }
 }
 /* Instagram: открыть директ и вставить готовый текст (Instagram не принимает текст в ссылке — копируем в буфер) */
 function igName(u) { const m = String(u || "").match(/instagram\.com\/([A-Za-z0-9_.]+)/); return m ? m[1] : ""; }
@@ -946,7 +976,7 @@ function adminLeadBox(l) {
 function igSheet(l) {
   const ig = https(l.instagram), link = https(l.link), d = digits(l.phone), dealt = deals.some(x => x.leadId === l.id);
   const info = [["Ответ", l.answer], ["Интерес", l.interest], ["Сайт-пример", l.proto], ["Формат", l.format], ["Первое сообщение", l.touch]].filter(x => x[1]);
-  openSheet(`<div class="big"><h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)} · Instagram, ведёт ${esc(l.caller)}</div></div>
+  openSheet(`<div class="big"><h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)} · Instagram, ведёт ${esc(l.caller)}</div></div>${hoursLine(l)}
   ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
   ${info.length ? `<div class="meta">${info.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</div>` : ""}
   <div class="btns">${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}${link ? `<a class="b" href="${link}" target="_blank" rel="noopener">Сайт-пример</a>` : ""}${d ? `<a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>` : ""}</div>
@@ -990,7 +1020,7 @@ async function taskSet(id, st) {
 }
 function taskSheet(id, preset) {
   const l = leads.find(x => x.id === id); if (!l) return;
-  openSheet(`<h3>📌 Задача по клиенту</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
+  openSheet(`<h3>📌 Задача по клиенту</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>${hoursLine(l)}
   <label class="lb" for="tkW">Что сделать</label><div class="voicebox"><textarea id="tkW" rows="2" maxlength="300" placeholder="Например: отправить предложение в WhatsApp, им важны цены">${esc(preset || "")}</textarea>${micBtn("tkW")}</div>
   <div class="grid2"><div><label class="lb" for="tkTo">Кому</label><select id="tkTo">${team.map(p => `<option ${p.n === ADMIN_N() ? "selected" : ""}>${esc(p.n)}</option>`).join("")}</select></div>
   <div><label class="lb" for="tkD">До когда</label><input type="date" id="tkD" value="${plus(1)}" min="${today()}"></div></div>
@@ -1013,7 +1043,7 @@ async function kpSheet(id) {
   if (!t && DEMO) t = "0".repeat(24);
   if (!t) { try { t = (await send({action: "kpLink", id})).t; l.kp = t; l.kpAt = Date.now(); persist(); } catch (e) { return toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи — ссылка на предложение создаётся онлайн"); } }
   const url = kpUrl(t), d = digits(l.phone);
-  const txt = "Здравствуйте! Как договаривались, отправляю предложение по сайту для «" + l.name + "»: цены, что входит и примеры работ — " + url + "\nЕсли будут вопросы, пишите сюда.";
+  const txt = "Здравствуйте! Как договаривались, вот предложение для «" + l.name + "»: пример сайта под вашу сферу, что входит и цены — " + url + "\nОт вас потом только фото и прайс, остальное на нас.\nЧто у вас поставить первым: " + NICHES[nicheOf(l)].pick.join(" или ") + "?";
   openSheet(`<h3>📄 Предложение для «${esc(l.name)}»</h3><div class="meta">${kpState(l) ? "Предложение: " + kpState(l) : "Своя страница для клиента: сайт-пример под его нишу, цены и что входит."}</div>
   <div class="row">${d ? `<a class="b ok" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="Предложение">Отправить в WhatsApp</a>` : ""}
   <div class="grid2"><button class="b" data-copy="${esc(url)}">Скопировать ссылку</button><a class="b" href="${esc(url)}&pv=1" target="_blank" rel="noopener">Посмотреть</a></div></div>
@@ -1040,7 +1070,7 @@ function renderFunnel() {
 }
 
 /* ---------- голосовая заметка: Web Speech API (Chrome на Android работает через Google) ---------- */
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SR = navigator.standalone === true ? null : window.SpeechRecognition || window.webkitSpeechRecognition;
 const micBtn = id => SR ? `<button class="b mic" type="button" data-mic="${id}" aria-label="Надиктовать голосом">🎤</button>` : "";
 let rec = null;
 function micToggle(btn) {
@@ -1224,8 +1254,8 @@ function dealSheet(id, fromLead) {
   <label class="lb" for="dO">Заметка</label><textarea id="dO" rows="2">${esc(d.note)}</textarea>
   ${d.id ? payBox(d) + siteBox(d) + briefBox(d) : ""}
   <button class="b ok wide" id="dealSave">Сохранить</button><button class="skip" data-close>Закрыть</button>`);
-  $("#sheetIn").dataset.deal = d.id || "";
-  $("#sheetIn").dataset.lead = d.leadId || "";
+  $("#sheetIn").dataset.dealid = d.id || "";
+  $("#sheetIn").dataset.leadid = d.leadId || "";
 }
 
 /* ---------- Премия: 500 ₸ за каждую веху «договорились» за месяц: 2, 5, 10, дальше каждые 5 ---------- */
@@ -1338,7 +1368,7 @@ function admFunnel(ev) {
   const called = new Set(ev.filter(c => ids.has(c.id)).map(c => c.id)).size, dl = deals.length, paidN = deals.filter(d => (d.stage || "agreed") === "paid").length;
   const rows = [["Клиенты", L.length], ["Звонили", called], ["Дозвонились", reached.size], ["Договорились", agreed.size], ["Сделки", dl], ["Оплачено", paidN]];
   const sum = deals.reduce((a, d) => a + d.sum, 0), paid = deals.reduce((a, d) => a + Math.min(d.paid, d.sum || d.paid), 0);
-  return `<div class="card"><h2 class="sec">Этапы · всё время</h2>${rows.map(([t, v], i) => `<div class="fun"><div class="fb" style="--w:${Math.max(2, pct(v, rows[0][1] || 1))}%"><span>${t}</span><b>${v}</b></div><span class="meta">${i ? pct(v, rows[i - 1][1]) + "%" : ""}</span></div>`).join("")}
+  return `<div class="card"><h2 class="sec">Этапы · всё время</h2>${rows.map(([t, v], i) => `<div class="afun"><div class="fb" style="--w:${Math.max(2, pct(v, rows[0][1] || 1))}%"><span>${t}</span><b>${v}</b></div><span class="meta">${i ? pct(v, rows[i - 1][1]) + "%" : ""}</span></div>`).join("")}
     <div class="note">Справа — сколько дошло от прошлого шага.</div>
     <h3 class="sub">Деньги</h3><div class="kpi m"><div><b>${money(sum)}</b><span>сумма сделок</span></div><div><b>${money(paid)}</b><span>оплачено</span></div><div><b>${money(Math.max(0, sum - paid))}</b><span>ожидаем</span></div></div></div>`;
 }
@@ -1474,110 +1504,139 @@ document.addEventListener("change", e => {
 
 /* ---------- Гайд и шпаргалка ---------- */
 const fill = (t, l) => esc(me === "Ануар" ? String(t).replace(", я из команды Ануара", "") : t).replace(/\{me\}/g, esc(me)).replace(/\{niche\}/g, esc((l && l.niche || "ваша сфера").toLowerCase())).replace(/\{city\}/g, esc(l && l.city || cityOf(me) || "вашем городе")).replace(/\{name\}/g, esc(l && l.name || "ваш бизнес")).replace(/\n/g, "<br>");
-const OFFER = "Мы делаем сайт под ваш бизнес: цены, запись в WhatsApp в одну кнопку, маршрут в 2ГИС.\nИ настраиваем, чтобы вас находили в Google по запросу «{niche} {city}».\nНа телефоне всё открывается быстро и аккуратно. Месяц после запуска правим цены и фото бесплатно.";
-const PRICE = "Сайт-визитка — от 50 000 тенге.\nПлатите в две части: половина на старте, половина когда сайт готов и нравится.\nТочную цену Ануар посчитает под вас: зависит от того, сколько услуг.";
-const CLOSE = "Ануар делает у нас сайты. Он покажет, как это будет выглядеть именно у вас, и посчитает цену.\nЕму написать вам в WhatsApp на этот номер?\n→ «Да» — итог «Договорились», впиши имя и отправь Ануару.";
+/* Скрипты построены по уроку копирайтинга: сначала контакт → говорим о них → что теряют (спокойно, историей) →
+ * вопросы → снимаем заботы → не дорассказываем → вопрос, где «нет» не вариант. Цена — в конце. Без выдуманных цифр, кейсов и дедлайнов. */
+const PRICE = "Сайт — от 50 000 тенге.\nТочную сумму Ануар назовёт, когда увидит ваши услуги: лишнее считать не будет.";
+const CLOSE = "Ануару скинуть вам пример в WhatsApp сегодня вечером или завтра утром?\n→ Выбрали время — итог «Договорились», впиши имя и отправь Ануару.";
+/* оценка из зацепки 2ГИС («4.9★, 3266 оценок»): хвалим только то, что правда есть */
+const praise = l => {
+  const m = String(l && l.hook || "").match(/(\d(?:[.,]\d)?)★,\s*(\d+)\s+оцен/); if (!m) return "";
+  const r = +m[1].replace(",", "."), n = +m[2];
+  return r >= 4.5 && n >= 20 ? `${String(r).replace(".", ",")} из 5 по ${n} ${plural(n, "оценке", "оценкам", "оценкам")}` : "";
+};
 const CHEAT = [
  ["Секретарь", [
-  ["Взял администратор", "Добрый день. Это {me}, по поводу «{name}» в Google и 2ГИС.\nСоедините с владельцем. Как его зовут?"],
-  ["«По какому вопросу?»", "По заявкам из Google. Вас там сейчас почти не видно, клиенты уходят к соседям.\nЭто решает владелец. Когда его лучше застать?"],
-  ["«Скиньте в директ / на почту»", "Скину. Но там два вопроса, ответ на которые знает только владелец.\nОн когда на месте — в обед или вечером?"],
-  ["«Его нет»", "Понял. Как его зовут и во сколько набрать?\nИли дайте его WhatsApp — напишу в две строки.\n→ Итог «Не тот человек», в заметку — имя и когда застать."],
-  ["«Номер руководителя не даём»", "Хорошо. Тогда запишите номер Ануара: +7 778 009 50 29.\nПередайте: звонили насчёт заявок из Google для «{name}».\nКак вас зовут? Сошлюсь на вас."]]],
+  ["Взял администратор", "Здравствуйте! Это {me}. Понимаю, у вас работа, поэтому один вопрос:\nкто у вас решает по сайту, и как к нему обращаться?"],
+  ["«По какому вопросу?»", "Люди ищут «{niche} {city}» в Google, а «{name}» там обходят те, у кого есть сайт.\nХочу показать это владельцу. Его лучше застать днём или вечером?"],
+  ["«Скиньте в директ / на почту»", "Конечно, скину. Чтобы не потерялось среди заказов — как зовут владельца?\nНаписать ему на этот номер или есть другой?"],
+  ["«Его нет»", "Понял. Как его зовут? Мне набрать сегодня вечером или завтра утром?\n→ Итог «Не тот человек», в заметку — имя и когда застать."],
+  ["«Номер руководителя не даём»", "И правильно. Тогда запишите номер Ануара: +7 778 009 50 29.\nПередайте одну фразу: «Нас не находят в Google, есть как это исправить».\nА вас как зовут? Скажу, что вы помогли."]]],
  ["Открытие", [
-  ["Первые 15 секунд", "Здравствуйте. Меня зовут {me}, мы делаем сайты для бизнеса.\nВы владелец «{name}»?\n→ Дождись ответа.\nЗвоню по делу. Набрал в Google «{niche} {city}» — вас там нет. Первыми стоят конкуренты.\n→ Пауза. Дай ответить, потом вопросы."],
-  ["Зацепка: нет сайта", "В Google по «{niche} {city}» вас нет. Там стоят те, у кого сайт.\nЭти клиенты уходят к ним, даже не узнав про вас."],
-  ["Зацепка: слабый сайт", "Открыл ваш сайт с телефона. Грузится долго, кнопки мелкие.\nЧеловек закрывает и идёт к соседям."],
-  ["Зацепка: запись только в директ", "Запись у вас только через директ.\nВечером человек пишет, ответа нет — и он уже у других."],
-  ["Зацепка: конкуренты", "Ваши соседи в 2ГИС уже с сайтами.\nЧеловек сравнивает и выбирает тех, где цены и запись видны сразу."],
-  ["«Я занят»", "Понял, тогда коротко. Набрать сегодня после шести или завтра с утра?\n→ Итог «Перезвонить» и выбери день."]]],
+  ["Первые 15 секунд", "Здравствуйте! Это «{name}»?\n→ Дождись «да». Первая фраза нужна только для того, чтобы тебе ответили.\nМеня зовут {me}. Увидел вас в 2ГИС. Вы владелец?\n→ Да: «Понимаю, вы заняты, поэтому коротко». Нет: раздел «Секретарь»."],
+  ["По-казахски", "Сәлеметсіз бе! Бұл «{name}» ме?\nМенің атым {me}. Сіздерді 2ГИС-тен көрдім, бірақ сайттарыңыз жоқ екен. Қысқаша айтайын ба, әлде кешірек хабарласайын ба?\n→ Если трудно продолжать: «Кешіріңіз, орысша сөйлесек бола ма?»"],
+  ["Зацепка: нет сайта", "Отзывы у вас есть, а сайта я не нашёл.\nПредставьте: человек ищет «{niche} {city}», открывает двоих. У одного цены и кнопка записи, у вас — ничего. Кому он напишет?"],
+  ["Зацепка: слабый сайт (только если сам открыл его)", "Открыл ваш сайт с телефона и сам не сразу нашёл, как записаться.\nКлиент столько искать не будет — закроет и напишет следующему."],
+  ["Зацепка: запись только в директ", "Вечер, человек хочет записаться, пишет в директ. Вы заняты или уже спите.\nОн ждёт десять минут и пишет следующему."],
+  ["Зацепка: соседи уже с сайтом (только если проверил)", "Мы сейчас обзваниваем таких, как вы, в городе {city}. Кто-то первым начнёт забирать людей из Google.\nХочу, чтобы это были вы."],
+  ["«Я занят»", "Понял, не отвлекаю. Мне набрать сегодня после шести или завтра с утра?\n→ Итог «Перезвонить» и выбери день."]]],
  ["Вопросы клиенту", [
-  ["1. Откуда клиенты", "Клиенты сейчас в основном откуда? Instagram, 2ГИС, сарафан?\n→ Слушай. Ответ — в заметку."],
-  ["2. Средний чек", "А средний заказ у вас примерно сколько?\n→ Запиши. Пригодится Ануару и тебе на «дорого»."],
-  ["3. Готовы брать больше", "Если придёт плюс 5–10 заявок в месяц — потянете? Мастера, время есть?\n→ «Да» — переходи к предложению. «Не потянем» — см. «Клиентов и так хватает»."]]],
+  ["1. Откуда клиенты", "А новые клиенты у вас сейчас больше откуда: из Instagram или из 2ГИС?\n→ Слушай. Ответ — в заметку."],
+  ["2. Средний чек", "А средний чек у вас примерно какой?\n→ Запиши. Пригодится на «дорого»."],
+  ["3. Готовы брать больше", "Если придёт ещё 5–10 человек в месяц — успеете всех принять?\n→ «Да» — переходи к предложению. «Не успеем» — см. «Клиентов и так хватает»."]]],
  ["Что предлагаем и передача", [
-  ["Предложение + передача Ануару", OFFER + "\n" + CLOSE],
-  ["Выбор без выбора", "Ануару написать сегодня или завтра с утра?"],
-  ["Кто ещё решает", "Кроме вас кто-то ещё решает по таким вопросам? Добавить его в переписку?"],
-  ["Цена и оплата", PRICE],
-  ["Примеры работ", "Наши работы — на anuarstudio.vercel.app. Ануар скинет пример под вашу сферу."],
-  ["После «да»", "Договорились. Ануар напишет сегодня или завтра утром.\nСохраните номер: +7 778 009 50 29, Ануар. Хорошего дня."]]],
+  ["1. Снять заботы", "Тогда всё просто: сайт делаем мы, от вас только фото и цены.\nПервый месяц после запуска цены и фото правим бесплатно."],
+  ["2. Не дорассказать", "И я уже вижу, что у вас стоит поставить на самый верх.\n→ Пауза. Спросят «что?» — «Это лучше увидеть. Ануар покажет прямо на вашем примере»."],
+  ["3. Вопрос без «нет»", CLOSE],
+  ["Кто ещё решает", "Прислать пример только вам или сразу и тому, с кем вы это решаете?"],
+  ["Цена — когда спросили", PRICE + "\nПрислать пример сегодня или завтра?"],
+  ["После «да»", "Отлично. Ануар напишет, от вас пока ничего не нужно.\nСохраните номер, чтобы не принять за рекламу: +7 778 009 50 29. Хорошего дня!"]]],
  ["Возражения", [
-  ["«Ничего не надо / не интересно»", "Понял, вам таких звонков много. Один вопрос — и отпущу.\nКогда человек ищет «{niche} {city}» в Google, он вас находит?\n→ «Нет / не знаю»: «Вот это и чиним. Ануар за пять минут покажет в WhatsApp. Написать ему?»\n→ Бросили трубку или второе «нет» — «Отказ» → «Не нужно». Не перезванивай."],
-  ["«Клиенты из Instagram / 2ГИС / сарафана»", "Отлично, значит, вас знают и любят. Instagram никто не трогает.\nНо в Google ищут те, кто о вас ещё не слышал. Там сейчас ваши конкуренты.\nСайт — это ещё один поток к тому, что уже работает.\nПусть Ануар покажет, как это выглядит у бизнеса как ваш. На этот WhatsApp?"],
-  ["«У нас уже есть сайт»", "Хорошо, что есть. Заявки с него приходят? Сколько в месяц?\n→ «Мало / не знаю»: «Я открыл его с телефона — он медленный, записаться неудобно. Ануар посмотрит и скажет, что поправить. Скинуть ему ваш номер?»\n→ Сайт свежий и заявки идут — поблагодари, «Отказ» → «Есть сайт»."],
-  ["«Сколько стоит? Цену сразу»", "Честный вопрос.\n" + PRICE + "\nЕму написать на этот номер?"],
-  ["«Нет денег / не сезон / дорого»", "Понимаю, сейчас все считают деньги.\nВы сказали, средний заказ около ___. Сайт окупается с одного-двух клиентов, а работает годами.\nА в несезон как раз готовятся: к сезону вас уже будут находить в Google.\nПусть Ануар посчитает — решите, когда увидите цифры. Написать ему?\n→ Всё равно нет — «Отказ» → «Дорого»."],
-  ["«Скиньте на почту / в WhatsApp»", "Скину. Только общий прайс вы и так видели у всех.\nАнуар пришлёт пример под вашу сферу и цену под вас.\nЧтобы он не гадал: вам важнее запись онлайн или чтобы находили в Google?\n→ Ответ в заметку. «Передаю Ануару, он напишет сегодня. На этот номер?» → «Договорились»."],
-  ["«Надо подумать»", "Конечно. О чём именно — о цене или нужен ли сайт вообще?\n→ Ответь по пункту. Если всё равно «подумаю»: «Пусть Ануар скинет пример, посмотрите спокойно». Итог «Думает» — напомню через 2 дня."],
-  ["«Посоветуюсь с партнёром / мужем / женой»", "Правильно. Чтобы было что показать, Ануар скинет пример и цену в WhatsApp.\nНа этот номер?"],
-  ["«Клиентов и так хватает»", "Это здорово. Тогда сайт экономит время.\nЦены и запись видны сразу, администратор меньше отвечает в директ одно и то же.\nПоказать, как это выглядит? Ануар скинет пример."],
-  ["«Делали сайт — не работал / обманули»", "Понимаю, неприятно. Поэтому вторую половину платите, только когда сайт готов и нравится.\nПлюс месяц правок бесплатно. Пусть Ануар покажет работы — на этот номер?"],
-  ["«Сделаем сами на конструкторе»", "Можно. Но это время: собрать, наполнить, настроить Google.\nМы делаем под ключ, от вас только фото и цены. Пусть Ануар покажет пример?"],
-  ["«Мы через Kaspi / 2ГИС»", "Отлично, сайт это не заменяет. На нём будут кнопки на Kaspi, 2ГИС и WhatsApp.\nАнуар покажет, как это выглядит. Написать ему?"],
-  ["«Сколько по времени?»", "Зависит от того, как быстро пришлёте фото и цены. Точный срок скажет Ануар."],
-  ["«Можно скидку?»", "Скидки решает только Ануар. Передам, что вы спрашивали."],
-  ["«Откуда у вас мой номер?»", "Номер указан в 2ГИС и Instagram. Мы звоним бизнесам в вашем городе, у которых нет сайта."],
-  ["«Больше не звоните»", "Понял, больше не побеспокоим. Хорошего дня.\n→ «Отказ» → «Не нужно»."]]],
+  ["«Ничего не надо / не интересно»", "Понимаю, вам часто звонят. Один вопрос, и отпускаю:\nкогда новый человек ищет «{niche} {city}» в Google, он вас находит?\n→ «Нет / не знаю»: «Это мы и закрываем, от вас ничего не нужно. Пример прислать сегодня или завтра?»\n→ Второе «нет»: см. «После отказа»."],
+  ["После отказа — спросить обязательно", "Хорошо, не настаиваю. Только скажите честно, мне это поможет: в какой момент я вас потерял?\n→ Ответ дословно в заметку: по нему мы меняем скрипт. Итог «Отказ»."],
+  ["«Клиенты из Instagram / 2ГИС / сарафана»", "Это лучшее, что может быть: значит, вас советуют.\nИ вот кому-то вас посоветовали, он набрал название в Google — а там пусто или чужие.\nInstagram остаётся, сайт просто ловит этих людей. Пример прислать сегодня или завтра?"],
+  ["«У нас уже есть сайт»", "Здорово, значит, вы уже знаете, зачем он. А заявки с него приходят?\n→ «Мало / не знаю»: «Ануар посмотрит и скажет, что мешает людям записаться. Написать вам сегодня или завтра?»\n→ Заявки идут — порадуйся за них, «Отказ» → «Есть сайт»."],
+  ["«Сколько стоит?»", PRICE + "\nЧтобы назвал точнее: услуг у вас до десяти или больше?"],
+  ["«Дорого / нет денег / не сезон»", "Понимаю, сейчас все считают деньги.\nВы сказали, средний чек около ___. Посчитайте, сколько новых клиентов это окупают, — дальше сайт работает на вас.\nА в тихое время его как раз и делают: Google нужно время, чтобы вас найти, и к сезону вы уже там.\nДавайте сначала увидите пример, потом решите. Прислать сегодня или завтра?\n→ Всё равно нет — «Отказ» → «Дорого»."],
+  ["«Скиньте в WhatsApp»", "Конечно. Чтобы прислать не рекламу, а пример под вас:\nвам важнее, чтобы записывались сами или чтобы находили в Google?\n→ Ответ в заметку: «Понял. Прислать сегодня вечером или завтра утром?» → «Договорились»."],
+  ["«Надо подумать»", "Конечно, это ваши деньги. Чтобы было над чем думать: что смущает больше — цена или непонятно, как это будет выглядеть?\n→ Цена: ответ про «дорого». Вид: «Тогда посмотрите пример спокойно. Прислать сегодня или завтра?» Итог «Думает»."],
+  ["«Посоветуюсь с партнёром / мужем / женой»", "Правильно, такое вдвоём и решают. Показать проще, чем пересказывать.\nАнуар пришлёт пример, посмотрите вместе. Прислать сегодня, пока будете дома, или завтра?"],
+  ["«Клиентов и так хватает»", "Такое редко услышишь, поздравляю.\nТогда сайт нужен для вашего времени: человек сам видит цены и запись, и не надо по десять раз в день отвечать «сколько стоит».\nПоказать, как это выглядит? Скину сегодня или завтра."],
+  ["«Делали сайт — не работал / обманули»", "Обидно, понимаю, после такого и слушать не хочется.\nПоэтому сначала посмотрите пример, чтобы видеть, что получите. А после запуска месяц правим бесплатно.\nПрислать сегодня или завтра?"],
+  ["«Сделаем сами на конструкторе»", "Можно. Это несколько вечеров: собрать, наполнить, настроить Google.\nУ нас от вас только фото и цены. Прислать пример, чтобы было с чем сравнить?"],
+  ["«Мы через Kaspi / 2ГИС»", "И отлично, это остаётся. На сайте будут кнопки на ваш Kaspi, 2ГИС и WhatsApp: всё в одном месте.\nПрислать пример сегодня или завтра?"],
+  ["«Сколько по времени?»", "Зависит от того, как быстро будут фото и цены. Точный срок скажет Ануар."],
+  ["«Можно скидку / частями?»", "Это решает только Ануар. Передам, что вы спрашивали."],
+  ["«Это развод?»", "Понимаю, звонков сейчас много, и правильно проверять. Платить ничего не нужно, просто посмотрите наши работы: anuarstudio.vercel.app.\nСсылку прислать в WhatsApp сейчас или вечером?"],
+  ["«Позвоните через месяц»", "Хорошо, запишу. Чтобы через месяц было что обсуждать, пример прислать сейчас или вечером?\n→ Итог «Перезвонить», выбери дату."],
+  ["«Откуда у вас мой номер?»", "Он указан у вас в 2ГИС. Звоню тем, у кого не увидел своего сайта."],
+  ["«Больше не звоните»", "Понял, извините, что отвлёк. Хорошего дня.\n→ «Отказ» → «Не нужно»."]]],
+ ["Как убеждать", [
+  ["Одна цель на звонок", "Перед каждой фразой знай, что ты хочешь, чтобы человек сделал. В звонке это одно: согласился получить пример в WhatsApp."],
+  ["Говори о них, а не о нас", "Не «мы делаем сайты», а «вас найдут», «ваши клиенты увидят цены». Начинай с хорошего, что правда видишь: отзывы, оценка."],
+  ["Снимай заботы", "Человек занят и устал. Каждая фраза должна убирать дела, а не добавлять: «всё делаем мы, от вас только фото»."],
+  ["Потеря сильнее выгоды", "Не «получите клиентов», а короткая история, как клиент уходит к другому. Спокойно, без запугивания и без нравоучений."],
+  ["Не объясняй всё", "Расскажешь всё — кивнут и забудут. Оставь вопрос открытым: «уже вижу, что у вас поставить первым»."],
+  ["Заканчивай выбором из двух «да»", "Не «вам интересно?», а «сегодня вечером или завтра утром?»."],
+  ["Своими словами", "Скрипт — это опора, а не бумажка. Звучи как ты: живо и на равных. Пробуй фразы по-разному и смотри, где чаще соглашаются."]]],
  ["Нельзя", [
-  ["Стоп-фразы", "«Удобно ли говорить?», «Хочу вам предложить», «Мы команда профессионалов», «Индивидуальный подход», «Уникальное предложение». Сразу к делу."],
-  ["Как говорить", "Коротко, на равных, без заискивания. Сказал фразу — пауза, дай ответить. Не перебивай и не спорь."],
-  ["Не обещать", "Первое место в Google, число клиентов, сроки, скидки, «бесплатно». Это решает Ануар."],
-  ["Не придумывать", "Клиентов, отзывы и цифры. Спросят, сколько клиентов: «Ануар покажет работы, посмотрите сами»."],
+  ["Стоп-фразы", "«Удобно ли говорить?», «Хочу вам предложить», «Мы команда профессионалов», «Индивидуальный подход», «Уникальное предложение»."],
+  ["Не обещать", "Первое место в Google, число клиентов, сроки, скидки, оплату частями, «бесплатный сайт». Это решает Ануар."],
+  ["Не придумывать", "Клиентов, отзывы, цифры, «осталось два места», «акция до пятницы». Спросят про клиентов: «Ануар покажет работы, посмотрите сами»."],
   ["Цена", "Ниже 50 000 не называем. Точную цену считает Ануар."]]]];
-const cheatOf = (g, q) => CHEAT.find(x => x[0] === g)[1].find(x => x[0] === q)[1];
-/* скрипт под нишу: зацепка, вопрос о клиентах, что будет на сайте и свои возражения. Без цифр и выдуманных кейсов. */
+/* скрипт под нишу: история-потеря, первый вопрос, что будет на сайте, что поставить первым и свои возражения */
 const NICHES = {
  salon: {t: "Салон и красота", re: /салон|ногт|маник|педик|бров|ресниц|барбер|парикм|космет|массаж|спа|spa|эпиляц|визаж|nail|beauty|лаш|татуаж|солярий/i,
-  hook: "Человек ищет мастера в Google вечером, когда директ уже никто не читает.\nЕсли нет страницы с ценами и записью, он пишет тем, у кого она есть.",
-  q: "Сейчас записываются в основном через директ или по телефону? Администратор успевает всем отвечать?",
-  site: "прайс по услугам, фото работ, мастера и запись в WhatsApp в одну кнопку",
-  obj: [["«Всё через Instagram, нам хватает»", "Instagram оставляем, он работает. Сайт — для тех, кто ищет «{niche} {city}» в Google и вас ещё не знает.\nВ шапке профиля будет ссылка: прайс и запись в одном месте, меньше одинаковых вопросов в директ.\nАнуар покажет, как это выглядит. Написать ему?"],
-   ["«Мы на Dikidi / YCLIENTS»", "Отлично, онлайн-запись оставляем. На сайте будет кнопка прямо на вашу запись.\nСайт нужен, чтобы вас нашли в Google, а записываются там же, где сейчас. Показать пример?"],
-   ["«Мастера сами ведут клиентов»", "Понятно. На сайте можно показать каждого мастера с его работами и кнопкой записи к нему.\nАнуар скинет пример. На этот номер?"]]},
+  hook: "Представьте: вечер, человек ищет мастера на завтра. У одного салона сразу прайс, фото работ и кнопка записи.\nУ вас — надо писать в директ и ждать. Он записывается туда.",
+  q: "Сейчас записываются больше через директ или звонят?",
+  site: "прайс по услугам, фото работ, мастера и запись в WhatsApp в одну кнопку", pick: ["прайс", "фото работ"],
+  obj: [["«Всё через Instagram, нам хватает»", "Instagram у вас рабочий, его не трогаем. Но кто набрал «{niche} {city}» в Google, ваш Instagram может и не увидеть.\nА ещё меньше «сколько стоит?» в директе: прайс открывается по ссылке из профиля.\nПример прислать сегодня или завтра?"],
+   ["«Мы на Dikidi / YCLIENTS»", "Отлично, запись остаётся там же. Сайт просто приводит к этой кнопке людей из Google.\nПрислать пример сегодня или завтра?"],
+   ["«Мастера сами ведут клиентов»", "Тогда каждому мастеру своя карточка: его работы и кнопка записи к нему. Мастерам это нравится.\nПрислать пример на этот номер сегодня или завтра?"]]},
  food: {t: "Кафе и еда", re: /кафе|ресторан|кофе|кофейн|пекар|кондитер|торт|доставк|пицц|суши|фастфуд|бургер|шаурм|столов|(^|\s)бар($|\s)|кейтер|выпечк|еда/i,
-  hook: "Люди ищут «{niche} рядом» в Google и смотрят меню и цены до того, как прийти.\nЕсли меню нигде нет, выбирают тех, у кого оно открывается сразу.",
-  q: "Заказы сейчас откуда: зал, доставка, телефон, WhatsApp?",
-  site: "меню с ценами и фото, заказ или бронь в WhatsApp, адрес с маршрутом в 2ГИС, часы работы",
-  obj: [["«Мы на Glovo / Wolt / Яндекс Еде»", "Агрегаторы оставляем. На сайте будет меню и прямой заказ в WhatsApp — без их комиссии для тех, кто знает вас.\nАнуар покажет пример. Написать ему?"],
-   ["«Меню часто меняется»", "Меню на сайте правится быстро. Первый месяц правки бесплатно, дальше Ануар скажет, как удобнее.\nПоказать, как это выглядит?"],
-   ["«К нам и так ходят, место проходное»", "Хорошо. Сайт — для тех, кто ещё не был рядом: ищут в Google, где поесть, и сравнивают меню.\nАнуар скинет пример. На этот номер?"]]},
+  hook: "Представьте: компания решает, где посидеть вечером. Открывают меню одного места, смотрят цены и фото — и уже едут.\nА ваше меню не нашли, и про вас просто не вспомнили.",
+  q: "Гости у вас больше приходят сами или заказывают доставку?",
+  site: "меню с ценами и фото, заказ или бронь в WhatsApp, маршрут в 2ГИС и часы работы", pick: ["меню", "фото блюд"],
+  obj: [["«Мы на Glovo / Wolt / Яндекс Еде»", "Их оставляйте. А кто уже вас знает, будет заказывать напрямую в WhatsApp — и комиссия остаётся у вас.\nПрислать пример сегодня или завтра?"],
+   ["«Меню часто меняется»", "Тем более: в сторис старое меню не найти, а на сайте оно всегда одно и свежее. Первый месяц правим бесплатно.\nПрислать пример?"],
+   ["«К нам и так ходят, место проходное»", "Это здорово. А те, кто не проходит мимо, выбирают по телефону из дома — и вот их сейчас забирают другие.\nПрислать пример сегодня или завтра?"]]},
  dental: {t: "Стоматология и медицина", re: /стомат|дент|зуб|клиник|медиц|врач|оптик|лор|гинек|узи|анализ|ветерин|психолог/i,
-  hook: "Перед тем как записаться к врачу, люди ищут клинику в Google и смотрят услуги, цены и врачей.\nКогда сайта нет, доверие получают те, у кого всё это видно.",
-  q: "Пациенты приходят в основном по рекомендации или находят вас сами?",
-  site: "услуги и цены, врачи с опытом и фото, запись в WhatsApp, адрес и часы работы",
-  obj: [["«У нас и так полная запись»", "Это хорошо. Тогда сайт отвечает на частые вопросы: цены, врачи, как добраться. Администратор меньше занят телефоном.\nПоказать пример? Ануар скинет."],
-   ["«Медицинскую рекламу нельзя»", "Мы не делаем рекламу с обещаниями. На сайте только факты: услуги, цены, врачи, лицензия, контакты.\nТочнее расскажет Ануар. Написать ему?"],
-   ["«Сайт делает головной офис / франшиза»", "Понял. Тогда это решает не филиал — подскажете, кому позвонить в головном офисе?\n→ Имя и номер в заметку, итог «Не тот человек»."]]},
+  hook: "Представьте: у человека болит зуб, он ищет клинику. У одной видно врачей, цены и как записаться.\nУ вас ничего этого нет, а наугад к врачу не ходят.",
+  q: "Пациенты больше приходят по рекомендации или находят вас сами?",
+  site: "услуги и цены, врачи с опытом и фото, запись в WhatsApp, адрес и часы работы", pick: ["врачей", "цены"],
+  obj: [["«У нас и так полная запись»", "Это лучшая реклама. Тогда сайт разгружает администратора: цены, врачи и адрес видны без звонка.\nПрислать пример сегодня или завтра?"],
+   ["«Медицинскую рекламу нельзя»", "И не будем: никаких обещаний, только факты — услуги, цены, врачи, лицензия, контакты.\nПрислать, как это выглядит?"],
+   ["«Сайт делает головной офис / франшиза»", "Понял, тогда не буду вас грузить. Кому в головном офисе это передать?\n→ Имя и номер в заметку, итог «Не тот человек»."]]},
  auto: {t: "Авто", re: /^(?!.*автошкол).*(авто|(^|\s)сто($|\s)|шиномонт|автомой|детейл|кузов|запчаст|эвакуат|вулкан|тониров|развал|car)/i,
-  hook: "Когда машина ломается, человек ищет «{niche} {city}» в Google прямо с телефона и звонит первым, у кого видны цены и адрес.",
-  q: "Клиенты сейчас откуда: проезжают мимо, 2ГИС, знакомые?",
-  site: "услуги и цены, кнопка «позвонить» и запись в WhatsApp, адрес с маршрутом в 2ГИС, часы работы",
-  obj: [["«Цены на ремонт не напишешь, всё по ситуации»", "Можно указать «от» и самые частые работы. Остальное — кнопка «спросить в WhatsApp» с фото поломки.\nАнуар покажет, как это у других сделано. Написать ему?"],
-   ["«Мы в гараже, нам сайт не нужен»", "Понимаю. Сайт как раз показывает, что вы настоящий сервис: адрес, фото, отзывы из 2ГИС.\nАнуар скинет пример. На этот номер?"]]},
+  hook: "Представьте: у человека застучало в машине, он на обочине ищет «{niche} {city}».\nЗвонит первому, у кого видно адрес, услуги и кнопку «позвонить». Пока это не вы.",
+  q: "Клиенты больше едут мимо или ищут вас в 2ГИС?",
+  site: "услуги и цены «от», кнопка «позвонить» и запись в WhatsApp, маршрут в 2ГИС и часы работы", pick: ["услуги с ценами", "фото работ"],
+  obj: [["«Цены на ремонт не напишешь, всё по ситуации»", "И не надо. Пишем «от» на частые работы, а остальное — кнопка «спросить в WhatsApp» с фото поломки.\nПрислать пример сегодня или завтра?"],
+   ["«Мы в гараже, нам сайт не нужен»", "Руки важнее вывески, согласен. Но новый человек не знает ваших рук: ему нужны фото работ, адрес и отзывы.\nПрислать пример на этот номер?"]]},
  fitness: {t: "Фитнес и спорт", re: /фитнес|спорт|(^|\s)зал|тренаж|йог|пилат|танц|бокс|единобор|бассейн|кроссфит|секци|стретч/i,
-  hook: "Перед тем как купить абонемент, люди ищут зал в Google и сравнивают расписание, цены и тренеров.\nКогда этого нет на виду, пишут туда, где всё понятно сразу.",
-  q: "Новые клиенты приходят откуда? Есть пробное занятие?",
-  site: "расписание, абонементы и цены, тренеры, запись на пробное в WhatsApp",
-  obj: [["«Расписание в Instagram в сторис»", "Сторис пропадают через сутки. На сайте расписание и цены лежат всегда, на них можно дать ссылку.\nАнуар покажет пример. Написать ему?"],
-   ["«Сейчас не сезон»", "Самое время подготовиться: к сезону страница уже будет в Google.\nПусть Ануар посчитает, решите спокойно. На этот номер?"]]},
+  hook: "Представьте: человек в понедельник решил заняться собой. Нашёл зал с расписанием и ценами — и сегодня же записался.\nДо вас он не дошёл, потому что всё это надо было спрашивать.",
+  q: "Новые люди приходят больше из Instagram или по знакомым?",
+  site: "расписание, абонементы и цены, тренеры, запись на пробное в WhatsApp", pick: ["расписание", "цены"],
+  obj: [["«Расписание в Instagram в сторис»", "Сторис живут сутки, а человек ищет, когда ему удобно. На сайте расписание лежит всегда, ссылку можно кинуть в любой чат.\nПрислать пример сегодня или завтра?"],
+   ["«Сейчас не сезон»", "Самое время: пока тихо, всё спокойно сделаем, а к наплыву вы уже будете в Google.\nПрислать пример сегодня или завтра?"]]},
  shop: {t: "Магазин", re: /магазин|бутик|цвет|одежд|обув|мебел|ткан|игруш|подар|косметик[аи] магазин|сантех|строймат|оптом|товар|ювелир|оптик|шоп|shop|ателье|окна/i,
-  hook: "Люди ищут товар в Google и хотят сразу видеть ассортимент и цены.\nЕсли каталог только в директе, они покупают там, где его видно.",
-  q: "Продаёте больше в магазине, через Instagram или Kaspi?",
-  site: "каталог с ценами и фото, заказ в WhatsApp, доставка и самовывоз, адрес",
-  obj: [["«Продаём на Kaspi, нам хватает»", "Kaspi оставляем. На сайте будет кнопка на ваш Kaspi и заказ в WhatsApp — для тех, кто ищет вас в Google.\nАнуар покажет пример. Написать ему?"],
-   ["«Товаров много, каталог не собрать»", "Можно начать с главных категорий и хитов, остальное добавлять потом.\nТочнее объём оценит Ануар. На этот номер?"]]},
+  hook: "Представьте: человеку нужен подарок сегодня. Он открывает магазин, где сразу видно, что есть и почём, и пишет туда.\nУ вас надо спрашивать цену в директе — он не будет.",
+  q: "Продаёте больше в самом магазине или через Instagram?",
+  site: "каталог с ценами и фото, заказ в WhatsApp, доставка, самовывоз и адрес", pick: ["хиты продаж", "новинки"],
+  obj: [["«Продаём на Kaspi, нам хватает»", "Kaspi оставляем, на сайте будет кнопка на него. А прямые заказы в WhatsApp — без комиссии.\nПрислать пример сегодня или завтра?"],
+   ["«Товаров много, каталог не собрать»", "Весь и не нужно: берём главные разделы и хиты, от вас только фото. Остальное добавите потом.\nПрислать пример?"]]},
  general: {t: "Общий", re: /.^/,
-  hook: "В Google по «{niche} {city}» первыми стоят те, у кого есть сайт.\nКлиенты, которые вас ещё не знают, уходят к ним.",
-  q: "Клиенты сейчас в основном откуда? Instagram, 2ГИС, сарафан?",
-  site: "услуги и цены, запись или заказ в WhatsApp в одну кнопку, маршрут в 2ГИС",
+  hook: "Представьте: человек ищет «{niche} {city}», открывает двоих. У одного цены и кнопка «написать», второго он даже не нашёл.\nСейчас второй — это вы.",
+  q: "А новые клиенты у вас сейчас больше откуда: из Instagram или из 2ГИС?",
+  site: "услуги и цены, запись или заказ в WhatsApp в одну кнопку, маршрут в 2ГИС", pick: ["цены", "фото работ"],
   obj: []}};
 const NICHE_KEYS = Object.keys(NICHES);
 const nicheOf = l => NICHE_KEYS.find(k => NICHES[k].re.test((l && l.niche || "") + " " + (l && l.name || ""))) || "general";
 let guideNiche = "";
+/* «Говори так» на карточке звонка: шаги по порядку */
 function cheatShort(l) {
-  const N = NICHES[nicheOf(l)];
-  return `<div class="meta">Скрипт: ${esc(N.t)}</div><p>${fill(cheatOf("Открытие", "Первые 15 секунд").split("\n").slice(0, 3).join("\n"), l)}</p><p>${fill(N.hook, l)}</p><p class="meta">Потом 3 вопроса:</p><p>${fill(N.q, l)}<br>${CHEAT.find(x => x[0] === "Вопросы клиенту")[1].slice(1).map(([q, a]) => fill(a.split("\n")[0], l)).join("<br>")}</p><p>${fill("Мы делаем сайт под ваш бизнес: " + N.site + ".\nИ настраиваем, чтобы вас находили в Google по запросу «{niche} {city}». Месяц после запуска правим цены и фото бесплатно.\n" + CLOSE, l)}</p>${N.obj.length ? `<p class="meta">Частые возражения в этой нише:</p>${N.obj.map(([q, a]) => `<details class="qa nq"><summary>${esc(q)}</summary><p>${fill(a, l)}</p></details>`).join("")}` : ""}`;
+  const N = NICHES[nicheOf(l)], p = praise(l);
+  const step = (t, txt) => `<h4>${t}</h4><p>${fill(txt, l)}</p>`;
+  const q23 = CHEAT.find(x => x[0] === "Вопросы клиенту")[1].slice(1).map(([, a]) => a.split("\n")[0]);
+  return `<div class="meta">Скрипт: ${esc(N.t)} · после каждого вопроса молчи и слушай</div>
+  ${step("1. Контакт", "Здравствуйте! Это «{name}»?\n→ Дождись «да».")}
+  ${step("2. Про них", "Меня зовут {me}. Увидел вас в 2ГИС" + (p ? ": " + p + " — вас явно любят" : "") + ". Вы владелец?\n→ Да: «Понимаю, вы заняты, поэтому коротко».")}
+  ${step("3. Что они теряют", N.hook)}
+  ${step("4. Три вопроса, по одному", [N.q, ...q23].join("\n"))}
+  ${step("5. Снимаем заботы", "Тогда всё просто: сайт делаем мы, от вас только фото и цены. На нём будет " + N.site + ".\nИ я уже вижу, что у вас стоит поставить на самый верх.")}
+  ${step("6. Вопрос без «нет»", CLOSE)}
+  ${step("Спросили цену", PRICE)}
+  ${step("Отказали", "Только скажите честно: в какой момент я вас потерял?")}
+  ${N.obj.length ? `<h4>Частые возражения в этой нише</h4>${N.obj.map(([q, a]) => `<details class="qa nq"><summary>${esc(q)}</summary><p>${fill(a, l)}</p></details>`).join("")}` : ""}`;
 }
 const GUIDE = [
  ["Как пользоваться", `<ol>
@@ -1599,8 +1658,8 @@ const GUIDE = [
  ["Что продаём", `<p><b>Сайт-визитка за 50 000 ₸.</b> Входит:</p><ul>
   <li>услуги и цены на одной странице;</li><li>запись или заказ в WhatsApp в одно нажатие;</li><li>адрес с маршрутом в 2ГИС;</li><li>ссылка на Instagram;</li>
   <li>аккуратная мобильная версия;</li><li>SEO, чтобы находили в Google по запросу «ниша + город»;</li><li>месяц бесплатных правок после запуска (цены, фото, тексты).</li></ul>`],
- ["Оплата и правила", `<ul><li>Оплата 50/50: половина до старта, половина когда сайт готов и нравится.</li>
-  <li>Скидки и сроки решает только Ануар. Цену ниже 50 000 не называем.</li>
+ ["Оплата и правила", `<ul><li>Скидки, оплату частями и сроки решает только Ануар, сами не предлагаем.</li>
+  <li>Цену ниже 50 000 не называем.</li>
   <li>Пример сайта под клиента и точную цену показывает Ануар. Звонящий не обещает «бесплатно».</li>
   <li>Не придумываем клиентов, отзывы и цифры.</li></ul>`],
 ["Премия", `<p><b>+500 ₸</b> за каждую веху «договорились» за месяц: 2, 5, 10, дальше каждые 5 (15, 20, 25…).</p><p>Например, 10 «договорились» за месяц = 1 500 ₸. Считаются только честно отмеченные итоги, с 1-го числа заново. Прогресс — вверху на вкладке «Звонить» и в «Статистике». Бот поздравляет в группе с каждой вехой.</p>`],
@@ -1650,23 +1709,53 @@ function confetti() {
 /* ---------- шторки итога ---------- */
 function openSheet(html, id) {
   const s = $("#sheetIn"), sh = $("#sheet"), was = sh.classList.contains("on");
-  s.innerHTML = html; s.dataset.id = id || ""; s.dataset.via = ""; s.dataset.gk = ""; s.classList.toggle("swap", was); s.style.transform = "";
-  sh.classList.add("on"); s.scrollTop = 0;
+  if (rec) rec.stop();
+  s.innerHTML = `<button class="x" data-close aria-label="Закрыть">✕</button>` + html; s.dataset.id = id || ""; s.dataset.via = ""; s.dataset.gk = ""; delete s.dataset.dealid; delete s.dataset.leadid;
+  s.classList.toggle("swap", was); s.classList.remove("drag"); s.style.transform = "";
+  sh.classList.add("on"); document.documentElement.classList.add("lock"); s.scrollTop = 0;
 }
-/* шторка закрывается свайпом вниз, как в iOS */
+/* шторка закрывается свайпом вниз, как в iOS. Тянуть можно только за верхний край: жест по полям и тексту её не сдвигает.
+   touchcancel обязателен: в приложении на iPhone система забирает жест себе, и без отмены шторка оставалась уехавшей вниз. */
 (() => {
   const s = $("#sheetIn"); let y0 = null, dy = 0, t0 = 0;
-  s.addEventListener("touchstart", e => { if (s.scrollTop > 0 || e.target.closest("input,textarea,select")) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); }, {passive: true});
-  s.addEventListener("touchmove", e => { if (y0 == null) return; dy = e.touches[0].clientY - y0; if (dy > 0) { s.classList.add("drag"); s.style.transform = `translate3d(0,${dy}px,0)`; } }, {passive: true});
-  s.addEventListener("touchend", () => {
-    if (y0 == null) return; y0 = null; s.classList.remove("drag"); s.style.transform = "";
-    if (dy > 110 || (dy > 40 && dy / Math.max(1, Date.now() - t0) > .6)) { buzz(); closeSheet(); }
+  const reset = () => { y0 = null; dy = 0; s.classList.remove("drag"); s.style.transform = ""; };
+  s.addEventListener("touchstart", e => {
+    reset();
+    if (e.touches.length > 1 || s.scrollTop > 0 || e.target.closest("input,textarea,select,button,a")) return;
+    if (e.touches[0].clientY - s.getBoundingClientRect().top > 90) return;
+    y0 = e.touches[0].clientY; t0 = Date.now();
   }, {passive: true});
+  s.addEventListener("touchmove", e => {
+    if (y0 == null) return;
+    if (e.cancelable) e.preventDefault();
+    dy = Math.max(0, e.touches[0].clientY - y0); s.classList.add("drag"); s.style.transform = `translate3d(0,${dy}px,0)`;
+  }, {passive: false});
+  s.addEventListener("touchend", () => {
+    if (y0 == null) return;
+    const d = dy, fast = d / Math.max(1, Date.now() - t0) > .6; reset();
+    if (d > 110 || (d > 40 && fast)) { buzz(); closeSheet(); }
+  }, {passive: true});
+  s.addEventListener("touchcancel", reset, {passive: true});
+  document.addEventListener("visibilitychange", reset);
 })();
-function closeSheet() { $("#sheet").classList.remove("on"); }
+/* клавиатура iPhone: поднимаем шторку над ней, а после закрытия возвращаем экран на место */
+const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "");
+function kbFit() {
+  const v = window.visualViewport; if (!v) return;
+  const kb = Math.round(innerHeight - v.height - v.offsetTop);
+  $("#sheet").style.bottom = typing() && v.scale < 1.05 && kb > 80 ? kb + "px" : "";
+}
+if (window.visualViewport) { visualViewport.addEventListener("resize", kbFit); visualViewport.addEventListener("scroll", kbFit); }
+document.addEventListener("focusout", () => setTimeout(() => { if (!typing()) { kbFit(); scrollTo(scrollX, scrollY); } }, 150));
+function closeSheet() {
+  if (rec) rec.stop();
+  const f = document.activeElement; if (f && f.closest && f.closest("#sheet")) f.blur();
+  const s = $("#sheetIn"); s.classList.remove("drag"); s.style.transform = "";
+  $("#sheet").classList.remove("on"); $("#sheet").style.bottom = ""; document.documentElement.classList.remove("lock");
+}
 function resultSheet(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
-  openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>
+  openSheet(`<h3>Как прошёл звонок?</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}</div>${hoursLine(l)}
   <div class="row voicebox"><textarea id="nt" rows="2" placeholder="Заметка: что сказали, как зовут (необязательно)">${esc(l.note)}</textarea>${micBtn("nt")}</div>
   <label class="chk"><input type="checkbox" id="ntTask"> 📌 Передать заметку ${esc(ADMIN_N())} задачей (бот + группа)</label>
   <div class="res row">
@@ -1685,7 +1774,7 @@ function resultSheet(id) {
   <button class="skip" data-close>Закрыть</button>`, id);
 }
 function laterSheet(id) {
-  openSheet(`<h3>Когда перезвонить?</h3><div class="days row">
+  openSheet(`<h3>Когда перезвонить?</h3>${hoursLine(leads.find(x => x.id === id))}<div class="days row">
   <button class="b" data-day="0">Сегодня</button><button class="b" data-day="1">Завтра</button><button class="b" data-day="2">Послезавтра</button></div>
   <div class="row"><input type="date" id="dd" min="${today()}" aria-label="Другая дата"><button class="b" data-day="x">Сохранить дату</button></div>
   <label class="lb" for="dt">Во сколько? Бот напомнит в Telegram (необязательно)</label><input type="time" id="dt">
@@ -1742,38 +1831,55 @@ function finish(id, patch, result, extra, task) {
 let noteTask = false;
 /* напоминание в бота, не мешая итогу (ошибку покажем тостом) */
 const remAt = (dayStr, hm) => new Date(dayStr + "T" + (hm || "10:00")).getTime();
-/* шаблоны WhatsApp: человек сам отправляет из своего WhatsApp */
+/* шаблоны WhatsApp: человек сам отправляет из своего WhatsApp.
+ * По уроку: начинаем с них → что теряют → снимаем заботы → не дорассказываем → вопрос из двух «да».
+ * Первое сообщение — без цены, скидки и оплаты частями; бесплатный прототип не предлагаем. */
 function waTexts(l) {
-  const intro = me === "Ануар" ? "Это Ануар, делаю сайты для бизнеса" : "Это " + me + " из команды Ануара, мы делаем сайты для бизнеса";
-  const n = "«" + (l.name || "вашего бизнеса") + "»";
-  const ex = {salon: "arai-start", food: "komir-grill", dental: "ulybka-business", auto: "blesk-start", fitness: "sila-pro", shop: "aru-skin"}[nicheOf(l)] || "arai-start";
-  const where = l.source === "instagram" ? "Смотрел ваш профиль" : "Нашёл " + n + " в 2ГИС";
-  const q = [(l.niche || "").toLowerCase(), l.city || ""].filter(Boolean).join(" ") || "ваши услуги";
-  const who = me === "Ануар" ? "Я Ануар, делаю сайты для бизнеса" : "Я " + me + " из команды Ануара, мы делаем сайты для бизнеса";
-  const N = NICHES[nicheOf(l)] || NICHES.general, nf = s => String(s || "").replace(/\{niche\}/g, (l.niche || "наши услуги").toLowerCase()).replace(/\{city\}/g, l.city || "вашем городе").replace(/\{name\}/g, l.name || "").replace(/\{me\}/g, me);
-  /* первое касание по уроку: про них → потеря → пример → нагрузка на нас → цена в конце → вопрос без «нет». Факт про них дописать в WhatsApp перед отправкой */
+  const own = me === "Ануар";
+  const intro = own ? "Это Ануар, делаю сайты для бизнеса" : "Это " + me + " из команды Ануара, мы делаем сайты для бизнеса";
+  const who = own ? "Я Ануар, делаю сайты" : "Я " + me + " из команды Ануара, мы делаем сайты";
+  const n = l.name ? "«" + l.name + "»" : "вашего бизнеса";
+  const k = nicheOf(l), N = NICHES[k], p = praise(l);
+  const ex = "anuarstudio.vercel.app/sites/" + ({salon: "arai-start", food: "komir-grill", dental: "ulybka-business", auto: "blesk-start", fitness: "sila-pro", shop: "aru-skin"}[k] || "arai-start") + "/";
+  const where = l.source === "instagram" ? "Смотрел ваш профиль " + n : "Нашёл " + n + " в 2ГИС";
+  const nf = s => String(s || "").replace(/\{niche\}/g, (l.niche || "ваши услуги").toLowerCase()).replace(/\{city\}/g, l.city || "в вашем городе").replace(/\{name\}/g, l.name || "");
+  const story = nf(N.hook).replace(/\n/g, " ");
+  const first = N.pick.join(" или ");
   return [
-    ["first", "Первое касание", `Здравствуйте! ${where}. Но кто ищет «${q}» в Google, вас там не находит и уходит к тем, у кого есть сайт.
-${who}. Вот как это выглядит: anuarstudio.vercel.app/sites/${ex}/ — для ${n} сделаем так же с вашими фото и ценами, от вас только они.
-От 50 000 ₸, половина после запуска. И уже вижу, что у вас стоит поставить первым — рассказать?`],
-    ["noanswer", "Не дозвонился", `Здравствуйте! ${intro}. Не получилось до вас дозвониться насчёт сайта для ${n}. Когда вам удобно коротко поговорить?`],
-    ["think", "Примеры и цена", `Здравствуйте! ${intro}, сегодня говорили по телефону про сайт для ${n}. Наши работы: anuarstudio.vercel.app\nСайт-визитка — 50 000 ₸: половина до старта, вторая — когда сайт готов и вам нравится. Если будут вопросы, пишите сюда.`],
-    ["later", "Перезвон", `Здравствуйте! ${intro}. Договаривались созвониться насчёт сайта для ${n}. Когда вам удобно?`],
-    ["admin", "Найти владельца", `Здравствуйте! ${intro}. Подскажите, пожалуйста, как связаться с владельцем ${n} по поводу сайта?`],
-    ["niche", "Под нишу: " + N.t.toLowerCase(), `Здравствуйте! ${intro}. ${nf(N.hook.split("\n")[0])}
-Для ${n} можно сделать сайт: ${N.site}. Пример: anuarstudio.vercel.app/sites/${ex}/
+    ["first", "Первое касание", `Здравствуйте! ${where}${p ? ": " + p + ", вас явно любят" : ""}. А своего сайта у вас не увидел.
+${story}
+${who}. Для вас всё сделаем сами, от вас только фото и цены. Вот пример для вашей сферы: ${ex}
+И я уже вижу, что у вас стоит поставить на самый верх. Рассказать здесь текстом или голосовым?`],
+    ["noanswer", "Не дозвонился", `Здравствуйте! ${intro}. Звонил вам — понимаю, было не до телефона.
+Хотел показать, как ${n} могли бы находить в Google. Вам удобнее посмотреть пример здесь или созвониться на пять минут?`],
+    ["think", "Пример после разговора", `Здравствуйте! ${intro}, мы говорили по телефону. Вот пример, как обещал: ${ex}
+Для ${n} сделаем так же, с вашими фото и ценами — от вас только они.
+Что поставить у вас первым: ${first}?`],
+    ["later", "Перезвон", `Здравствуйте! ${intro}. Договаривались вернуться к сайту для ${n}. Вам удобнее сегодня вечером или завтра утром?`],
+    ["admin", "Найти владельца", `Здравствуйте! ${intro}. Понимаю, что вы заняты, поэтому коротко: есть что показать владельцу ${n} про то, как вас находят в Google.
+Вы передадите ему это сообщение или лучше мне написать напрямую?`],
+    ["niche", "Под нишу: " + N.t.toLowerCase(), `Здравствуйте! ${intro}.
+${story}
+На сайте для ${n} будет ${N.site}. Пример: ${ex}
 ${nf(N.q)}`],
-    ["follow", "Повторно (не ответили)", `Здравствуйте! ${intro}. Мы писали вам пару дней назад насчёт сайта для ${n}. Скинуть пример, как это будет выглядеть у вас? Займёт минуту посмотреть.`],
-    ["price", "Ответили «сколько стоит?»", `Сайт-визитка — от 50 000 ₸. Половина до старта, вторая — когда сайт готов и вам нравится. Делаем за несколько дней, от вас только фото и цены.
-Пример: anuarstudio.vercel.app/sites/${ex}/
-Удобно, если Ануар коротко покажет, как это будет у ${n}?`]];
+    ["follow", "Повторно (не ответили)", `Здравствуйте! ${intro}. Писал вам про сайт для ${n} — понимаю, среди заказов легко пропустить.
+Пример здесь: ${ex}
+И ту вещь, которую поставил бы у вас первой, всё ещё не рассказал 🙂 Написать сейчас или вечером?`],
+    ["sent", "Отправили предложение, тишина", `Здравствуйте! ${intro}. Присылал вам предложение для ${n}.
+Что бы вы в нём поменяли под себя в первую очередь: ${first}?`],
+    ["price", "Ответили «сколько стоит?»", `Сайт — от 50 000 ₸, точная сумма зависит от того, сколько у вас услуг. Всё делаем сами, от вас только фото и цены.
+Пример: ${ex}
+Чтобы назвать точнее: услуг у вас до десяти или больше?`],
+    ["no", "После отказа", `Здравствуйте! ${intro}. Спасибо, что ответили, настаивать не буду.
+Только скажите честно, мне это очень поможет: в какой момент я вас потерял?`]];
 }
 function waSheet(id, hint) {
   if (!hint || hint === "new") hint = "first";
+  hint = {kp: "sent", meet: "later", other: "follow", yes: "think", wrong: "admin"}[hint] || hint;
   const l = leads.find(x => x.id === id); if (!l) return;
   const d = digits(l.phone); if (!d) return toast("У клиента нет телефона");
   const list = waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint));
-  openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp, а здесь само отметится «Написал». Перед отправкой допиши 1 факт про них (цены, фото, отзыв) — так не похоже на рассылку.</div>
+  openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp, а здесь само отметится «Написал». Перед отправкой допиши 1 факт, который есть только у них (услуга, фото, отзыв), — так не похоже на рассылку.</div>
   <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
   <a class="b" href="https://wa.me/${esc(d)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="без шаблона">Открыть чат без текста</a></div><button class="skip" data-close>Закрыть</button>`, id);
 }
@@ -1831,7 +1937,7 @@ document.addEventListener("click", e => {
   if (d.igq) { igQuick(d.igq); return; }
   if (d.site !== undefined && t.closest(".sitest")) { dealSite = d.site; document.querySelectorAll(".sitest [data-site]").forEach(b => b.setAttribute("aria-pressed", b.dataset.site === dealSite)); return; }
   if (d.paylink) { paySheet(d.paylink, d.part); return; }
-  if (d.paid) { markPaid($("#sheetIn").dataset.deal, d.paid); return; }
+  if (d.paid) { markPaid($("#sheetIn").dataset.dealid, d.paid); return; }
   if (d.track) { trackLink(d.track); return; }
   if (t.id === "planEdit") { planSheet(); return; }
   if (t.id === "planSave") { planSave(); return; }
@@ -1839,7 +1945,7 @@ document.addEventListener("click", e => {
   if (t.id === "payCfgSave") { const v = k => $("#" + k).value.trim(); if ([v("pkK"), v("pkR")].some(u => u && !/^https:\/\/\S+$/.test(u))) return toast("Ссылки — только https://…"); if (DEMO) { plan = {...plan, pay: {kaspi: v("pkK"), note: v("pkN"), review: v("pkR")}}; closeSheet(); render(); return toast("Демо: сохранено только у тебя"); } adm({action: "payCfg", kaspi: v("pkK"), note: v("pkN"), review: v("pkR")}, "Сохранено").then(j => j && closeSheet()); return; }
   if (d.gniche) { guideNiche = d.gniche; const y = scrollY; renderGuide(); scrollTo(0, y); return; }
   if (d.rem) { remSheet(d.rem); return; }
-  if (d.remat) { const v = d.remat === "x" ? new Date(($("#rmD").value || today()) + "T" + ($("#rmT").value || "10:00")).getTime() : +d.remat; setRem(sid, v, (($("#rmX") || {}).value || "").trim()); return; }
+  if (d.remat) { const v = d.remat === "x" ? new Date(($("#rmD").value || today()) + "T" + ($("#rmT").value || "10:00")).getTime() : +d.remat; setRem(sid, v, (($("#rmX") || {}).value || "").trim()).then(ok => { const s = $("#sheetIn"); if (ok && s.dataset.id === sid && s.querySelector("[data-remat]")) closeSheet(); }); return; }
   if (d.remdel) {
     const drop = () => { rems = rems.filter(r => r.id !== d.remdel); persist(); remSheet(sid); toast("Напоминание убрано"); };
     if (DEMO) return drop();
@@ -1949,7 +2055,7 @@ document.addEventListener("click", e => {
     return;
   }
   if (d.result) { resultSheet(d.result); return; }
-  if (d.quick === "noanswer") { const l = leads.find(x => x.id === d.id); if (!l) return; buzz(); curNote = l.note || ""; return finish(l.id, {status: "noanswer", attempts: (l.attempts || 0) + 1}, "noanswer"); }
+  if (d.quick === "noanswer") { const l = leads.find(x => x.id === d.id); if (!l) return; buzz(); curNote = l.note || ""; noteTask = false; return finish(l.id, {status: "noanswer", attempts: (l.attempts || 0) + 1}, "noanswer"); }
   if (d.open) { const l = leads.find(x => x.id === d.open); if (l) leadSheet(l); return; }
   if (d.close !== undefined) { closeSheet(); return; }
   if (d.set) {
@@ -2060,11 +2166,11 @@ document.addEventListener("click", e => {
   if (d.stage) { dealStage = d.stage; document.querySelectorAll("[data-stage]").forEach(b => b.setAttribute("aria-pressed", b.dataset.stage === dealStage)); return; }
   if (d.deal) { dealSheet(d.deal); return; }
   if (t.id === "dealSave") {
-    const s = $("#sheetIn"), id = s.dataset.deal, num = v => +String(v).replace(/[^\d]/g, "") || 0;
+    const s = $("#sheetIn"), id = s.dataset.dealid || "", num = v => +String(v).replace(/[^\d]/g, "") || 0;
     const dd = {id: id || "deal" + Date.now(), stage: dealStage, sum: num($("#dS").value), paid: num($("#dP").value), terms: $("#dT").value.trim(), next: $("#dX").value.trim(), note: $("#dO").value.trim()};
     if ($("#dSu")) { const u = $("#dSu").value.trim(); if (u && !/^https:\/\/\S+$/.test(u)) return toast("Ссылка на сайт должна начинаться с https://"); Object.assign(dd, {site: dealSite, siteUrl: u, siteNote: $("#dSn").value.trim()}); }
     if (!id) {
-      Object.assign(dd, {leadId: s.dataset.lead || "", name: $("#dN").value.trim(), niche: $("#dNi").value.trim(), city: $("#dC").value.trim(), owner: (leads.find(x => x.id === s.dataset.lead) || {}).caller || me});
+      Object.assign(dd, {leadId: s.dataset.leadid || "", name: $("#dN").value.trim(), niche: $("#dNi").value.trim(), city: $("#dC").value.trim(), owner: (leads.find(x => x.id === s.dataset.leadid) || {}).caller || me});
       if (!dd.name) return toast("Впиши название");
       const l = leads.find(x => x.id === dd.leadId);
       if (l && !IG(l)) save(l.id, {status: "deal"});
@@ -2113,6 +2219,7 @@ const oldQ = ls.get("queue"); if (Array.isArray(oldQ) && oldQ.length) { pending 
 Q();
 if (DEMO) { leads = []; }
 render(); load(); setTimeout(() => askResult(4000), 1500);
+fetch("/sites/obzvon/hours.json").then(r => r.ok ? r.json() : null).then(j => { if (j && j.p) { HOURS = j; if (!busy()) render(); } }).catch(() => {});
 }
 </script>
 </body>

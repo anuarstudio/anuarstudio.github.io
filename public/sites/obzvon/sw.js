@@ -1,6 +1,6 @@
 ﻿// РћР±Р·РІРѕРЅ: РѕС„Р»Р°Р№РЅ-РѕР±РѕР»РѕС‡РєР°. Р”Р°РЅРЅС‹Рµ РІСЃРµРіРґР° РёРґСѓС‚ РёР· СЃРµС‚Рё (Google РўР°Р±Р»РёС†Р°), СЃС‚СЂР°РЅРёС†Р° вЂ” СЃРµС‚СЊ, РїСЂРё РѕС‚СЃСѓС‚СЃС‚РІРёРё СЃРµС‚Рё вЂ” РєСЌС€.
-const C = 'obzvon-v24';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/sites/obzvon/', '/sites/obzvon/icon-192.png']))); });
+const C = 'obzvon-v25';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/sites/obzvon/', '/sites/obzvon/icon-192.png', '/sites/obzvon/hours.json']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
