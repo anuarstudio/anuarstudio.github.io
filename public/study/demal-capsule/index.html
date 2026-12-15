@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Demal Capsule — вокзалдағы капсульді қонақүй (оқу жобасы)</title>
+<meta name="claude:search" content="Лендинг учебного бизнес-плана капсульного отеля в вокзале Нұрлы Жол, на казахском. Есть калькулятор цены, таблица тарифов, план зала и все финансовые расчёты. Белая страница с оранжевым акцентом.">
+<meta name="description" content="«Нұрлы Жол» вокзалындағы 24 капсулалы қонақүйдің бизнес-жоспары. Колледж студенттерінің оқу жобасы.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='9' width='28' height='14' rx='7' fill='%23D9480F'/%3E%3Ccircle cx='10' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#17181c;--mute:#5b5f66;--line:#e4e4e7;--bg:#fff;--soft:#f4f4f5;--acc:#d9480f;--acc-soft:#fdeee7;--dark:#17181c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.01em}
+h3{font-size:19px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mute{color:var(--mute)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+section{padding:72px 0}
+section+section{border-top:1px solid var(--line)}
+.head{max-width:680px;margin-bottom:32px;display:grid;gap:10px}
+
+/* шапка */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;font-size:18px}
+.tag{font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-soft);border-radius:20px;padding:3px 10px;white-space:nowrap}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px}
+nav a:hover{color:var(--ink)}
+
+/* первый экран */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center;padding:64px 20px 56px}
+.hero .lead{font-size:19px;color:var(--mute);margin:18px 0 26px;max-width:520px}
+.notice{border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--mute);max-width:520px}
+.notice b{color:var(--ink)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border:1px solid var(--acc)}
+.btn.out{background:transparent;color:var(--ink);border-color:#c9c9ce}
+.btn:hover{filter:brightness(.95)}
+.btn:focus-visible,nav a:focus-visible,summary:focus-visible,.seg button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* калькулятор */
+.calc{border:1px solid var(--line);border-radius:14px;padding:24px;box-shadow:0 12px 32px -18px rgba(0,0,0,.25)}
+.calc h3{margin-bottom:16px}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);background:var(--soft);border-radius:9px;padding:4px;gap:4px;margin-bottom:12px}
+.seg.three{grid-template-columns:repeat(3,1fr)}
+.seg button{font:inherit;font-size:15px;border:0;border-radius:6px;padding:9px 6px;background:transparent;color:var(--mute);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.extras{display:grid;gap:8px;margin:6px 0 16px;font-size:15px}
+.extras label{display:flex;gap:10px;align-items:center;cursor:pointer}
+.extras input{width:18px;height:18px;accent-color:var(--acc)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px}
+.total b{font-size:34px}
+.calc small{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+
+/* бағалар */
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-size:13px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+td.r,th.r{text-align:right}
+tr.grp td{background:var(--soft);font-weight:600}
+.price-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.side p+p{margin-top:12px}
+
+/* қалай */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+.step{display:grid;gap:8px;align-content:start}
+.step::before{counter-increment:s;content:counter(s);width:34px;height:34px;border-radius:50%;background:var(--acc-soft);color:var(--acc);font-weight:700;display:grid;place-items:center}
+.plan-note{margin-top:28px;font-size:15px}
+
+/* орны */
+.where{display:grid;grid-template-columns:1fr 1.25fr;gap:44px;align-items:start}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;margin:20px 0 24px}
+dt{color:var(--mute)}dd{margin:0}
+.floor{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fafafa}
+.floor svg{display:block;width:100%;height:auto}
+.floor figcaption{font-size:13px;color:var(--mute);padding:8px 4px 0}
+
+/* есептер */
+.dark{background:var(--dark);color:#f4f4f5}
+.dark .mute{color:#a1a1aa}
+.dark section,.dark+section{border-top:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#33343a;border:1px solid #33343a;border-radius:12px;overflow:hidden}
+.kpi{background:var(--dark);padding:22px}
+.kpi b{display:block;font-size:clamp(24px,2.6vw,32px);margin-bottom:4px}
+.kpi.acc b{color:#ff8a5b}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px}
+.dark table{font-size:15px}
+.dark th,.dark td{border-color:#33343a}
+.dark th{color:#a1a1aa}
+.dark tr.sum td{font-weight:700;border-top:2px solid #71717a}
+.formula{font-size:22px;font-weight:600;margin:18px 0 6px}
+
+/* команда */
+.team{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.person{border:1px solid var(--line);border-radius:12px;padding:18px}
+.person b{display:block;font-size:18px}
+.person span{font-size:14px;color:var(--mute)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute);margin-top:8px;max-width:70ch}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media(max-width:900px){
+  nav{display:none}
+  .hero,.where,.price-wrap,.fin{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:36px;padding-top:40px}h1{overflow-wrap:anywhere}
+  .steps,.kpis{grid-template-columns:repeat(2,1fr)}
+  .team{grid-template-columns:repeat(2,1fr)}
+  section{padding:52px 0}
+}
+@media(max-width:480px){
+  .steps,.kpis{grid-template-columns:1fr}
+  th,td{padding:10px 8px}
+  .tag{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top"><svg width="34" height="20" viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="1" width="32" height="18" rx="9" fill="#D9480F"/><circle cx="10" cy="10" r="4" fill="#fff"/></svg>Demal Capsule</a>
+  <nav aria-label="Бөлімдер"><a href="#prices">Бағалар</a><a href="#how">Қалай</a><a href="#where">Орны</a><a href="#numbers">Есептер</a><a href="#team">Команда</a></nav>
+  <span class="tag">оқу жобасы</span>
+</div></header>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <p class="mute">«Нұрлы Жол» вокзалы, Астана · тәулік бойы</p>
+    <h1 style="margin-top:12px">Пойызыңа дейін ұйықтап ал</h1>
+    <p class="lead">Вокзалдың ішіндегі 24 ұйқы капсуласы. Түнгі пойыздан түстің — 3 сағатқа немесе таңға дейін капсула аласың, душ қабылдайсың, жүгіңді шкафқа қоясың.</p>
+    <div class="btns"><a class="btn" href="#prices">Бағаларды көру</a><a class="btn out" href="#numbers">Есептерді көру</a></div>
+    <p class="notice"><b>Бұл — бизнес-жоспар.</b> Колледждің 2-курс студенттері жасаған оқу жобасы. Қонақүй әлі ашылған жоқ, брондау мен төлем жұмыс істемейді.</p>
+  </div>
+  <div class="calc" aria-labelledby="calc-h">
+    <h3 id="calc-h">Қанша төлейсің?</h3>
+    <div class="seg" role="group" aria-label="Капсула түрі">
+      <button type="button" data-type="std" aria-pressed="true">Стандарт</button>
+      <button type="button" data-type="prem" aria-pressed="false">Премиум</button>
+    </div>
+    <div class="seg three" role="group" aria-label="Уақыт">
+      <button type="button" data-h="3" aria-pressed="false">3 сағат</button>
+      <button type="button" data-h="6" aria-pressed="true">6 сағат</button>
+      <button type="button" data-h="12" aria-pressed="false">Түн, 12 сағ.</button>
+    </div>
+    <div class="extras">
+      <label><input type="checkbox" id="x-bag"> Багаж сақтау · 1 000 ₸</label>
+      <label><input type="checkbox" id="x-coffee"> Кофе · 800 ₸</label>
+    </div>
+    <div class="total"><span>Барлығы</span><b class="num" id="sum">5 000 ₸</b></div>
+    <small id="calc-note">Душ капсула бағасына кіреді.</small>
+  </div>
+</div>
+
+<section id="prices"><div class="wrap price-wrap">
+  <div>
+    <div class="head"><h2>Бағалар</h2><p class="mute">Қанша уақыт ұйықтасаң, соншаға төлейсің. Таза төсек, сүлгі, тапочка, Wi-Fi және душ бағаға кіреді.</p></div>
+    <table>
+      <thead><tr><th>Қызмет</th><th class="r">Стандарт</th><th class="r">Премиум</th></tr></thead>
+      <tbody>
+        <tr><td>3 сағат</td><td class="r num">3 000 ₸</td><td class="r num">4 500 ₸</td></tr>
+        <tr><td>6 сағат</td><td class="r num">5 000 ₸</td><td class="r num">7 000 ₸</td></tr>
+        <tr><td>Түн, 20:00–08:00</td><td class="r num">8 000 ₸</td><td class="r num">11 000 ₸</td></tr>
+        <tr><td>Қосымша сағат</td><td class="r num">1 000 ₸</td><td class="r num">1 500 ₸</td></tr>
+        <tr class="grp"><td colspan="3">Капсуласыз</td></tr>
+        <tr><td>Тек душ</td><td class="r num" colspan="2">1 500 ₸</td></tr>
+        <tr><td>Багаж, тәулік</td><td class="r num" colspan="2">1 000 ₸</td></tr>
+        <tr><td>Кофе, су, снэк</td><td class="r num" colspan="2">шамамен 800 ₸</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="side">
+    <h3>Стандарт пен премиум</h3>
+    <p class="mute" style="margin-top:8px"><b style="color:var(--ink)">Стандарт</b> — 18 капсула: жеке жарық, желдету, розетка мен USB, сөре, жалюзи-есік.</p>
+    <p class="mute"><b style="color:var(--ink)">Премиум</b> — 6 кең капсула: ішінде отыруға болады, теледидар, сейф.</p>
+    <p class="mute">Әйелдерге бөлек қатар бар — 6 стандарт капсула.</p>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="head"><h2>Пойыздан капсулаға дейін</h2><p class="mute">Біз осылай жоспарладық. Telegram-бот пен QR-құлыпты өзіміз жазамыз — бұл іске қосудың 3-айына жоспарланған.</p></div>
+  <div class="steps">
+    <div class="step"><h3>Постерді сканерлейсің</h3><p class="mute">Перронда және күту залында QR-постер тұрады.</p></div>
+    <div class="step"><h3>Ботта таңдайсың</h3><p class="mute">Капсула түрі мен уақыт. Бос капсулалар бірден көрінеді.</p></div>
+    <div class="step"><h3>Kaspi QR арқылы төлейсің</h3><p class="mute">Чек ботқа келеді. Ресепшенде кезек күтпейсің.</p></div>
+    <div class="step"><h3>Кодпен кіресің</h3><p class="mute">Телефондағы код капсуланы ашады. Пойызға 30 минут қалғанда бот оятады.</p></div>
+  </div>
+  <p class="plan-note mute">Әкімші бәрібір тәулік бойы отырады: телефоны жоқ немесе ботты қолданбайтын адамды өзі тіркейді.</p>
+</div></section>
+
+<section id="where"><div class="wrap where">
+  <div>
+    <h2>Вокзалдың ішінде</h2>
+    <dl>
+      <dt>Мекенжай</dt><dd>Астана, Тынышбайұлы көшесі, 8 — «Нұрлы Жол» вокзалы</dd>
+      <dt>Қабат</dt><dd>4-деңгей, күту залы</dd>
+      <dt>Ауданы</dt><dd>140 м²</dd>
+      <dt>Уақыт</dt><dd>Тәулік бойы</dd>
+      <dt>Көлік</dt><dd>Әуежайдан LRT-мен шамамен 40 минут</dd>
+    </dl>
+    <a class="btn out" href="https://2gis.kz/astana/search/%D0%9D%D1%83%D1%80%D0%BB%D1%8B%20%D0%96%D0%BE%D0%BB%20%D0%B2%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB" target="_blank" rel="noopener">Вокзалды 2GIS-те ашу</a>
+  </div>
+  <figure class="floor" style="margin:0">
+    <svg viewBox="0 0 1120 640" role="img" aria-label="140 м² жоспар-сызбасы: 12 стандарт капсула, әйелдер қатары, 6 премиум, 4 душ, ресепшн, багаж, кофе және кір жуу бөлмесі">
+      <rect width="1120" height="640" fill="#fff"/>
+      <rect x="4" y="4" width="1112" height="632" fill="none" stroke="#17181c" stroke-width="8"/>
+      <g fill="#3f4148"><rect x="40" y="40" width="160" height="96" rx="12"/><rect x="216" y="40" width="160" height="96" rx="12"/><rect x="392" y="40" width="160" height="96" rx="12"/><rect x="568" y="40" width="160" height="96" rx="12"/><rect x="744" y="40" width="160" height="96" rx="12"/><rect x="920" y="40" width="160" height="96" rx="12"/></g>
+      <g fill="#9a9ca3"><rect x="216" y="236" width="160" height="96" rx="12"/><rect x="392" y="236" width="160" height="96" rx="12"/><rect x="568" y="236" width="160" height="96" rx="12"/></g>
+      <g fill="#d9480f"><rect x="744" y="216" width="176" height="64" rx="10"/><rect x="744" y="292" width="176" height="64" rx="10"/><rect x="744" y="368" width="176" height="64" rx="10"/><rect x="936" y="216" width="144" height="64" rx="10"/><rect x="936" y="292" width="144" height="64" rx="10"/><rect x="936" y="368" width="144" height="64" rx="10"/></g>
+      <rect x="40" y="236" width="140" height="196" rx="8" fill="#e4e4e7"/>
+      <g fill="#c7dbf0"><rect x="744" y="500" width="76" height="100" rx="6"/><rect x="832" y="500" width="76" height="100" rx="6"/><rect x="920" y="500" width="76" height="100" rx="6"/><rect x="1008" y="500" width="76" height="100" rx="6"/></g>
+      <rect x="216" y="480" width="232" height="120" rx="8" fill="#fdeee7" stroke="#d9480f" stroke-width="2"/>
+      <rect x="480" y="480" width="200" height="120" rx="8" fill="#f4f4f5" stroke="#9a9ca3" stroke-width="2"/>
+      <path d="M40 636 A 120 120 0 0 1 160 516" fill="none" stroke="#17181c" stroke-width="3" stroke-dasharray="8 6"/>
+      <g font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="600" fill="#17181c">
+        <text x="40" y="172">А блок · 12 стандарт (екі қабат)</text>
+        <text x="216" y="368">Б блок · әйелдер қатары, 6 капсула</text>
+        <text x="744" y="466" fill="#b23c0c">Премиум · 6 капсула</text>
+        <text x="110" y="340" text-anchor="middle">Багаж</text>
+        <text x="744" y="626" fill="#2e5d8c">4 душ</text>
+        <text x="332" y="548" text-anchor="middle">Ресепшн</text>
+        <text x="580" y="548" text-anchor="middle">Кофе,</text>
+        <text x="580" y="578" text-anchor="middle">кір жуу</text>
+        <text x="60" y="600">Кіреберіс</text>
+      </g>
+    </svg>
+    <figcaption>Жоспар шамамен: нақты орналасу жалдау шартынан кейін бекітіледі.</figcaption>
+  </figure>
+</div></section>
+
+<div class="dark" id="numbers"><section><div class="wrap">
+  <div class="head"><h2>Есептер</h2><p class="mute">Барлық сан бір қаржылық модельден алынған (model.py). Клиент саны — біздің болжам: күніне 34 бронь, яғни капсулалар уақыттың 47%-ында толы.</p></div>
+  <div class="kpis">
+    <div class="kpi"><b class="num">38 190 750 ₸</b><span class="mute">бастапқы инвестиция</span></div>
+    <div class="kpi"><b class="num">8 460 000 ₸</b><span class="mute">айлық табыс</span></div>
+    <div class="kpi"><b class="num">5 631 300 ₸</b><span class="mute">айлық шығын</span></div>
+    <div class="kpi acc"><b class="num">13,5 ай</b><span class="mute">өтелу мерзімі</span></div>
+  </div>
+  <div class="fin">
+    <div>
+      <p class="formula">П = Т − Ш = <span class="num">2 828 700 ₸</span> / ай</p>
+      <p class="mute">Рентабельділік 33,4%. Жылына пайда — <span class="num">33 944 400 ₸</span>.</p>
+      <table style="margin-top:22px">
+        <thead><tr><th>Айлық шығын</th><th class="r">₸</th></tr></thead>
+        <tbody>
+          <tr><td>Жалақы, 10 адам</td><td class="r num">2 250 000</td></tr>
+          <tr><td>Жалдау, 140 м² × 8 000</td><td class="r num">1 120 000</td></tr>
+          <tr><td>Материалдар</td><td class="r num">912 000</td></tr>
+          <tr><td>Амортизация (жабдық × 15%)</td><td class="r num">346 750</td></tr>
+          <tr><td>Коммуналдық</td><td class="r num">300 000</td></tr>
+          <tr><td>Жұмыс беруші аударымдары 11,5%</td><td class="r num">258 750</td></tr>
+          <tr><td>Салық 3%</td><td class="r num">253 800</td></tr>
+          <tr><td>Маркетинг, 30 × 5 000</td><td class="r num">150 000</td></tr>
+          <tr><td>Интернет, хостинг</td><td class="r num">40 000</td></tr>
+          <tr class="sum"><td>Барлығы</td><td class="r num">5 631 300</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p class="formula">Клиент аз болса ше?</p>
+      <p class="mute">Үш нұсқаны есептедік. Клиент 30% аз болса да, бизнес шығынға батпайды, бірақ өтелу 5 жылға созылады.</p>
+      <table style="margin-top:22px">
+        <thead><tr><th>Нұсқа</th><th class="r">Пайда / ай</th><th class="r">Өтелу</th></tr></thead>
+        <tbody>
+          <tr><td>Клиент 30% аз</td><td class="r num">640 440 ₸</td><td class="r num">59,6 ай</td></tr>
+          <tr><td>Жоспар бойынша</td><td class="r num">2 828 700 ₸</td><td class="r num">13,5 ай</td></tr>
+          <tr><td>Клиент 20% көп</td><td class="r num">4 287 540 ₸</td><td class="r num">8,9 ай</td></tr>
+        </tbody>
+      </table>
+      <p class="mute" style="margin-top:22px;font-size:15px">Инвестиция: жабдық 27 740 000, жөндеу 3 500 000, депозит 1 120 000, ашылу жарнамасы 500 000, рұқсаттар 300 000, бір айлық айналым қоры 5 030 750.</p>
+    </div>
+  </div>
+</div></section></div>
+
+<section id="team"><div class="wrap">
+  <div class="head"><h2>Команда</h2><p class="mute">«Бағдарламалық қамтамасыз ету» мамандығы, 2-курс. Әрқайсымыз жоспардың бір бөлігіне жауап береміз.</p></div>
+  <div class="team">
+    <div class="person"><b>Ануар</b><span>идея, клиент жолы, сайт</span></div>
+    <div class="person"><b>Ислам</b><span>орны, бағалар, персонал</span></div>
+    <div class="person"><b>Аяулым</b><span>шығындар</span></div>
+    <div class="person"><b>Мадина</b><span>табыс пен пайда</span></div>
+    <div class="person"><b>Жігер</b><span>іске қосу, тәуекелдер</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap" style="max-width:820px">
+  <div class="head"><h2>Сұрақтар</h2></div>
+  <details><summary>Капсулада тыныс алу қиын емес пе?</summary><p>Әр капсулада желдету бар, есік — жалюзи, толық жабылмайды. Ұзындығы 2 метрден асады, премиумда отыруға болады.</p></details>
+  <details><summary>Әйелдерге бөлек орын бар ма?</summary><p>Иә, Б блоктағы 6 капсула тек әйелдерге. Залда бейнебақылау, заттарға смарт-шкаф бар.</p></details>
+  <details><summary>Пойыз кешіксе ше?</summary><p>Уақытты ұзартуға болады: әр қосымша сағат 1 000 ₸, премиумда 1 500 ₸.</p></details>
+  <details><summary>Неге брондау жұмыс істемейді?</summary><p>Бұл сайт — бизнес-жоспардың бөлігі. Бот пен төлемді қонақүй ашылар алдында қосамыз.</p></details>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Demal Capsule · оқу жобасы, 2026</span><span>Ануар, Ислам, Аяулым, Мадина, Жігер</span></div></footer>
+
+<script>
+(() => {
+  const price = { std: { 3: 3000, 6: 5000, 12: 8000 }, prem: { 3: 4500, 6: 7000, 12: 11000 } };
+  let type = 'std', h = 6;
+  const sum = document.getElementById('sum');
+  const bag = document.getElementById('x-bag');
+  const coffee = document.getElementById('x-coffee');
+  const fmt = n => n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₸';
+  const render = () => {
+    const total = price[type][h] + (bag.checked ? 1000 : 0) + (coffee.checked ? 800 : 0);
+    sum.textContent = fmt(total);
+  };
+  const bind = (attr, set) => document.querySelectorAll('[data-' + attr + ']').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-' + attr + ']').forEach(x => x.setAttribute('aria-pressed', x === b));
+    set(b.dataset[attr]); render();
+  }));
+  bind('type', v => type = v);
+  bind('h', v => h = +v);
+  bag.addEventListener('change', render);
+  coffee.addEventListener('change', render);
+  render();
+})();
+</script>
+</body>
+</html>
