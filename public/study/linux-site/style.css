@@ -80,11 +80,12 @@ img { display: block; max-width: 100%; }
   display: flex; flex-direction: column; justify-content: center;
   position: relative;
   scroll-snap-align: start;
+  isolation: isolate;
 }
 .screen.center { align-items: center; text-align: center; }
 .kicker { font-family: var(--mono); color: var(--red); font-size: clamp(13px, 1vw, 16px); margin-bottom: 18px; }
 .h1 { font-family: var(--head); font-weight: 800; font-size: clamp(44px, 9vw, 150px); line-height: .95; letter-spacing: -.04em; }
-.h2 { font-family: var(--head); font-weight: 800; font-size: clamp(34px, 6vw, 96px); line-height: 1; letter-spacing: -.035em; }
+.h2 { overflow-wrap: break-word; font-family: var(--head); font-weight: 800; font-size: clamp(34px, 6vw, 96px); line-height: 1; letter-spacing: -.035em; }
 .h3 { font-family: var(--head); font-weight: 600; font-size: clamp(22px, 2.6vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
 .sub { color: var(--mute); font-size: clamp(18px, 1.8vw, 28px); margin-top: 18px; max-width: 30ch; }
 .red { color: var(--red); }
@@ -119,7 +120,7 @@ img { display: block; max-width: 100%; }
 .toc a { background: var(--bg); padding: 34px 28px; display: flex; flex-direction: column; gap: 40px; transition: background .3s; min-height: 200px; }
 .toc a:hover { background: #120403; }
 .toc .n { font-family: var(--mono); color: var(--red); font-size: 14px; }
-.toc .t { font-family: var(--head); font-size: clamp(22px, 2vw, 30px); font-weight: 600; line-height: 1.1; }
+.toc .t { font-family: var(--head); font-size: clamp(19px, 1.5vw, 26px); hyphens: manual; font-weight: 600; line-height: 1.1; }
 .toc .ic { margin-top: auto; width: 44px; height: 44px; color: var(--mute); transition: color .3s, transform .3s; }
 .toc a:hover .ic { color: var(--red); transform: translateX(6px); }
 
@@ -153,7 +154,7 @@ img { display: block; max-width: 100%; }
 .code-open .eq { font-family: var(--head); font-size: clamp(40px, 6vw, 90px); color: var(--mute); }
 
 /* ---------- отбасы: орбита ---------- */
-.orbit-wrap { position: relative; width: min(86vmin, 760px); aspect-ratio: 1; margin: 30px auto 0; }
+.orbit-wrap { --orb: min(68vh, 86vw, 720px); position: relative; width: var(--orb); aspect-ratio: 1; margin: 30px auto 0; }
 .orbit-wrap::before, .orbit-wrap::after { content: ''; position: absolute; inset: 12%; border: 1px dashed #2a2a2a; border-radius: 50%; }
 .orbit-wrap::after { inset: 31%; border-style: solid; border-color: #1c1c1c; }
 .core { position: absolute; inset: 34%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 80px rgba(225,37,27,.45); background: radial-gradient(circle, #300 0%, #000 70%); }
@@ -162,7 +163,7 @@ img { display: block; max-width: 100%; }
 .ring { position: absolute; inset: 0; animation: spin 80s linear infinite; }
 .distro {
   position: absolute; left: 50%; top: 50%; width: 0; height: 0;
-  transform: rotate(var(--a)) translateY(calc(min(86vmin, 760px) * -.38)) rotate(calc(var(--a) * -1));
+  transform: rotate(var(--a)) translateY(calc(var(--orb) * -.4)) rotate(calc(var(--a) * -1));
 }
 .distro > div { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; width: 140px; text-align: center; animation: spin 80s linear infinite reverse; }
 .badge { width: clamp(52px, 8vmin, 78px); height: clamp(52px, 8vmin, 78px); border-radius: 50%; display: grid; place-items: center; font-family: var(--head); font-weight: 800; font-size: clamp(20px, 3vmin, 30px); color: #fff; background: var(--c); box-shadow: 0 0 0 6px #000, 0 0 30px color-mix(in srgb, var(--c) 60%, transparent); }
