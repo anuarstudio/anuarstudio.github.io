@@ -154,7 +154,7 @@ img { display: block; max-width: 100%; }
 .code-open .eq { font-family: var(--head); font-size: clamp(40px, 6vw, 90px); color: var(--mute); }
 
 /* ---------- отбасы: орбита ---------- */
-.orbit-wrap { --orb: min(68vh, 86vw, 720px); position: relative; width: var(--orb); aspect-ratio: 1; margin: 30px auto 0; }
+.orbit-wrap { --orb: min(calc(100vh - 290px), 86vw, 700px); margin-top: 10px; position: relative; width: var(--orb); aspect-ratio: 1; margin-inline: auto; }
 .orbit-wrap::before, .orbit-wrap::after { content: ''; position: absolute; inset: 12%; border: 1px dashed #2a2a2a; border-radius: 50%; }
 .orbit-wrap::after { inset: 31%; border-style: solid; border-color: #1c1c1c; }
 .core { position: absolute; inset: 34%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; box-shadow: 0 0 80px rgba(225,37,27,.45); background: radial-gradient(circle, #300 0%, #000 70%); }
@@ -200,7 +200,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) { .tree-wrap { grid-template-columns: 1fr; } .tree { font-size: 17px; } }
 
 /* ---------- артықшылықтары ---------- */
-.stat-huge { font-family: var(--head); font-weight: 800; font-size: clamp(90px, 22vw, 360px); line-height: .85; letter-spacing: -.06em; }
+.stat-huge { font-family: var(--head); font-weight: 800; font-size: clamp(64px, 14.5vw, 250px); line-height: .85; letter-spacing: -.06em; white-space: nowrap; }
 .stat-huge span { color: var(--red); }
 .pros { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 48px; }
 .pros li { background: var(--bg); padding: clamp(26px, 3.4vw, 50px); display: flex; align-items: center; gap: clamp(18px, 2vw, 32px); }
