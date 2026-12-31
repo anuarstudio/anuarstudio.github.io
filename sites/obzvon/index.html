@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#09090b">
-<title>Клиентум</title>
+<title>Клозер</title>
 <link rel="manifest" href="/sites/obzvon/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="/sites/obzvon/logo.svg">
 <link rel="alternate icon" type="image/png" href="/sites/obzvon/icon-192.png">
 <link rel="apple-touch-icon" href="/sites/obzvon/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Клиентум">
+<meta name="apple-mobile-web-app-title" content="Клозер">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://script.google.com">
 <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
@@ -228,8 +228,8 @@ nav.tabs button{position:relative}nav.tabs .cnt{position:absolute;top:3px;left:c
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#e5232f"/></linearGradient><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b9c2"/></linearGradient><symbol id="mk" viewBox="0 0 64 64"><path fill="#fff" d="M32 9l22 18v12L32 21 10 39V27z"/><path fill="#e5232f" d="M32 26l22 18v12L32 38 10 56V44z"/></symbol></defs></svg>
-<div class="splash" id="splash" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="w" fill="#fff" d="M32 9l22 18v12L32 21 10 39V27z"/><path class="r" fill="#e5232f" d="M32 26l22 18v12L32 38 10 56V44z"/></svg><b>Клиентум</b></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a63"/><stop offset="1" stop-color="#e5232f"/></linearGradient><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b9c2"/></linearGradient><symbol id="mk" viewBox="0 0 64 64"><path fill="#fff" d="M11.1 9h11v46h-11z"/><path fill="#f5333c" d="M37.7 9h15.2L32.7 32h-7.6z"/><path fill="#b3141f" d="M25.1 32h7.6l20.2 23H37.7z"/></symbol></defs></svg>
+<div class="splash" id="splash" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="w" fill="#fff" d="M11.1 9h11v46h-11z"/><path class="r" fill="#e5232f" d="M37.7 9h15.2L32.7 32l20.2 23H37.7L25.1 32z"/></svg><b>Клозер</b></div>
 <script>
 /* один раз за открытие: перезагрузка после обновления заставку не повторяет. Данные грузятся под ней */
 (() => { const s = document.getElementById("splash"), off = () => s.remove(); let was = 0;
@@ -246,7 +246,7 @@ nav.tabs button{position:relative}nav.tabs .cnt{position:absolute;top:3px;left:c
 /* После развёртывания Apps Script вставь сюда его адрес (…/exec) */
 const API = "https://script.google.com/macros/s/AKfycbzeBR3T_0_HawDE6OBhFvSizu6Smj03RVcr730wamMVn52ujIJ-j54VqPSCFhmAOGgm8A/exec";
 const BOSS = "77780095029";
-const BOT = "https://t.me/anuar_obzvon_bot";
+const BOT = "https://t.me/klozer_crm_bot";
 const DEF_TEAM = [{n:"Ануар",c:"Астана",role:"admin"},{n:"Рахат",c:"Алматы",role:"caller"},{n:"Асхат",c:"Караганда",role:"caller"}];
 /* компьютер без сенсора: tel: не работает, показываем номер и QR */
 const DESK = !matchMedia("(pointer: coarse)").matches;
@@ -912,7 +912,7 @@ function render() {
   const others = team.map(p => p.n).filter(n => n !== me);
   $("#app").innerHTML = `
   <header><div class="wrap"><div class="hcard">
-    <div class="hrow"><div><div class="hl"><svg viewBox="0 0 64 64" role="img" aria-label="Клиентум"><use href="#mk"/></svg><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1></div><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · ${mm.sent} ${plural(mm.sent, "сообщение", "сообщения", "сообщений")} · договорились ${yesT}${DEMO ? " · демо" : ""}</div>${tab === "call" ? (b => `<button class="bchip" data-tab="stats">💰 ${esc(money(b.sum))} · до +${BONUS} ещё ${b.next - b.yes} дог.</button>`)(bonus(me)) : ""}</div>
+    <div class="hrow"><div><div class="hl"><svg viewBox="0 0 64 64" role="img" aria-label="Клозер"><use href="#mk"/></svg><h1>${tab === "call" ? esc(me) + ", звоним" : esc(TB.find(t => t[0] === tab)[1])}</h1></div><div class="who">${esc(cityOf(me))} · сегодня ${mineToday.calls} ${plural(mineToday.calls, "звонок", "звонка", "звонков")} · ${mm.sent} ${plural(mm.sent, "сообщение", "сообщения", "сообщений")} · договорились ${yesT}${DEMO ? " · демо" : ""}</div>${tab === "call" ? (b => `<button class="bchip" data-tab="stats">💰 ${esc(money(b.sum))} · до +${BONUS} ещё ${b.next - b.yes} дог.</button>`)(bonus(me)) : ""}</div>
     ${DEMO ? "" : `<button class="lnk" id="out">Выйти</button>`}</div>
     ${tab === "call" ? `<div class="rings two ${others.length > 2 ? "many" : ""}" style="--o:${Math.max(1, others.length)}">${ring(me)}${mring(me)}${others.map(n => ring(n)).join("")}</div>` : ""}
     <div class="live${online || DEMO ? "" : " off"}" id="live"><i></i><span>${esc(DEMO ? "Демо" : liveText())}</span></div>
@@ -941,9 +941,9 @@ function countUp(el, a, b) {
   requestAnimationFrame(f);
 }
 function renderLogin() {
-  $("#app").innerHTML = `<div class="wrap login"><div class="lgo"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mk"/></svg><h1>Клиентум</h1></div><p class="meta">Вход по личному коду. Код сам знает, кто ты.</p>
+  $("#app").innerHTML = `<div class="wrap login"><div class="lgo"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#mk"/></svg><h1>Клозер</h1></div><p class="meta">Вход по личному коду. Код сам знает, кто ты.</p>
   <div class="card" style="margin-top:14px"><b>Где взять код</b><ol class="steps">
-    <li>Открой бота <a href="${BOT}" target="_blank" rel="noopener">@anuar_obzvon_bot</a> и нажми «Старт».</li>
+    <li>Открой бота <a href="${BOT}" target="_blank" rel="noopener">@klozer_crm_bot</a> и нажми «Старт».</li>
     <li>Выбери себя. Ануар подтвердит, что это ты.</li>
     <li>Бот пришлёт 6 цифр. Введи их ниже.</li></ol>
     <div class="note">Уже получал код? Напиши боту /code, он напомнит.</div></div>
@@ -957,7 +957,7 @@ function renderLogin() {
 function welcome() {
   if (RM.matches) return;
   const w = document.createElement("div"), off = () => w.remove(); w.className = "splash win"; w.setAttribute("aria-hidden", "true");
-  w.innerHTML = `<svg viewBox="0 0 64 64"><path class="w" fill="#fff" d="M32 9l22 18v12L32 21 10 39V27z"/><path class="ck" d="M17 45l11 10 20-21"/></svg><b>Привет, ${esc(me)}!</b>`;
+  w.innerHTML = `<svg viewBox="0 0 64 64"><path class="w" fill="#fff" d="M11.1 9h11v46h-11z"/><path class="ck" d="M30 34l9 10 17-24"/></svg><b>Привет, ${esc(me)}!</b>`;
   w.addEventListener("pointerdown", off); document.body.appendChild(w); setTimeout(off, 1130); buzz();
 }
 function onboarding() {
@@ -1057,7 +1057,7 @@ function remSheet(id) {
   <input id="rmX" style="margin-top:8px" maxlength="200" placeholder="Что сказать (необязательно)">
   <button class="b ok wide" data-remat="x">Поставить напоминание</button>
   ${remsOf(id).length ? `<h3 class="sub">Уже стоят</h3>${remsOf(id).map(r => `<div class="undo" style="padding:6px 0"><span>⏰ ${esc(remWhen(r.at))}${r.text ? " · " + esc(r.text) : ""}</span><button class="b mini danger" data-remdel="${esc(r.id)}">Убрать</button></div>`).join("")}` : ""}
-  <p class="hint">Telegram ещё не привязан? Напиши боту @anuar_obzvon_bot /start. Ещё можно прямо в боте: /remind 15:00 ${esc(l.name)}</p><button class="skip" data-close>Закрыть</button>`, id);
+  <p class="hint">Telegram ещё не привязан? Напиши боту @klozer_crm_bot /start. Ещё можно прямо в боте: /remind 15:00 ${esc(l.name)}</p><button class="skip" data-close>Закрыть</button>`, id);
 }
 async function setRem(id, at, text) {
   if (!(at > Date.now())) { toast("Это время уже прошло"); return false; }
@@ -1695,7 +1695,7 @@ function renderAdmin() {
     <button class="b ok wide" id="annSend" style="margin-top:8px">Отправить в группу</button></div>
   ${reqs ?`<div class="card"><h2 class="sec">Запросы на код · ${A.reqs.length}</h2>${reqs}<div class="note">Одобряй, только если узнал человека по Telegram.</div></div>` : ""}
   <div class="card" id="a-team"><h2 class="sec">Команда и коды</h2>${mem || `<div class="note">Нет связи с таблицей.</div>`}
-    <div class="note">Новичок пишет боту <a href="${BOT}" target="_blank" rel="noopener" style="color:var(--hot2)">@anuar_obzvon_bot</a> /start → выбирает себя → ты одобряешь здесь или в Telegram. Без Telegram — нажми «Код» и продиктуй цифры лично.</div>
+    <div class="note">Новичок пишет боту <a href="${BOT}" target="_blank" rel="noopener" style="color:var(--hot2)">@klozer_crm_bot</a> /start → выбирает себя → ты одобряешь здесь или в Telegram. Без Telegram — нажми «Код» и продиктуй цифры лично.</div>
     <div class="grid2" style="margin-top:12px"><input id="mN" placeholder="Имя" maxlength="30" aria-label="Имя нового звонящего"><input id="mC" placeholder="Город" aria-label="Город"></div>
     <button class="b wide" data-mem="add">+ Добавить звонящего</button>
     <label class="lb" for="gAll">Цель звонков в день — всем</label><div class="grid2"><input id="gAll" inputmode="numeric" placeholder="Например, 40"><button class="b" id="goalAll">Поставить всем</button></div>
@@ -1888,11 +1888,11 @@ const GUIDE = [
   <li><b>Теги в один тап</b> — под кнопками на карточке звонка: владелец, админ, звонить вечером, злой, горячий.</li>
   <li><b>Клиенты</b> — все клиенты с поиском и историей звонков и сообщений. «Вся команда» — посмотреть клиентов ребят. «+ Добавить клиента» — свой клиент сразу в очередь. Вкладка <b>Instagram</b> — директ Ануара, их не обзваниваем.</li>
   <li><b>Карточка клиента</b> — теги, <b>«✉️ Переписка»</b> (написал / ответил / договорились), (горячий, нашли, кто решает…), история звонков и сообщений, <b>«Напомнить»</b>: бот напишет тебе в Telegram в нужное время. В «Перезвонить» можно сразу указать время — напоминание поставится само.</li>
-  <li><b>Бот</b> <a href="https://t.me/anuar_obzvon_bot" target="_blank" rel="noopener">@anuar_obzvon_bot</a>: /next — следующий клиент, /follow — кому напомнить о себе, /remind 15:00 салон — напоминание, /find — найти клиента, /stat, /top, /week, /bonus — премия, /goal сообщения 20 — цель по сообщениям. Все команды — /help.</li>
+  <li><b>Бот</b> <a href="https://t.me/klozer_crm_bot" target="_blank" rel="noopener">@klozer_crm_bot</a>: пришли название и номер — добавит клиента, /next — следующий клиент, /follow — кому напомнить о себе, /remind 15:00 салон — напоминание, /find — найти клиента, /stat, /top, /week, /bonus — премия, /goal сообщения 20 — цель по сообщениям. Все команды — /help.</li>
   <li><b>Сделки</b> — три раздела: <b>Задачи</b> (что сделать, кому, до когда, статус), <b>Этапы</b> (предложение → ответил → договорились → предоплата → сайт → оплачен, видно каждого клиента) и <b>Сделки</b>. Клиент с «Договорились» переводится в сделку из карточки.</li>
   <li><b>Статистика</b> (в «Ещё») — одна на всех, обновляется сама каждые 5 секунд.</li>
   <li>Нет интернета — записи копятся в телефоне и отправятся сами, когда появится связь.</li>
-  <li><b>Вход</b> — личный код от бота <a href="https://t.me/anuar_obzvon_bot" target="_blank" rel="noopener">@anuar_obzvon_bot</a>. Забыл — напиши боту /code. Код никому не давай: всё, что отмечено с ним, записывается на тебя. Чужой телефон — нажми «Выйти» вверху.</li></ol>`],
+  <li><b>Вход</b> — личный код от бота <a href="https://t.me/klozer_crm_bot" target="_blank" rel="noopener">@klozer_crm_bot</a>. Забыл — напиши боту /code. Код никому не давай: всё, что отмечено с ним, записывается на тебя. Чужой телефон — нажми «Выйти» вверху.</li></ol>`],
  ["Как продавать текстом", `<ul>
   <li>Перед отправкой спроси себя: что я хочу, чтобы он сделал? Одно сообщение — одна цель.</li>
   <li>Начинай с них: что хорошего увидел и что они теряют без сайта. Допиши 1 факт, который есть только у них.</li>
@@ -2159,10 +2159,10 @@ document.addEventListener("click", e => {
   if (t.id === "inst") {
     if (deferred) { deferred.prompt(); deferred.userChoice.finally(() => { deferred = null; render(); }); return; }
     const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    openSheet(`<h3>Установить «Клиентум»</h3><div class="row">${ios
+    openSheet(`<h3>Установить «Клозер»</h3><div class="row">${ios
       ? `<p>1. Открой эту страницу в <b>Safari</b>.</p><p>2. Нажми кнопку <b>«Поделиться»</b> (квадрат со стрелкой вверх внизу экрана).</p><p>3. Выбери <b>«На экран Домой»</b> и нажми <b>«Добавить»</b>.</p>`
       : `<p>1. Открой эту страницу в <b>Chrome</b>.</p><p>2. Нажми <b>⋮</b> справа вверху.</p><p>3. Выбери <b>«Установить приложение»</b> или <b>«Добавить на главный экран»</b>.</p>`}
-      <p class="meta">На главном экране появится иконка «Клиентум», открывается как обычное приложение.</p></div><button class="skip" data-close>Понятно</button>`);
+      <p class="meta">На главном экране появится иконка «Клозер», открывается как обычное приложение.</p></div><button class="skip" data-close>Понятно</button>`);
     return;
   }
   if (t.id === "out") {
