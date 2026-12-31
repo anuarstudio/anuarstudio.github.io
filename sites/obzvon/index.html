@@ -1120,7 +1120,7 @@ function drawRows() {
     const list = leads.filter(IG).filter(l => igf === "all" || (igf === "due" ? late(l) : ans(l))).filter(hit)
       .sort((a, b) => String(a.nextDate || "9").localeCompare(String(b.nextDate || "9")) || a.id.localeCompare(b.id, "ru", {numeric: true}));
     $("#lchips").innerHTML = `<div class="chips">${g.map(([v, t]) => `<button class="chip" data-igf="${v}" aria-pressed="${igf === v}">${t}</button>`).join("")}</div>`;
-    $("#rows").innerHTML = list.length ? list.map(l => `<div class="card li" data-open="${esc(l.id)}" role="button" tabindex="0"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(l.city)}</div><div class="meta">${esc(l.nextStep || "")}</div></div>
+    $("#rows").innerHTML = list.length ? list.map(l => `<div class="card li" data-open="${esc(l.id)}" role="button" tabindex="0"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(l.city)}</div><div class="meta">${deals.some(d => d.leadId === l.id) ? "✅ Клиент · " + esc(deals.find(d => d.leadId === l.id).next || "сделка есть") : esc(l.nextStep || "")}</div></div>
       <div class="side">${l.nextDate ? `<div class="${late(l) ? "late" : "meta"}">${esc(dshow(l.nextDate))}</div>` : ""}${ans(l) ? `<span class="badge ok">ответили</span>` : st(l) !== "new" ? badge(l) : ""}</div></div>`).join("") : `<div class="card empty">Здесь пусто. Попробуй другой фильтр${k ? " или очисти поиск" : ""}.</div>`;
     return;
   }
@@ -1174,15 +1174,15 @@ function igSheet(l) {
   const info = [["Ответ", l.answer], ["Интерес", l.interest], ["Сайт-пример", l.proto], ["Формат", l.format], ["Первое сообщение", l.touch]].filter(x => x[1]);
   openSheet(`<div class="big"><h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)} · Instagram, ведёт ${esc(l.caller)}</div></div>${hoursLine(l)}
   ${buyBox(l)}${l.hook && !dealt ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
-  ${info.length ? `<div class="meta">${info.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</div>` : ""}
-  <div class="btns">${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}${link ? `<a class="b" href="${link}" target="_blank" rel="noopener">Сайт-пример</a>` : ""}${d ? `<a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="b" data-msg="${esc(l.id)}">✉️ Переписка</button></div>
-  ${dealt ? "" : txBox(l)}
+  ${info.length && !dealt ? `<div class="meta">${info.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</div>` : ""}
+  <div class="btns">${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}${link && !dealt ? `<a class="b" href="${link}" target="_blank" rel="noopener">Сайт-пример</a>` : ""}${d ? `<a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="b" data-msg="${esc(l.id)}">✉️ Переписка</button></div>
+  ${dealt ? "" : `${txBox(l)}
   <label class="lb" for="igA">Ответ</label><input id="igA" value="${esc(l.answer)}" placeholder="нет / да / автоответ">
   <label class="lb" for="igS">Следующий шаг</label><input id="igS" value="${esc(l.nextStep)}">
   <label class="lb" for="igD">Дата шага</label><input id="igD" type="date" value="${esc(l.nextDate)}">
   <label class="lb" for="igN">Заметка</label><textarea id="igN" rows="2">${esc(l.note)}</textarea>
   <button class="b ok wide" id="igSave">Сохранить</button>
-  ${!dealt ? `<button class="b wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>` : ""}
+  <button class="b wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>`}
   <h3 class="sub">История: сообщения и касания</h3>${history(l, 30)}
   <button class="skip" data-close>Закрыть</button>`, l.id);
 }
