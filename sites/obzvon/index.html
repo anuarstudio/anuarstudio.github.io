@@ -1341,23 +1341,37 @@ function planSave() {
 }
 
 /* ---------- Оплата по ссылке Kaspi: ссылку и реквизиты вписывает Ануар. Приложение деньги не трогает — только текст, QR и отметка «оплачено». ---------- */
-const payParts = d => { const pre = Math.round(d.sum / 2); return {pre, rest: Math.max(0, d.sum - d.paid), preDone: pre > 0 && d.paid >= pre, allDone: d.sum > 0 && d.paid >= d.sum}; };
-function payBox(d) {
-  const x = payParts(d), P = plan.pay || {}, has = P.kaspi || P.note;
-  return `<h3 class="sub">Оплата</h3>
-  <div class="note" style="margin-top:0">Предоплата 50%: <b>${esc(money(x.pre))}</b>${x.preDone ? " ✓" + (d.prepayAt ? " " + esc(tshow(+d.prepayAt)) : "") : ""} · Осталось получить: <b>${esc(money(x.rest))}</b>${x.allDone ? " ✓ всё оплачено" + (d.paidAt ? " " + esc(tshow(+d.paidAt)) : "") : ""}</div>
-  ${has ? `<div class="grid2"><button class="b" data-paylink="${esc(d.id)}" data-part="pre" ${x.preDone ? "disabled" : ""}>Ссылка: предоплата</button><button class="b" data-paylink="${esc(d.id)}" data-part="rest" ${x.allDone || !x.rest ? "disabled" : ""}>Ссылка: остаток</button></div>`
-    : `<div class="note">Ссылку Kaspi Pay и реквизиты вписывает Ануар: «Оплата и отзывы» во вкладке «Сделки».</div>`}
-  <div class="grid2" style="margin-top:8px"><button class="b ok" data-paid="pre" ${x.preDone || !d.sum ? "disabled" : ""}>✓ Предоплата пришла</button><button class="b ok" data-paid="all" ${x.allDone || !d.sum ? "disabled" : ""}>✓ Оплачено всё</button></div>
-  <div class="note">Отметку ставь, только когда деньги реально пришли. Приложение платежи не проводит.</div>`;
+/* части: «20000 + 20000 + 20000»; пусто или не сходится с суммой — 50/50. То же правило в Code.gs (payPlan_): менять вместе */
+const partsOf = v => { const a = String(v || "").split(/[+,;]/).map(x => +x.replace(/\D/g, "")).filter(x => x > 0).slice(0, 12); return a.length > 1 ? a : []; };
+const payPlan = d => { const a = partsOf(d.parts), h = Math.round(d.sum / 2); return a.length && a.reduce((x, y) => x + y, 0) === d.sum ? a : [h, d.sum - h].filter(x => x > 0); };
+function payParts(d) {
+  let c = 0, next = null;
+  const list = payPlan(d).map((amt, i) => { c += amt; const done = d.paid >= c; if (!done && !next) next = {n: i + 1, amt: c - d.paid}; return {n: i + 1, amt, done}; });
+  return {list, next, rest: Math.max(0, d.sum - d.paid), allDone: d.sum > 0 && d.paid >= d.sum};
 }
-function paySheet(id, part) {
+/* сумму, условия и части меняет только Ануар */
+const canPrice = d => DEMO || me === OWNER() || !d.id;
+const payName = (x, n) => x.list.length > 2 ? "Платёж " + n + " из " + x.list.length : n === 1 ? "Предоплата" : "Остаток";
+function payBox(d) {
+  const x = payParts(d), P = plan.pay || {}, has = P.kaspi || P.note, nx = x.next;
+  return `<h3 class="sub">Оплата</h3>
+  ${x.list.map(p => `<div class="undo" style="padding:4px 0"><span>${p.done ? "✓ " : ""}${payName(x, p.n)}</span><b>${esc(money(p.amt))}</b></div>`).join("")}
+  <div class="note">Осталось получить: <b>${esc(money(x.rest))}</b>${x.allDone ? " ✓ всё оплачено" + (d.paidAt ? " " + esc(tshow(+d.paidAt)) : "") : ""}</div>
+  ${canPrice(d) && !x.allDone ? `<label class="lb" for="dPt">Части оплаты, ₸ (пусто: 50/50)</label><input id="dPt" inputmode="text" value="${esc(partsOf(d.parts).join(" + "))}" placeholder="например, 20000 + 20000 + 20000">
+  <div class="grid2" style="margin-top:8px"><button class="b" data-split="2">50/50</button><button class="b" data-split="3">Три части</button></div><div class="note">Потом нажми «Сохранить» внизу.</div>` : ""}
+  ${!nx ? "" : has ? `<button class="b wide" data-paylink="${esc(d.id)}">Ссылка на оплату: ${esc(money(nx.amt))}</button>`
+    : `<div class="note">Ссылку Kaspi Pay и реквизиты вписывает Ануар: «Оплата и отзывы» во вкладке «Сделки».</div>`}
+  ${nx ? `<div class="grid2" style="margin-top:8px"><button class="b ok" data-paid="next">✓ Пришло ${esc(money(nx.amt))}</button><button class="b ok" data-paid="all">✓ Оплачено всё</button></div>
+  <div class="note">Отметку ставь, только когда деньги реально пришли. Приложение платежи не проводит.</div>` : ""}`;
+}
+function paySheet(id) {
   const d = deals.find(x => x.id === id); if (!d) return;
-  const x = payParts(d), P = plan.pay || {}, sum = part === "pre" ? x.pre : x.rest;
+  const x = payParts(d), P = plan.pay || {}; if (!x.next) return;
+  const sum = x.next.amt, name = payName(x, x.next.n);
   const l = d.leadId && leads.find(y => y.id === d.leadId), ph = l && digits(l.phone);
-  const txt = (part === "pre" ? "Предоплата 50%" : "Оплата остатка") + " за сайт «" + d.name + "»: " + money(sum) + "." + (P.kaspi ? "\nОплатить через Kaspi: " + P.kaspi : "") + (P.note ? "\n" + P.note : "") + "\nПосле оплаты пришлите, пожалуйста, чек сюда. Спасибо!";
+  const txt = name + " за сайт «" + d.name + "»: " + money(sum) + "." + (P.kaspi ? "\nОплатить через Kaspi: " + P.kaspi : "") + (P.note ? "\n" + P.note : "") + "\nПосле оплаты пришлите, пожалуйста, чек сюда. Спасибо!";
   const qr = P.kaspi ? qrSvg(P.kaspi) : "";
-  openSheet(`<h3>${part === "pre" ? "Предоплата" : "Остаток"} · ${esc(money(sum))}</h3><div class="meta">${esc(d.name)}. Отправь клиенту; когда деньги придут — отметь «оплачено».</div>
+  openSheet(`<h3>${esc(name)} · ${esc(money(sum))}</h3><div class="meta">${esc(d.name)}. Отправь клиенту; когда деньги придут, отметь «Пришло».</div>
   <div class="pc">${qr ? `<div class="qr">${qr}</div><div class="meta">QR со ссылкой Kaspi Pay — клиент может навести камеру. Сумму он вводит сам: ${esc(money(sum))}.</div>` : ""}
   <div class="note" style="white-space:pre-line;text-align:left;margin:0">${esc(txt)}</div>
   <div class="grid2" style="width:100%"><button class="b" data-copy="${esc(txt)}">Скопировать текст</button>${ph ? `<a class="b ok" href="https://wa.me/${esc(ph)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">В WhatsApp</a>` : P.kaspi ? `<button class="b" data-copy="${esc(P.kaspi)}">Только ссылку</button>` : ""}</div></div>
@@ -1365,10 +1379,11 @@ function paySheet(id, part) {
 }
 function markPaid(id, kind) {
   const d = deals.find(x => x.id === id); if (!d) return;
-  const x = payParts(d), all = kind === "all";
-  if (!confirm(all ? `Отметить, что «${d.name}» оплатил всё (${money(d.sum)})?` : `Отметить, что пришла предоплата ${money(x.pre)} от «${d.name}»?`)) return;
-  const dd = all ? {id, paid: d.sum, paidAt: Date.now(), stage: "paid"} : {id, paid: Math.max(d.paid, x.pre), prepayAt: Date.now(), ...(["agreed", ""].includes(d.stage || "") ? {stage: "prepay"} : {})};
-  if (all && !d.prepayAt) dd.prepayAt = Date.now();
+  const x = payParts(d); if (!x.next) return;
+  const all = kind === "all" || x.next.amt >= x.rest;
+  if (!confirm(all ? `Отметить, что «${d.name}» оплатил всё (${money(d.sum)})?` : `Отметить, что пришло ${money(x.next.amt)} от «${d.name}»?`)) return;
+  const dd = all ? {id, paid: d.sum, paidAt: Date.now(), stage: "paid"} : {id, paid: d.paid + x.next.amt, ...(["agreed", ""].includes(d.stage || "") ? {stage: "prepay"} : {})};
+  if (!d.prepayAt) dd.prepayAt = Date.now();
   saveDeal(dd); dealSheet(id);
 }
 function payCfgSheet() {
@@ -1437,8 +1452,8 @@ function dealSheet(id, fromLead) {
   ${ph ? `<div class="btns"><a class="b call" href="tel:+${ph}" data-call="${esc(l.id)}">Позвонить</a><a class="b" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp</a></div>` : ""}
   ${d.id ? "" : `<label class="lb" for="dN">Название</label><input id="dN" value="${esc(d.name)}"><label class="lb" for="dNi">Ниша</label><input id="dNi" value="${esc(d.niche)}"><label class="lb" for="dC">Город</label><input id="dC" value="${esc(d.city)}">`}
   <label class="lb">Этап</label><div class="stages">${STAGES.map(([k, t]) => `<button class="b" data-stage="${k}" aria-pressed="${dealStage === k}">${t}</button>`).join("")}</div>
-  <div class="days" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><label class="lb" for="dS">Сумма, ₸</label><input id="dS" inputmode="numeric" value="${esc(d.sum)}"></div><div><label class="lb" for="dP">Оплачено, ₸</label><input id="dP" inputmode="numeric" value="${esc(d.paid)}"></div></div>
-  <label class="lb" for="dT">Условия</label><textarea id="dT" rows="3">${esc(d.terms)}</textarea>
+  <div class="days" style="grid-template-columns:1fr 1fr;margin-top:4px"><div><label class="lb" for="dS">Сумма, ₸</label><input id="dS" inputmode="numeric" value="${esc(d.sum)}" ${canPrice(d) || !d.sum ? "" : "disabled"}></div><div><label class="lb" for="dP">Оплачено, ₸</label><input id="dP" inputmode="numeric" value="${esc(d.paid)}"></div></div>
+  <label class="lb" for="dT">Условия</label><textarea id="dT" rows="3" ${canPrice(d) ? "" : "disabled"}>${esc(d.terms)}</textarea>${canPrice(d) ? "" : `<div class="note">Сумму и условия меняет только Ануар.</div>`}
   <label class="lb" for="dX">Следующий шаг</label><input id="dX" value="${esc(d.next)}">
   <label class="lb" for="dO">Заметка</label><textarea id="dO" rows="2">${esc(d.note)}</textarea>
   ${d.id ? payBox(d) + siteBox(d) + briefBox(d) : ""}
@@ -2186,7 +2201,8 @@ document.addEventListener("click", e => {
   if (d.lbk) { lbk = d.lbk === "msg" ? "msg" : "call"; render(); return; }
   if (d.igq) { igQuick(d.igq); return; }
   if (d.site !== undefined && t.closest(".sitest")) { dealSite = d.site; document.querySelectorAll(".sitest [data-site]").forEach(b => b.setAttribute("aria-pressed", b.dataset.site === dealSite)); return; }
-  if (d.paylink) { paySheet(d.paylink, d.part); return; }
+  if (d.paylink) { paySheet(d.paylink); return; }
+  if (d.split) { const n = +d.split, sum = +$("#dS").value.replace(/[^\d]/g, "") || 0, one = Math.round(sum / n / 500) * 500; if (!sum) return toast("Сначала впиши сумму"); $("#dPt").value = n === 2 || !one ? "" : [...Array(n - 1).fill(one), sum - one * (n - 1)].join(" + "); return; }
   if (d.paid) { markPaid($("#sheetIn").dataset.dealid, d.paid); return; }
   if (d.track) { trackLink(d.track); return; }
   if (t.id === "planEdit") { planSheet(); return; }
@@ -2421,6 +2437,9 @@ document.addEventListener("click", e => {
     const s = $("#sheetIn"), id = s.dataset.dealid || "", num = v => +String(v).replace(/[^\d]/g, "") || 0;
     const dd = {id: id || "deal" + Date.now(), stage: dealStage, sum: num($("#dS").value), paid: num($("#dP").value), terms: $("#dT").value.trim(), next: $("#dX").value.trim(), note: $("#dO").value.trim()};
     if ($("#dSu")) { const u = $("#dSu").value.trim(); if (u && !/^https:\/\/\S+$/.test(u)) return toast("Ссылка на сайт должна начинаться с https://"); Object.assign(dd, {site: dealSite, siteUrl: u, siteNote: $("#dSn").value.trim()}); }
+    const was = deals.find(x => x.id === id);
+    if (was && !canPrice(was)) { delete dd.terms; if (was.sum) delete dd.sum; }
+    if ($("#dPt")) { const v = $("#dPt").value.trim(), a = partsOf(v), t = a.reduce((x, y) => x + y, 0); if (v && (a.length < 2 || t !== dd.sum)) return toast(a.length < 2 ? "Части пиши через плюс: 20000 + 20000" : "Части дают " + money(t) + ", а сумма " + money(dd.sum)); dd.parts = a.join(" + "); }
     if (!id) {
       Object.assign(dd, {leadId: s.dataset.leadid || "", name: $("#dN").value.trim(), niche: $("#dNi").value.trim(), city: $("#dC").value.trim(), owner: (leads.find(x => x.id === s.dataset.leadid) || {}).caller || me});
       if (!dd.name) return toast("Впиши название");

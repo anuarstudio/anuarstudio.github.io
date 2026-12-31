@@ -1,5 +1,5 @@
 // Клиентум: офлайн-оболочка. Данные всегда идут из сети (Google Таблица), страница — сеть, при отсутствии сети — кэш.
-const C = 'obzvon-v28';
+const C = 'obzvon-v29';
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['/sites/obzvon/', '/sites/obzvon/icon-192.png', '/sites/obzvon/logo.svg', '/sites/obzvon/hours.json']))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
