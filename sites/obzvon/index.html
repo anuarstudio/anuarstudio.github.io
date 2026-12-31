@@ -203,6 +203,7 @@ input.code{letter-spacing:.35em;font-size:28px;font-weight:800;text-align:center
 .rings.two{grid-template-columns:repeat(2,minmax(0,1.15fr)) repeat(var(--o,2),minmax(0,1fr))}
 .rings.two.many{grid-template-columns:repeat(2,minmax(0,1.1fr)) repeat(2,minmax(0,1fr))}
 .mrow{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mrow:first-of-type{border-top:0}
+.now{border-color:rgba(47,185,124,.45)}.now .nowh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.now h3{font-size:22px;line-height:1.15;margin:8px 0 2px;overflow-wrap:anywhere}.now .tx{white-space:pre-line;background:var(--soft);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.now .picks{margin-top:12px}.now .picks .b{padding-left:6px;padding-right:6px}.now a.b.ok{display:block;text-align:center}
 .mrow>div:first-child{min-width:0;cursor:pointer}.mrow b{overflow-wrap:anywhere}.mrow .acts{display:flex;gap:6px;flex:none}
 .chrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.chrow .chip{padding:7px 12px;font-size:13px}
 .kpi.msgk{margin-top:8px}.kpi.msgk div{background:rgba(244,114,182,.08);border-color:rgba(244,114,182,.22)}
@@ -228,7 +229,9 @@ const ST = {new:"Не звонили",dial:"Набор",yes:"Договорил�
 /* переписка (лист «Сообщения»): k — sent написал, reply ответил, yes договорились по переписке, no отказ в переписке */
 const MK = {sent: "Написал", reply: "Ответил", yes: "Договорились по переписке", no: "Отказ в переписке"};
 const CH = {wa: "WhatsApp", ig: "Instagram", tg: "Telegram", other: "Другое"};
-const FU_DAYS = 2;
+const FU_DAYS = 2, FU2_DAYS = 5;
+/* в эти дни не предлагаем ни новые, ни повторные: Новый год и Рождество */
+const NOWRITE = ["01-01", "01-02", "01-07"];
 /* статусы с датой перезвона: попадают в очередь в свой день */
 const CBS = ["later", "think", "admin", "kp", "sent", "other", "meet"];
 const TONE = {yes:"ok",deal:"ok",think:"warn",later:"warn",admin:"warn",kp:"warn",sent:"warn",other:"warn",meet:"ok",no:"off",wrong:"off"};
@@ -261,7 +264,7 @@ const cache = ls.get("cache2") || {};
 try { localStorage.removeItem("obz_pin"); } catch (e) {}
 let me = ls.get("me") || "", role = ls.get("role") || "", code = ls.get("code") || "", admin = null, seen = {}, skew = 0, loginMsg = "";
 let team = cache.team || DEF_TEAM, leads = cache.leads || [], calls = cache.calls || [], deals = cache.deals || [], goals = cache.goals || {}, rems = cache.rems || [], tasks = cache.tasks || [], ver = "", online = false;
-let msgs = cache.msgs || [], mgoals = cache.mgoals || {}, mode = ls.get("mode") === "msg" ? "msg" : "call", lastMsg = ls.get("lastm"), msgCh = "wa", lbk = "call";
+let msgs = cache.msgs || [], mgoals = cache.mgoals || {}, texts = false, nowPick = null, nowTs = 0, mode = ls.get("mode") === "msg" ? "msg" : "call", lastMsg = ls.get("lastm"), msgCh = "wa", lbk = "call";
 const PLAN0 = {cities: {}, bonus: 0, wins: [], pay: {}};
 let plan = cache.plan || PLAN0;
 if (!code) { me = ""; leads = []; calls = []; deals = []; }
@@ -355,10 +358,23 @@ function demoData() {
     {id:"d5",caller:"Асхат",city:"Караганда",name:"Демо-шугаринг",niche:"Шугаринг",phone:"+7 700 000 00 04",status:"kp",callback:plus(2),note:"Просили цены в WhatsApp",kp:"0".repeat(24),kpAt:n-50*h},
     {id:"d6",caller:"Ануар",city:"Астана",name:"Демо-кофейня",niche:"Кофейня",phone:"+7 700 000 00 05",hook:"Меню только в сторис",status:"new"},
     {id:"d7",caller:"Ануар",city:"Астана",name:"Демо-стоматология",niche:"Стоматология",phone:"+7 700 000 00 06",status:"noanswer",attempts:2},
+    {id:"d8",caller:"Ануар",city:"Астана",name:"Демо-клиника «Улыбка»",niche:"Стоматология",phone:"+7 700 000 00 07",hook:"Открылись две недели назад, уже 40 оценок, писать после 18:00",status:"new",sendAt:today(),link:"https://anuarstudio.vercel.app/sites/ulybka-business/",
+      msg1:"Здравствуйте! Вы открылись совсем недавно, а в 2ГИС уже 40 оценок.\n\nЯ Ануар, делаю сайты. Собрал бы вам страницу, где видно кабинеты, врачей, цены и запись. Показать пример?",
+      msg2:"Здравствуйте! Это Ануар, писал вам про сайт. Придумал, что поставил бы у вас первым: фото кабинетов и прайс. Показать?"},
+    {id:"d9",source:"instagram",caller:"Ануар",city:"Тараз",name:"Демо-спа",niche:"Спа",phone:"",instagram:"https://instagram.com/demo.spa",hook:"Скоро открытие, в профиле 4 поста",status:"new",sendAt:today(),
+      msg1:"Здравствуйте! Увидел, что скоро откроется ваш спа.\n\nЯ Ануар, делаю сайты. Собрал бы страницу к открытию: зоны, цены и бронь. Показать пример?",
+      msg2:"Здравствуйте! Это Ануар, писал вам про сайт. Придумал, что поставил бы у вас первым: мужскую и женскую зоны с ценами отдельно. Показать?"},
+    {id:"d10",caller:"Ануар",city:"Семей",name:"Демо-детейлинг",niche:"Детейлинг",phone:"+7 700 000 00 08",hook:"Построили своё помещение",status:"new",sendAt:plus(5),
+      msg1:"Здравствуйте! Прочитал, как вы построили своё место.\n\nЯ Ануар, делаю сайты. Собрал бы вам страницу: работы, цены и запись. Показать пример?",msg2:""},
+    {id:"d11",caller:"Ануар",city:"Астана",name:"Демо-падел",niche:"Падел-клуб",phone:"+7 700 000 00 09",hook:"Открываются в январе",status:"new",sendAt:plus(-3),
+      msg1:"Здравствуйте! Увидел, что вы открываете падел.\n\nЯ Ануар, делаю сайты. Собрал бы одну страницу: корты, цены и запись. Показать пример?",
+      msg2:"Здравствуйте! Это Ануар, писал вам про сайт. Придумал, что поставил бы у вас первым: сетку свободных кортов по часам. Показать?"},
     {id:"ig1",source:"instagram",caller:"Ануар",city:"Павлодар",name:"@demo.flowers",niche:"Цветы",instagram:"https://instagram.com/demo.flowers",status:"new",answer:"нет",nextStep:"2-е касание с концептом",nextDate:today(),link:"https://anuarstudio.vercel.app/"},
     {id:"ig2",source:"instagram",caller:"Ануар",city:"Костанай",name:"@demo.barber",niche:"Барбершоп",instagram:"https://instagram.com/demo.barber",status:"new",answer:"да",interest:"да",nextStep:"написать в WhatsApp",nextDate:plus(1)}];
   tasks = [normTask({id:"dt1",leadId:"d5",name:"Демо-шугаринг",phone:"+7 700 000 00 04",niche:"Шугаринг",city:"Караганда",what:"Отправить предложение: просили цены в WhatsApp",by:"Асхат",to:"Ануар",due:plus(1),status:"new",createdAt:n-2*h})];
   msgs = [
+    {ts:n-70*h,by:"Ануар",id:"d11",name:"Демо-падел",ch:"wa",k:"sent",tpl:"Готовый текст 1"},
+    {ts:n-20*h,by:"Ануар",id:"d7",name:"Демо-стоматология",ch:"wa",k:"sent",tpl:"Не дозвонился"},
     {ts:n-74*h,by:"Ануар",id:"d2",name:"Демо-барбершоп",ch:"wa",k:"sent",tpl:"Не дозвонился"},
     {ts:n-4*h,by:"Ануар",id:"d1",name:"Демо-салон",ch:"wa",k:"sent",tpl:"Первое касание"},
     {ts:n-2*h,by:"Ануар",id:"d1",name:"Демо-салон",ch:"wa",k:"reply",tpl:""},
@@ -377,7 +393,7 @@ function demoData() {
 }
 
 /* ---------- данные ---------- */
-const normLead = l => ({...l, id: String(l.id), attempts: +l.attempts || 0, callback: dstr(l.callback), nextDate: dstr(l.nextDate)});
+const normLead = l => ({...l, id: String(l.id), attempts: +l.attempts || 0, callback: dstr(l.callback), nextDate: dstr(l.nextDate), sendAt: dstr(l.sendAt)});
 const normDeal = d => ({...d, id: String(d.id), leadId: String(d.leadId || ""), sum: +d.sum || 0, paid: +d.paid || 0});
 function applyPending() {
   Q().forEach(p => {
@@ -419,6 +435,7 @@ async function load() {
     me = j.me.n; role = j.me.role || "caller"; ls.set("me", me); ls.set("role", role);
     team = (j.team && j.team.length ? j.team : DEF_TEAM); admin = j.admin || null; seen = j.seen || {}; skew = (+j.now || Date.now()) - Date.now(); loginMsg = "";
     if (first) { if (!TABS_ALL().some(t => t[0] === tab)) tab = "call"; setTimeout(() => { if (!ls.get("onb_" + me)) onboarding(); }, 300); }
+    texts = !!j.texts; /* скрипт таблицы умеет хранить готовые тексты */
     leads = j.leads.map(normLead);
     calls = (j.calls || []).map(c => ({ts: +c[0], by: String(c[1]), id: String(c[2]), name: String(c[3]), r: String(c[4]), reason: String(c[5] || ""), note: String(c[6] || "")}));
     deals = (j.deals || []).map(normDeal);
@@ -585,16 +602,17 @@ function undoMsg() {
   lastMsg = null; ls.set("lastm", null); persist();
   done("Отметка о сообщении отменена"); render();
 }
-/* кому написать повторно: последнее «написал» FU_DAYS+ дня назад, после него тишина; после 3 сообщений без ответа — лучше позвонить */
+/* кому написать повторно: второе — через FU_DAYS дня тишины, последнее — через FU2_DAYS дней после второго; после 3 сообщений без ответа — лучше позвонить */
 function followups(who) {
   const by = new Map(), L = new Map(leads.map(l => [l.id, l])), out = [];
+  if (noWrite()) return out;
   msgs.forEach(m => { if (!by.has(m.id)) by.set(m.id, []); by.get(m.id).push(m); });
   by.forEach((r, id) => {
     const l = L.get(id); if (!l || ["no", "wrong", "yes", "deal"].includes(st(l))) return;
     r.sort((a, b) => a.ts - b.ts);
     const last = r[r.length - 1]; if (last.k !== "sent") return;
     let n = 0; for (let i = r.length - 1; i >= 0 && r[i].k === "sent"; i--) n++;
-    if (Date.now() - last.ts < FU_DAYS * 864e5 || n >= 3) return;
+    if (n >= 3 || Date.now() - last.ts < (n === 1 ? FU_DAYS : FU2_DAYS) * 864e5) return;
     if (who && (l.caller || last.by) !== who) return;
     out.push({l, ts: last.ts, n});
   });
@@ -611,7 +629,7 @@ function replied(who) {
 function toWrite() {
   const wrote = new Set(msgs.map(m => m.id)), warm = ["think", "later", "kp", "sent", "meet", "other", "admin"];
   const rank = l => warm.includes(st(l)) ? 0 : st(l) === "noanswer" ? 1 : 2;
-  return leads.filter(l => l.caller === me && !wrote.has(l.id) && (digits(l.phone) || igName(l.instagram)) && !["no", "wrong", "yes", "deal"].includes(st(l)))
+  return leads.filter(l => l.caller === me && !hasTx(l) && !noWrite() && !wrote.has(l.id) && (digits(l.phone) || igName(l.instagram)) && !["no", "wrong", "yes", "deal"].includes(st(l)))
     .sort((a, b) => rank(a) - rank(b) || (rank(a) === 2 ? chance(b) - chance(a) : 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
 }
 const fuDays = ts => { const k = Math.max(1, Math.floor((Date.now() - ts) / 864e5)); return k + " " + plural(k, "день", "дня", "дней"); };
@@ -620,23 +638,109 @@ function mrow(l, meta, hint) {
   return `<div class="mrow"><div data-open="${esc(l.id)}" role="button" tabindex="0"><b>${esc(l.name)}</b><div class="meta">${meta}</div></div>
     <div class="acts">${d ? `<button class="b mini ok" data-wa="${esc(l.id)}" data-hint="${esc(hint)}">WhatsApp</button>` : igName(l.instagram) ? `<button class="b mini ok" data-igq="${esc(l.id)}">Instagram</button>` : ""}<button class="b mini" data-msg="${esc(l.id)}">Итог</button></div></div>`;
 }
+/* ---------- готовые тексты и карточка «Что делать сейчас» ----------
+ * msg1 — первое сообщение, msg2 — второе, sendAt — с какого дня писать (пусто — можно сразу).
+ * Порядок: ответившие → повторные → новые с готовым текстом. Отправляет человек, «Написал» отмечается само.
+ * Те же правила и тексты — в боте (/write, Code.gs), меняй вместе. */
+const hasTx = l => !!String(l.msg1 || "").trim();
+const isOpen = l => !["no", "wrong", "yes", "deal"].includes(st(l));
+const noWrite = () => !DEMO && NOWRITE.includes(today().slice(5));
+let mmap = null;
+function rowsOf(id) {
+  if (!mmap || mmap.a !== msgs || mmap.n !== msgs.length) {
+    const m = new Map(); msgs.forEach(x => { if (!m.has(x.id)) m.set(x.id, []); m.get(x.id).push(x); });
+    m.forEach(r => r.sort((a, b) => a.ts - b.ts)); mmap = {a: msgs, n: msgs.length, m};
+  }
+  return mmap.m.get(id) || [];
+}
+/* сколько сообщений подряд без ответа */
+const silent = id => { const r = rowsOf(id); let n = 0; for (let i = r.length - 1; i >= 0 && r[i].k === "sent"; i--) n++; return n; };
+/* клиенту с готовым текстом не звоним, пока он не промолчал на три сообщения */
+const held = l => hasTx(l) && ["new", "noanswer"].includes(st(l)) && silent(l.id) < 3;
+/* тексты написаны от Ануара — остальным подставляем их имя */
+function persona(t, n = me) {
+  t = String(t || ""); if (n === "Ануар") return t;
+  const who = n + " из команды Ануара";
+  return t.replace(/Я Ануар, делаю сайты(, (\S))?/g, (m, tail, c) => "Я " + who + ", мы делаем сайты" + (c ? ". " + c.toUpperCase() : ""))
+    .replace(/Меня зовут Ануар/g, "Меня зовут " + n + ", я из команды Ануара").replace(/Это Ануар/g, "Это " + who).replace(/([Яя]) Ануар(?![а-яё])/g, "$1 " + who);
+}
+const LIVE = "https://insmile-uralsk.netlify.app";
+const exSite = l => "https://anuarstudio.vercel.app/sites/" + ({salon: "arai-start", food: "komir-grill", dental: "ulybka-business", auto: "blesk-start", fitness: "sila-pro", shop: "aru-skin"}[nicheOf(l)] || "arai-start") + "/";
+const PICK = {y: "Да, покажите", c: "Сколько стоит?", t: "Подумаю", n: "Не надо"};
+function reText(p, l) {
+  const own = me === "Ануар", ex = /^https:\/\//.test(String(l.link || "")) ? String(l.link) : exSite(l), live = ex.indexOf(LIVE) === 0;
+  if (p === "c") return "Одна страница с ценами и записью от 50 000 ₸, если страниц несколько, от 90 000 ₸. Посмотрю ваш прайс и скажу точно. Скинете его сюда?";
+  if (p === "t") return "Конечно, подумайте спокойно. Вопросы можно писать прямо сюда. Вам удобнее, если напомню о себе через пару дней или на следующей неделе?";
+  if (p === "n") return "Спасибо, что ответили, настаивать не буду. Только скажите честно, мне это очень поможет: в какой момент я вас потерял?";
+  return (live ? "Вот живой сайт клиники, " + (own ? "я его сделал" : "его сделала наша команда") + ": " + ex + "\nДля вас соберу под вашу сферу."
+    : "Вот пример: " + ex + "\nЭто " + (own ? "мой" : "наш") + " макет, а вот живой сайт клиники: " + LIVE) +
+    "\n\nСкиньте прайс и 3–5 фото, покажу первый экран уже с вами. Удобно прямо сюда?";
+}
+/* что писать этому клиенту сейчас: [метка для статистики, текст] */
+function nextText(l) {
+  const k = silent(l.id), talked = rowsOf(l.id).some(m => m.k === "reply");
+  if (!k && hasTx(l)) return ["Готовый текст 1", persona(l.msg1)];
+  if (k >= 2) return ["Последнее", "Здравствуйте! Больше не отвлекаю 🙂 Подскажите только: сайт сейчас не нужен или просто не до него?"];
+  if (talked) return ["Повторно после разговора", "Здравствуйте! Возвращаюсь к сайту для «" + l.name + "». Остались вопросы или уже можно начинать с прайса и фото?"];
+  if (String(l.msg2 || "").trim()) return ["Готовый текст 2", persona(l.msg2)];
+  const f = waTexts(l).find(x => x[0] === "follow"); return [f[1], f[2]];
+}
+/* «Пропустить» — до конца дня */
+const nowSkip = () => { const s = ls.get("wskip"); return s && s.d === today() ? s.ids : []; };
+const ready = () => noWrite() ? [] : leads.filter(l => hasTx(l) && l.caller === me && isOpen(l) && !rowsOf(l.id).length && (digits(l.phone) || igName(l.instagram)) && (!l.sendAt || l.sendAt <= today()))
+  .sort((a, b) => String(a.sendAt || "").localeCompare(String(b.sendAt || "")));
+const nowAll = () => [...replied(me).map(x => ({...x, kind: "reply"})), ...followups(me).map(x => ({...x, kind: "follow"})), ...ready().map(l => ({l, kind: "new"}))];
+const nowList = () => { const s = nowSkip(); return nowAll().filter(x => !s.includes(x.l.id)); };
+/* написали и ждём: ещё рано напоминать. Три без ответа держим неделю — потом только звонок */
+function waiting() {
+  const f = new Set(followups(me).map(x => x.l.id));
+  return leads.filter(l => { const r = rowsOf(l.id), m = r[r.length - 1]; return m && m.k === "sent" && isOpen(l) && !f.has(l.id) && (l.caller || m.by) === me && (silent(l.id) < 3 || Date.now() - m.ts < 7 * 864e5); })
+    .map(l => { const r = rowsOf(l.id); return {l, m: r[r.length - 1], n: silent(l.id)}; }).sort((a, b) => b.m.ts - a.m.ts);
+}
+function nowCard() {
+  const all = nowAll(), q = nowList(), x = q[0], sk = all.length - q.length;
+  const back = sk ? `<button class="skip" data-nunskip="1">Вернуть пропущенных (${sk})</button>` : "";
+  if (!x) return `<div class="card now"><div class="nowh"><h2 class="sec">Что делать сейчас</h2></div><div class="note">${noWrite() ? "🎄 Сегодня праздник: новым и повторно не пишем. Кто ответит, появится здесь." : "Всё написано 🎉 Кто ответит или промолчит, появится здесь."}</div>${back}</div>`;
+  const l = x.l, d = digits(l.phone), ig = igName(l.instagram), pick = x.kind === "reply" && nowPick && nowPick.id === l.id ? nowPick.p : "";
+  const why = x.kind === "reply" ? "💬 Ответили " + ago(x.ts) : x.kind === "follow" ? `⏰ Молчат ${fuDays(x.ts)}${x.n > 1 ? ", последнее сообщение" : ", напиши ещё раз"}` : "🆕 Первое сообщение";
+  const head = `<div class="nowh"><h2 class="sec">Что делать сейчас</h2><span class="meta">осталось ${q.length}</span></div><div class="meta">${esc(why)}</div>
+    <div data-open="${esc(l.id)}" role="button" tabindex="0"><h3>${esc(l.name)}</h3><div class="meta">${esc([l.niche, l.city].filter(Boolean).join(" · "))}</div></div>
+    ${l.hook ? `<div class="hook" style="margin-bottom:0"><b>Почему тёплый</b>${esc(l.hook)}</div>` : ""}${l.note ? `<div class="meta" style="margin-top:8px">Заметка: ${esc(l.note)}</div>` : ""}`;
+  const skip = `<button class="b" data-nskip="${esc(l.id)}">Пропустить</button>`;
+  const chat = d ? `https://wa.me/${d}` : ig ? `https://ig.me/m/${ig}` : "";
+  if (x.kind === "reply" && !pick) return `<div class="card now">${head}
+    <div class="lb" style="margin-top:12px">Что ответили?</div><div class="grid2 picks">${Object.entries(PICK).map(([k, t]) => `<button class="b" data-npick="${k}" data-id="${esc(l.id)}">${esc(t)}</button>`).join("")}</div>
+    <div class="grid2" style="margin-top:8px">${chat ? `<a class="b" href="${esc(chat)}" target="_blank" rel="noopener">Открыть чат</a>` : ""}<button class="b" data-mk2="yes" data-id="${esc(l.id)}" data-ch="${d ? "wa" : "ig"}">🤝 Договорились</button></div><div class="grid2" style="margin-top:8px;grid-template-columns:1fr">${skip}</div>${back}</div>`;
+  const [tt, txt] = pick ? ["Ответ: " + PICK[pick], reText(pick, l)] : nextText(l);
+  const attr = `target="_blank" rel="noopener" data-now="1" data-tid="${esc(l.id)}" data-tt="${esc(tt)}" data-tk="${pick === "n" ? "no" : "sent"}"`;
+  const go = d ? `<a class="b ok" href="https://wa.me/${d}?text=${encodeURIComponent(txt)}" ${attr} data-touch="wa">Отправить в WhatsApp</a>`
+    : ig ? `<a class="b ok" href="https://ig.me/m/${esc(ig)}" ${attr} data-touch="ig" data-igcopy="${esc(txt)}">Скопировать и открыть Instagram</a>` : `<div class="note">Нет ни телефона, ни Instagram.</div>`;
+  return `<div class="card now">${head}<div class="tx">${esc(txt)}</div>${go}
+    <div class="grid2" style="margin-top:8px">${skip}${pick ? `<button class="b" data-npick="" data-id="${esc(l.id)}">← Другой ответ</button>` : `<button class="b" data-copy="${esc(txt)}">Скопировать текст</button>`}</div>
+    <div class="note">${d ? "Откроется чат с текстом, отправишь сам." : "Текст скопируется, вставь его в директ."} ${pick === "n" ? "Здесь отметится отказ." : "Здесь само отметится «Написал»."}</div>${back}</div>`;
+}
 function renderMsgFlow(top) {
-  const R = replied(me), F = followups(me), W = toWrite(), s = myMsgsToday(), g = mgoal(me);
+  const R = replied(me), F = followups(me), W = toWrite(), Z = waiting(), s = myMsgsToday(), g = mgoal(me);
+  const P = leads.filter(l => hasTx(l) && l.caller === me && isOpen(l) && !rowsOf(l.id).length && (noWrite() || l.sendAt > today())), pd = {};
+  P.forEach(l => { const k = l.sendAt || today(); pd[k] = (pd[k] || 0) + 1; });
   const sub = l => esc([l.niche, l.city].filter(Boolean).join(" · "));
-  $("#main").innerHTML = top +
-  `<div class="card" style="margin-top:12px"><div class="undo" style="padding:0"><b>✉️ Сегодня ${s.sent} из ${g}</b><span class="meta">ответили ${s.reply} · договорились ${s.yes}</span></div>
+  const more = (n, k) => n > k ? `<div class="note">и ещё ${n - k}</div>` : "";
+  $("#main").innerHTML = top + `<div style="height:12px"></div>` + nowCard() +
+  `<div class="card"><div class="undo" style="padding:0"><b>✉️ Сегодня ${s.sent} из ${g}</b><span class="meta">ответили ${s.reply} · договорились ${s.yes}</span></div>
     <div class="prog"><i style="width:${Math.min(100, Math.round(s.sent / g * 100))}%;background:linear-gradient(90deg,#f472b6,#fbbf24)"></i></div>
-    <div class="note">${s.sent >= g ? "Цель на сегодня выполнена 🔥 Каждое следующее — плюс к шансу." : `Осталось ${g - s.sent}. Нажми шаблон — откроется WhatsApp с текстом, а здесь само отметится «Написал».`}</div></div>
+    <div class="note">${s.sent >= g ? "Цель на сегодня выполнена 🔥 Каждое следующее — плюс к шансу." : `Осталось ${g - s.sent}. Отправляешь сам, а «Написал» отмечается само.`}${P.length ? `<br>📅 Готовые тексты на потом: ${Object.keys(pd).sort().map(k => esc(dshow(k)) + " — " + pd[k]).join(", ")}` : ""}</div></div>
+  <div class="card"><h2 class="sec">⏳ Ждём ответа · ${Z.length}</h2>${Z.length ? Z.slice(0, 20).map(x => `<div class="mrow"><div data-open="${esc(x.l.id)}" role="button" tabindex="0"><b>${esc(x.l.name)}</b><div class="meta">${sub(x.l)} · написал ${esc(ago(x.m.ts))}${x.n >= 3 ? " · три без ответа, лучше позвонить" : x.n > 1 ? " · без ответа " + x.n : ""}</div></div>
+    <div class="acts"><button class="b mini ok" data-mk2="reply" data-id="${esc(x.l.id)}" data-ch="${esc(x.m.ch)}">Ответил</button><button class="b mini" data-msg="${esc(x.l.id)}">Итог</button></div></div>`).join("") + more(Z.length, 20) : `<div class="note">Никого. Кому напишешь, появятся здесь: ответят — нажми «Ответил».</div>`}</div>
   <div class="card"><h2 class="sec">💬 Ответили — продолжи разговор · ${R.length}</h2>${R.length ? R.slice(0, 15).map(x => mrow(x.l, sub(x.l) + " · ответили " + esc(ago(x.ts)), "price")).join("") : `<div class="note">Пока никто. Как ответят — отметь «Ответил», клиент появится здесь.</div>`}</div>
-  <div class="card"><h2 class="sec">⏰ Не ответили — напиши ещё раз · ${F.length}</h2>${F.length ? F.slice(0, 15).map(x => mrow(x.l, sub(x.l) + ` · молчат ${esc(fuDays(x.ts))}${x.n > 1 ? " · без ответа " + x.n + " сообщ." : ""}`, "follow")).join("") : `<div class="note">Никого. Если клиент молчит ${FU_DAYS} дня после сообщения, он появится здесь, а бот утром напомнит.</div>`}</div>
-  <div class="card"><h2 class="sec">✉️ Кому написать · ${W.length}</h2>${W.length ? W.slice(0, 12).map(l => mrow(l, sub(l) + (st(l) !== "new" ? " · " + esc(ST[st(l)] || st(l)) : ""), st(l) === "noanswer" ? "noanswer" : st(l) === "new" ? "first" : st(l))).join("") + (W.length > 12 ? `<div class="note">и ещё ${W.length - 12}. Сначала — тёплые и недозвоны.</div>` : "") : `<div class="note">Всем твоим клиентам уже писали 👍</div>`}</div>
+  <div class="card"><h2 class="sec">⏰ Не ответили — напиши ещё раз · ${F.length}</h2>${F.length ? F.slice(0, 15).map(x => mrow(x.l, sub(x.l) + ` · молчат ${esc(fuDays(x.ts))}${x.n > 1 ? " · без ответа " + x.n + " сообщ." : ""}`, "follow")).join("") : `<div class="note">Никого. Второе сообщение — через ${FU_DAYS} дня тишины, последнее — ещё через ${FU2_DAYS} дней. Бот утром напомнит.</div>`}</div>
+  <div class="card"><h2 class="sec">✉️ Без готового текста · ${W.length}</h2>${W.length ? W.slice(0, 12).map(l => mrow(l, sub(l) + (st(l) !== "new" ? " · " + esc(ST[st(l)] || st(l)) : ""), st(l) === "noanswer" ? "noanswer" : st(l) === "new" ? "first" : st(l))).join("") + (W.length > 12 ? `<div class="note">и ещё ${W.length - 12}. Сначала — тёплые и недозвоны.</div>` : "") : `<div class="note">${noWrite() ? "Сегодня праздник, не пишем." : "Всем твоим клиентам уже писали 👍"}</div>`}</div>
   <div class="card guide"><b>Как продавать текстом</b><ul>
     <li>Перед отправкой спроси себя: что я хочу, чтобы он сделал? Одно сообщение — одна цель.</li>
     <li>Начинай с них: что хорошего увидел и что они теряют без сайта. Допиши 1 факт, который есть только у них.</li>
     <li>Снимай заботы: «всё делаем сами, от вас только фото и цены».</li>
     <li>Заканчивай вопросом из двух «да»: «сегодня или завтра?», а не «интересно?».</li>
     <li>В первом сообщении без цены. Спросят — тогда «от 50 000 ₸».</li>
-    <li>Не ответили ${FU_DAYS} дня — коротко напомни о себе. После третьего без ответа — лучше позвонить.</li>
+    <li>Не ответили ${FU_DAYS} дня — напиши ещё раз, но с новой мыслью про них. Ещё через ${FU2_DAYS} дней — последнее. После третьего без ответа лучше позвонить.</li>
     <li>Ответили — отметь «Ответил». Согласились — «Договорились по переписке»: это та же премия, что и по звонку.</li></ul></div>`;
 }
 function msgSheet(id) {
@@ -672,6 +776,7 @@ const mine = () => callLeads().filter(l => l.caller === me);
 const st = l => l.status || "new";
 function due(l) {
   const s = st(l);
+  if (held(l)) return false; /* сначала переписка */
   const month = Date.now() - (+l.updatedAt || 0) > 30 * 864e5; /* недозвоны и «думает» через 30 дней снова в очереди */
   return s === "new" || (s === "noanswer" && ((l.attempts || 0) < 3 || month)) || (s === "think" && month) || (CBS.includes(s) && (!l.callback || l.callback <= today()));
 }
@@ -694,7 +799,7 @@ function queue() {
   const rank = l => CBS.includes(st(l)) ? 0 : st(l) === "new" ? 1 : Date.now() - (+l.updatedAt || 0) < 2 * 36e5 ? 3 : 2;
   return mine().filter(due).filter(l => !skipped.includes(l.id)).sort((a, b) => rank(a) - rank(b) || (rank(a) === 1 ? chance(b) - chance(a) : 0) || (a.attempts || 0) - (b.attempts || 0) || a.id.localeCompare(b.id, "ru", {numeric: true}));
 }
-const base = n => { const m = callLeads().filter(l => l.caller === n); return {all: m.length, done: m.filter(l => st(l) !== "new").length}; };
+const base = n => { const m = callLeads().filter(l => l.caller === n && !held(l)); return {all: m.length, done: m.filter(l => st(l) !== "new").length}; };
 const badge = l => st(l) === "new" ? "" : `<span class="badge ${TONE[st(l)] || ""}">${esc(ST[st(l)] || st(l))}${st(l) === "noanswer" ? " ×" + (l.attempts || 1) : ""}</span>`;
 
 /* ---------- каркас ---------- */
@@ -889,7 +994,7 @@ function igQuick(id) {
   const l = leads.find(x => x.id === id); if (!l) return;
   const u = igName(l.instagram); if (!u) return toast("У клиента нет Instagram");
   openSheet(`<h3>Написать в Instagram</h3><div class="meta">${esc(l.name)} · @${esc(u)}. Текст скопируется — вставь его в директ. «Написал» отметится само.</div>
-  <div class="row">${waTexts(l).map(([k, t, txt]) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://ig.me/m/${esc(u)}" target="_blank" rel="noopener" data-igcopy="${esc(txt)}" data-touch="ig" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
+  <div class="row">${ownFirst(l, waTexts(l)).map(([k, t, txt]) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://ig.me/m/${esc(u)}" target="_blank" rel="noopener" data-igcopy="${esc(txt)}" data-touch="ig" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
   <a class="b" href="https://instagram.com/${esc(u)}" target="_blank" rel="noopener">Открыть профиль</a></div><button class="skip" data-close>Закрыть</button>`, id);
 }
 /* звонок без итога: напоминаем, пока человек не отметит, как прошло */
@@ -910,10 +1015,11 @@ function pcSheet(l) {
   <p class="hint">Звонок засчитается, только когда отметишь итог.</p><button class="skip" data-close>Закрыть</button>`, l.id);
 }
 function renderFlow() {
-  const q = queue(), l = q[0], hot = replied(me).length + followups(me).length;
+  const q = queue(), l = q[0], hot = nowList().length;
   const seg = `<div class="seg" style="margin-bottom:0"><button data-mode="call" aria-pressed="${mode === "call"}">📞 Звонки · ${q.length}</button><button data-mode="msg" aria-pressed="${mode === "msg"}">✉️ Переписка${hot ? " · " + hot : ""}</button></div>`;
-  const top = seg + (DESK ? "" : installBtn()) + pendBanner() + msgStrip() + lastStrip();
+  let top = seg + (DESK ? "" : installBtn()) + pendBanner() + msgStrip() + lastStrip();
   if (mode === "msg") return renderMsgFlow(top);
+  if (hot) top += `<button class="b wide" data-mode="msg" style="margin-top:14px">✉️ Ждут сообщения: ${hot}. Открыть</button>`;
   if (!mine().length) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>Клиентов пока нет</b><br>Ануар распределит базу — номера появятся здесь сами, ничего обновлять не нужно.<br><br>Пока можно почитать шпаргалку или добавить своего клиента.<button class="b wide" data-tab="guide">Открыть гайд</button><button class="b wide" data-addlead="1">+ Добавить своего клиента</button></div>`; return; }
   if (!l) { $("#main").innerHTML = top + `<div class="card empty" style="margin-top:14px"><b>На сегодня всё 🎉</b><br>Обзвонено ${base(me).done} из ${base(me).all}. Перезвоны появятся здесь в свой день, недозвоны — снова через время.${skipped.length ? `<br><button class="skip" id="unskip">Вернуть пропущенных (${skipped.length})</button>` : ""}</div>`; return; }
   $("#main").innerHTML = top + `<div class="meta" style="margin:14px 4px 8px">В очереди: ${q.length} · сначала перезвоны, потом новые</div>
@@ -968,6 +1074,9 @@ function adminLeadBox(l) {
   const f = [["name", "Название"], ["phone", "Телефон"], ["niche", "Ниша"], ["city", "Город"], ["hook", "О чём сказать"]];
   return `<details class="card qa" style="margin-top:14px"><summary>Админ: изменить клиента</summary><div style="padding:0 16px 16px">
   ${f.map(([k, t]) => `<label class="lb" for="le_${k}">${t}</label><input id="le_${k}" data-le="${k}" value="${esc(l[k])}">`).join("")}
+  ${texts ? `<label class="lb" for="le_msg1">Готовый текст: первое сообщение</label><textarea id="le_msg1" data-le="msg1" rows="5">${esc(l.msg1)}</textarea>
+  <label class="lb" for="le_msg2">Второе, если промолчат</label><textarea id="le_msg2" data-le="msg2" rows="3">${esc(l.msg2)}</textarea>
+  <label class="lb" for="le_sendAt">Писать с</label><input id="le_sendAt" data-le="sendAt" type="date" value="${esc(l.sendAt)}">` : ""}
   <label class="lb" for="le_caller">Кто звонит</label><select id="le_caller" data-le="caller">${[...new Set([...team.map(p => p.n), l.caller].filter(Boolean))].map(n => `<option ${n === l.caller ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
   <button class="b ok wide" data-ledit="${esc(l.id)}">Сохранить изменения</button>
   <div class="grid2" style="margin-top:8px"><button class="b" data-requeue="${esc(l.id)}">Вернуть в очередь</button><button class="b danger" data-ldel="${esc(l.id)}">Удалить клиента</button></div>
@@ -1340,6 +1449,34 @@ async function adm(body, ok) {
   try { const j = await send(body); if (ok) toast(ok); await load(); return j; }
   catch (e) { toast(e.server ? "Не вышло: " + (ERR[e.message] || e.message) : "Нет связи. Админ-действия работают только онлайн"); return null; }
 }
+/* готовые тексты: JSON-массив [{name, niche, city, phone, instagram, hook, link, msg1, msg2, sendAt}].
+ * id — по телефону или нику Instagram, поэтому повторная загрузка того же файла дублей не делает */
+function parseReady(raw, who) {
+  let a; try { a = JSON.parse(raw); } catch (e) { return {err: "Это не похоже на целый JSON. Скопируй файл полностью, от [ до ]"}; }
+  if (!Array.isArray(a) || !a.length) return {err: "В списке никого нет"};
+  const s = v => String(v ?? "").trim(), list = [], seenId = new Set();
+  for (const [i, x] of a.entries()) {
+    const o = x && typeof x === "object" ? x : {}, name = s(o.name), n = name || "строка " + (i + 1), ph = digits(o.phone);
+    const nick = (igName(o.instagram) || (/^@?[A-Za-z0-9_.]+$/.test(s(o.instagram)) ? s(o.instagram).replace("@", "") : "")).toLowerCase();
+    if (!name) return {err: n + ": нет названия"};
+    if (s(o.phone) && !/^7\d{10}$/.test(ph)) return {err: n + ": проверь телефон"};
+    if (!ph && !nick) return {err: n + ": нет ни телефона, ни Instagram"};
+    if (s(o.sendAt) && !/^\d{4}-\d\d-\d\d$/.test(s(o.sendAt))) return {err: n + ": дата нужна в виде 2027-01-05"};
+    if (s(o.msg1).length > 1900 || s(o.msg2).length > 1900) return {err: n + ": текст длиннее 1900 знаков"};
+    const id = ph ? "p" + ph : "in_" + nick; if (seenId.has(id)) continue; seenId.add(id);
+    list.push({id, name, phone: ph ? "+" + ph : "", niche: s(o.niche), city: s(o.city), instagram: nick ? "https://instagram.com/" + nick : "", hook: s(o.hook), link: /^https:\/\//.test(s(o.link)) ? s(o.link) : "",
+      msg1: s(o.msg1), msg2: s(o.msg2), sendAt: s(o.sendAt), caller: who, status: "new", source: ph ? "" : "instagram"});
+  }
+  return {list};
+}
+function uploadJson(raw, who) {
+  const {err, list} = parseReady(raw, who); if (err) return toast(err);
+  const tx = list.filter(hasTx), days = [...new Set(tx.map(l => l.sendAt).filter(Boolean))].sort();
+  if (tx.length && !texts) return toast("Сначала обнови скрипт таблицы: сейчас он тексты не сохранит");
+  if (tx.length && !who) return toast("Готовые тексты загружай на человека, не в запас");
+  if (!confirm(`Загрузить ${list.length} ${plural(list.length, "клиента", "клиентов", "клиентов")} на «${who || "запас"}»? С готовым текстом: ${tx.length}${days.length ? ", писать с " + dshow(days[0]) : ""}.${tx.length < list.length ? " Без текста: " + (list.length - tx.length) + ", они попадут в звонки." : ""} Повторы не задвоятся.`)) return;
+  adm({action: "add", leads: list}, null).then(j => { if (j) toast(`Добавлено: ${j.added}${j.upd ? ", текст добавлен к старым: " + j.upd : ""}${j.dup ? ", уже были: " + j.dup : ""}`); });
+}
 let af = {who: "", city: "", niche: "", st: ""};
 const POOL = "__pool", poolOpt = sel => `<option value="" ${sel ? "selected" : ""}>Запас (никому, раздаётся сам)</option>`;
 const AST = [["", "любой статус"], ["new", "Не звонили"], ["noanswer", "Не взяли"], ["cb", "Перезвонить / думает"], ["yes", "Договорились"], ["no", "Отказ / неверный"]];
@@ -1490,7 +1627,7 @@ function renderAdmin() {
     <label class="lb" for="upTx">По строке на клиента: Название; Телефон; Ниша; Город; О чём сказать</label>
     <textarea id="upTx" rows="4" placeholder="Салон Айгерим; +7 701 000 00 00; Ногти; Астана; Нет сайта"></textarea>
     <div class="grid2" style="margin-top:8px"><select id="upTo" aria-label="Кому">${tn.map(v => `<option>${esc(v)}</option>`).join("")}${poolOpt(false)}</select><button class="b ok" id="upload">Загрузить</button></div>
-    <div class="note">Можно вставить прямо из Google Таблицы (столбцы через Tab). Дубли по номеру пропускаются.</div></div>
+    <div class="note">Можно вставить прямо из Google Таблицы (столбцы через Tab). Дубли по номеру пропускаются.<br>Готовые тексты: вставь сюда содержимое файла .json целиком (начинается с «[»). Клиенты появятся в «Переписке» в свой день, в звонки не попадут.${texts ? "" : " <b>Сначала обнови скрипт таблицы: сейчас он тексты не сохранит.</b>"}</div></div>
   <div class="card" id="a-fix"><h2 class="sec">Исправить ошибки</h2>
     <div class="note">Последние отметки команды. «Отменить» убирает запись из статистики (копия — в листе «Удалённые»). Вернуть клиента в очередь или изменить его — в карточке клиента.</div>
     ${recent.length ? `<ul class="hist">${recent.map(c => `<li class="undo"><div data-open="${esc(c.id)}" role="button" tabindex="0"><b>${esc(c.name)}</b> · ${evLine(c)}</div><button class="b mini danger" data-undo="${esc(undoKey(c))}">Отменить</button></li>`).join("")}</ul>` : `<div class="note">Отметок пока нет.</div>`}</div>
@@ -1840,7 +1977,7 @@ function waTexts(l) {
   const who = own ? "Я Ануар, делаю сайты" : "Я " + me + " из команды Ануара, мы делаем сайты";
   const n = l.name ? "«" + l.name + "»" : "вашего бизнеса";
   const k = nicheOf(l), N = NICHES[k], p = praise(l);
-  const ex = "anuarstudio.vercel.app/sites/" + ({salon: "arai-start", food: "komir-grill", dental: "ulybka-business", auto: "blesk-start", fitness: "sila-pro", shop: "aru-skin"}[k] || "arai-start") + "/";
+  const ex = exSite(l).slice(8);
   const where = l.source === "instagram" ? "Смотрел ваш профиль " + n : "Нашёл " + n + " в 2ГИС";
   const nf = s => String(s || "").replace(/\{niche\}/g, (l.niche || "ваши услуги").toLowerCase()).replace(/\{city\}/g, l.city || "в вашем городе").replace(/\{name\}/g, l.name || "");
   const story = nf(N.hook).replace(/\n/g, " ");
@@ -1873,12 +2010,15 @@ ${nf(N.q)}`],
     ["no", "После отказа", `Здравствуйте! ${intro}. Спасибо, что ответили, настаивать не буду.
 Только скажите честно, мне это очень поможет: в какой момент я вас потерял?`]];
 }
+/* у клиента свой готовый текст — показываем его первым */
+const ownFirst = (l, list) => hasTx(l) && silent(l.id) < 3 ? [((t, x) => ["own", t, x])(...nextText(l)), ...list] : list;
 function waSheet(id, hint) {
   if (!hint || hint === "new") hint = "first";
   hint = {kp: "sent", meet: "later", other: "follow", yes: "think", wrong: "admin"}[hint] || hint;
   const l = leads.find(x => x.id === id); if (!l) return;
   const d = digits(l.phone); if (!d) return toast("У клиента нет телефона");
-  const list = waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint));
+  const list = ownFirst(l, waTexts(l).sort((a, b) => (b[0] === hint) - (a[0] === hint)));
+  if (list[0][0] === "own") hint = "own";
   openSheet(`<h3>Написать в WhatsApp</h3><div class="meta">${esc(l.name)} · ${esc(l.phone)}. Отправишь сам из своего WhatsApp, а здесь само отметится «Написал». Перед отправкой допиши 1 факт, который есть только у них (услуга, фото, отзыв), — так не похоже на рассылку.</div>
   <div class="row">${list.map(([k, t, txt], i) => `<a class="b" style="text-align:left;padding:12px 14px" href="https://wa.me/${esc(d)}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="${esc(t)}"><b>${esc(t)}${i === 0 && hint === k ? " · подходит" : ""}</b><div class="meta" style="font-weight:400;margin-top:4px;white-space:pre-line">${esc(txt)}</div></a>`).join("")}
   <a class="b" href="https://wa.me/${esc(d)}" target="_blank" rel="noopener" data-touch="wa" data-tid="${esc(l.id)}" data-tt="без шаблона">Открыть чат без текста</a></div><button class="skip" data-close>Закрыть</button>`, id);
@@ -1918,19 +2058,24 @@ document.addEventListener("click", e => {
     if (navigator.clipboard) navigator.clipboard.writeText(d.copy).then(ok, () => toast(d.copy)); else toast(d.copy);
     return;
   }
+  /* двойное нажатие: карточка уже сменилась на следующего клиента — второе нажатие не считаем */
+  if (d.now || d.npick !== undefined || d.nskip || d.nunskip) { if (Date.now() - nowTs < 900) { e.preventDefault(); return; } nowTs = Date.now(); }
+  if (d.npick !== undefined) { nowPick = d.npick ? {id: d.id, p: d.npick} : null; render(); return; }
+  if (d.nskip) { ls.set("wskip", {d: today(), ids: [...nowSkip().filter(x => x !== d.nskip), d.nskip]}); nowPick = null; render(); return; }
+  if (d.nunskip) { ls.set("wskip", null); render(); return; }
   if (d.wa) { waSheet(d.wa, d.hint || (leads.find(x => x.id === d.wa) || {}).status); return; }
   if (d.touch) {
     if (d.igcopy && navigator.clipboard) navigator.clipboard.writeText(d.igcopy).then(() => toast("Текст скопирован — вставь в директ"), () => {});
     const l = leads.find(x => x.id === d.tid);
     if (l && IG(l)) touch(d.tid, d.touch, d.tt || "");
     /* отправка шаблона = «Написал»: само идёт в кольцо «Сообщения» */
-    logMsg(d.tid, "sent", d.touch, d.tt || ""); closeSheet(); render(); return;
+    logMsg(d.tid, d.tk === "no" ? "no" : "sent", d.touch, d.tt || ""); nowPick = null; closeSheet(); render(); return;
   }
   if (d.mode) { mode = d.mode === "msg" ? "msg" : "call"; ls.set("mode", mode); render(); return; }
   if (d.msg) { msgSheet(d.msg); return; }
   if (d.mch) { msgCh = d.mch; document.querySelectorAll("[data-mch]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mch === msgCh)); return; }
   if (d.mk) { if (d.mk === "yes") { yesSheet(sid, "msg"); return; } logMsg(sid, d.mk, msgCh, ""); closeSheet(); render(); return; }
-  if (d.mk2) { if (d.mk2 === "yes") { msgCh = (lastMsg && lastMsg.ch) || "wa"; yesSheet(d.id, "msg"); return; } logMsg(d.id, d.mk2, (lastMsg && lastMsg.ch) || "wa", ""); render(); return; }
+  if (d.mk2) { if (d.mk2 === "yes") { msgCh = d.ch || (lastMsg && lastMsg.ch) || "wa"; yesSheet(d.id, "msg"); return; } logMsg(d.id, d.mk2, d.ch || (lastMsg && lastMsg.ch) || "wa", ""); render(); return; }
   if (d.undomsg) { undoMsg(); return; }
   if (d.mgoal) { goalSheet("msg"); return; }
   if (d.lbk) { lbk = d.lbk === "msg" ? "msg" : "call"; render(); return; }
@@ -2030,7 +2175,9 @@ document.addEventListener("click", e => {
     gisFind(key, c, n); return;
   }
   if (t.id === "upload") {
-    const who = $("#upTo").value, rows = $("#upTx").value.split(/\r?\n/).map(r => r.split(/\t|;/).map(x => x.trim())).filter(r => r[0]);
+    const who = $("#upTo").value, raw = $("#upTx").value.trim();
+    if (raw[0] === "[") { uploadJson(raw, who); return; }
+    const rows = $("#upTx").value.split(/\r?\n/).map(r => r.split(/\t|;/).map(x => x.trim())).filter(r => r[0]);
     if (!rows.length) return toast("Вставь хотя бы одну строку");
     const list = rows.map((r, i) => ({id: "m" + Date.now() + "_" + i, name: r[0], phone: r[1] || "", niche: r[2] || "", city: r[3] || cityOf(who), hook: r[4] || "", caller: who, status: "new"}));
     if (!who && list.some(l => !l.city)) return toast("Для запаса укажи город в каждой строке");
