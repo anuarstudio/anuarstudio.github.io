@@ -28,7 +28,7 @@ const CASES = [
   { id: 'coco-nails', name: 'COCO nails', niche: 'Маникюр, онлайн-запись', proto: true,
     task: 'Сайт студии маникюра, где можно записаться без переписки: выбрать услугу, день и свободное время.',
     done: ['Прайс по вкладкам: маникюр, педикюр, брови', 'Онлайн-запись: услуга → день → время', 'Итоговая сумма перед записью', 'Работы мастеров', 'Запись приходит в WhatsApp'] },
-  { id: 'insmile', name: 'In Smile', niche: 'Цифровая стоматология', proto: true,
+  { id: 'insmile', name: 'In Smile', niche: 'Цифровая стоматология', proto: true, live: true,
     task: 'Сайт стоматологии, который снимает страх цены: калькулятор лечения, понятный прайс и запись к конкретному врачу.',
     done: ['Онлайн-запись: направление, врач, день и время', 'Калькулятор стоимости лечения', 'Прайс по вкладкам и сравнение вариантов', 'Кейсы, команда врачей и частые вопросы', 'Запись приходит в WhatsApp'] },
   { id: 'maraffet', name: 'Maraffet', niche: 'Салон красоты', proto: true,
@@ -43,7 +43,7 @@ const ICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewB
 mkdirSync('cases', { recursive: true });
 CASES.forEach((c, i) => {
   const next = CASES[(i + 1) % CASES.length];
-  const tag = c.proto ? 'Прототип для реального бизнеса' : 'Концепт';
+  const tag = c.live ? 'Сайт клиники' : c.proto ? 'Прототип для реального бизнеса' : 'Концепт';
   const title = `${c.name} — ${c.niche}${c.city ? `, ${c.city}` : ''} · кейс Anuar Studio`;
   const html = `<!doctype html>
 <html lang="ru">
@@ -53,7 +53,7 @@ CASES.forEach((c, i) => {
     <title>${esc(title)}</title>
     <meta name="description" content="${esc(c.task)}" />
     <meta property="og:title" content="${esc(title)}" />
-    <meta property="og:image" content="../media/works/${c.id}.webp" />
+    <meta property="og:image" content="https://anuarstudio.vercel.app/media/works/${c.id}.webp" />
     <meta name="theme-color" content="#09090b" />
     <link rel="icon" href="${ICON}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -92,7 +92,7 @@ CASES.forEach((c, i) => {
       <section class="block rv">
         <p class="k">В каждом сайте</p>
         <ul class="base"><li>Сначала под телефон, потом под ПК</li><li>Быстрая загрузка</li><li>Заявки и заказы в WhatsApp</li><li>Базовое SEO</li></ul>
-        ${c.proto ? '<p class="note">Прототип сделан для реального бизнеса по открытым данным, чтобы показать, каким может быть их сайт. Это не заказ клиента.</p>' : '<p class="note">Концепт: сайт сделан как пример для ниши, не по заказу.</p>'}
+        ${c.live ? '<p class="note">На картинках первый макет, цены в нём могли измениться. Действующий сайт клиники открывается по кнопке выше.</p>' : c.proto ? '<p class="note">Прототип сделан для реального бизнеса по открытым данным, чтобы показать, каким может быть их сайт. Это не заказ клиента.</p>' : '<p class="note">Концепт: сайт сделан как пример для ниши, не по заказу.</p>'}
       </section>
 
       <a class="next rv" href="./${next.id}.html"><span>Следующий проект</span><b>${esc(next.name)} →</b><small>${esc(next.niche)}</small></a>

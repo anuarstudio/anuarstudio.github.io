@@ -19,7 +19,7 @@ const WORKS = [
   { id: 'komir-grill', name: 'KÖMIR', n: 'grill' },
   { id: 'sila-pro', name: 'Сила', n: 'fit', screens: 2 },
   { id: 'coco-nails', name: 'COCO nails', n: 'nails', proto: true },
-  { id: 'insmile', name: 'In Smile', n: 'dent', proto: true },
+  { id: 'insmile', name: 'In Smile', n: 'dent', proto: true, live: true },
   { id: 'maraffet', name: 'Maraffet', n: 'beauty', proto: true },
 ];
 
@@ -51,7 +51,7 @@ const T = {
       t1: 'Сайты и магазины', t2: 'Монтаж рилс', t3: 'Домен и хостинг', t4: 'SEO',
       cta1: 'Написать в WhatsApp', cta2: 'Смотреть портфолио',
     },
-    stats: { since: 'год старта', projects: 'проектов: сайты, рилсы, боты', geo: 'работаю онлайн' },
+    stats: { since: 'год старта', projects: 'сайтов и прототипов', geo: 'работаю онлайн' },
     ticker: ['Лендинги', 'Интернет-магазины', 'Чат-боты с ИИ', 'Монтаж рилс', 'Домен и хостинг', 'SEO', 'Заявки в WhatsApp'],
     services: {
       k: 'Услуги', h: 'Всё, чтобы бизнес <em>появился в сети</em>',
@@ -96,7 +96,7 @@ const T = {
       k: 'Гарантии', h: 'Почему со мной <em>спокойно</em>',
       list: [
         ['Оплата по этапам', 'Предоплата 50%, остальное — после запуска сайта.'],
-        ['Правки включены', 'Дорабатываю, пока дизайн и тексты не устроят.'],
+        ['Правки включены', 'Два круга правок по дизайну и текстам уже в цене.'],
         ['Всё оформлено на вас', 'Домен и доступы — ваши, сайт не «заложник» разработчика.'],
         ['Встреча вживую', 'В Караганде можно встретиться лично, по стране — созвон.'],
       ],
@@ -104,7 +104,7 @@ const T = {
     reviews: { k: 'Отзывы', h: 'Что говорят <em>клиенты</em>' },
     about: {
       k: 'Обо мне', h: 'Привет, я <em>Ануар Ахметов</em>',
-      p1: 'Делаю сайты, ботов и монтаж с 2025 года — за это время больше 50 проектов. Сам веду каждый проект: от идеи и текстов до запуска и поддержки.',
+      p1: 'Делаю сайты, ботов и монтаж с 2025 года — за это время больше 30 сайтов и прототипов. Сам веду каждый проект: от идеи и текстов до запуска и поддержки.',
       p2: 'Живу в Караганде — здесь можно встретиться лично. По всему Казахстану и СНГ работаю онлайн.',
       cta: 'Написать мне',
     },
@@ -158,7 +158,7 @@ const T = {
       t1: 'Сайттар мен дүкендер', t2: 'Рилс монтажы', t3: 'Домен және хостинг', t4: 'SEO',
       cta1: 'WhatsApp-қа жазу', cta2: 'Портфолионы көру',
     },
-    stats: { since: 'бастаған жыл', projects: 'жоба: сайт, рилс, бот', geo: 'онлайн жұмыс' },
+    stats: { since: 'бастаған жыл', projects: 'сайт пен прототип', geo: 'онлайн жұмыс' },
     ticker: ['Лендингтер', 'Интернет-дүкендер', 'ЖИ чат-боттары', 'Рилс монтажы', 'Домен және хостинг', 'SEO', 'WhatsApp-қа өтінімдер'],
     services: {
       k: 'Қызметтер', h: 'Бизнесіңіз <em>интернетте</em> болуы үшін',
@@ -203,7 +203,7 @@ const T = {
       k: 'Кепілдіктер', h: 'Менімен <em>тыныш</em>',
       list: [
         ['Кезеңмен төлеу', '50% алдын ала, қалғаны — сайт іске қосылғаннан кейін.'],
-        ['Түзетулер кіреді', 'Дизайн мен мәтін ұнағанша жетілдіремін.'],
+        ['Түзетулер кіреді', 'Дизайн мен мәтінге екі рет түзету бағаға кіреді.'],
         ['Бәрі сіздің атыңызда', 'Домен мен қолжетімділік — сіздікі.'],
         ['Жүзбе-жүз кездесу', 'Қарағандыда кездесуге болады, басқа қалалармен — қоңырау.'],
       ],
@@ -211,7 +211,7 @@ const T = {
     reviews: { k: 'Пікірлер', h: 'Клиенттер <em>не дейді</em>' },
     about: {
       k: 'Мен туралы', h: 'Сәлем, мен <em>Ануар Ахметов</em>',
-      p1: '2025 жылдан бері сайт, бот және монтаж жасаймын — осы уақытта 50-ден астам жоба. Әр жобаны өзім жүргіземін: идеядан бастап іске қосу мен қолдауға дейін.',
+      p1: '2025 жылдан бері сайт, бот және монтаж жасаймын — осы уақытта 30-дан астам сайт пен прототип. Әр жобаны өзім жүргіземін: идеядан бастап іске қосу мен қолдауға дейін.',
       p2: 'Қарағандыда тұрамын — мұнда жүзбе-жүз кездесуге болады. Бүкіл Қазақстан мен ТМД бойынша онлайн жұмыс істеймін.',
       cta: 'Маған жазу',
     },
@@ -265,7 +265,7 @@ const T = {
       t1: 'Websites & stores', t2: 'Reels editing', t3: 'Domain & hosting', t4: 'SEO',
       cta1: 'Message on WhatsApp', cta2: 'See portfolio',
     },
-    stats: { since: 'started in', projects: 'projects: sites, reels, bots', geo: 'working online' },
+    stats: { since: 'started in', projects: 'sites and prototypes', geo: 'working online' },
     ticker: ['Landing pages', 'Online stores', 'AI chatbots', 'Reels editing', 'Domain & hosting', 'SEO', 'Leads to WhatsApp'],
     services: {
       k: 'Services', h: 'Everything to get your business <em>online</em>',
@@ -310,7 +310,7 @@ const T = {
       k: 'Guarantees', h: 'Why it’s <em>safe</em> to work with me',
       list: [
         ['Pay in stages', '50% upfront, the rest after launch.'],
-        ['Edits included', 'I refine until the design and copy suit you.'],
+        ['Edits included', 'Two rounds of design and copy edits are in the price.'],
         ['Everything is yours', 'Domain and access are in your name.'],
         ['Meet in person', 'In Karaganda we can meet; elsewhere — a call.'],
       ],
@@ -318,7 +318,7 @@ const T = {
     reviews: { k: 'Reviews', h: 'What <em>clients say</em>' },
     about: {
       k: 'About', h: 'Hi, I’m <em>Anuar Akhmetov</em>',
-      p1: 'I’ve been building websites, bots and editing videos since 2025 — 50+ projects so far. I run every project myself, from idea and copy to launch and support.',
+      p1: 'I’ve been building websites, bots and editing videos since 2025 — 30+ sites and prototypes so far. I run every project myself, from idea and copy to launch and support.',
       p2: 'I live in Karaganda — we can meet in person. Across Kazakhstan and the CIS I work online.',
       cta: 'Message me',
     },
@@ -370,7 +370,7 @@ const EXTRA = {
     works: { proto: 'Прототип', n: { sport: 'Магазин спортпитания', bakery: 'Пекарня, заказ онлайн', nails: 'Маникюр, онлайн-запись', dent: 'Цифровая стоматология', beauty: 'Салон красоты' } },
     edit: { n: { 'reel-flowers-premium': 'Цветы', 'reel-renovation-premium': 'Ремонт' } },
     manifesto: 'Сайт — это продавец, который работает 24/7. Я делаю так, чтобы он выглядел дорого, открывался за секунду и приводил заявки прямо в WhatsApp.',
-    chips: ['Заявка в WhatsApp', 'SEO ✓', '50+ проектов'],
+    chips: ['Заявка в WhatsApp', 'SEO ✓', '30+ сайтов'],
     badge: 'ANUAR STUDIO • САЙТЫ ПОД КЛЮЧ • ',
     big: ['САЙТЫ', 'МАГАЗИНЫ', 'ЧАТ-БОТЫ', 'РИЛСЫ', 'SEO'],
   },
@@ -378,7 +378,7 @@ const EXTRA = {
     works: { proto: 'Прототип', n: { sport: 'Спорттық тағам дүкені', bakery: 'Наубайхана, онлайн тапсырыс', nails: 'Маникюр, онлайн жазылу', dent: 'Цифрлық стоматология', beauty: 'Сұлулық салоны' } },
     edit: { n: { 'reel-flowers-premium': 'Гүлдер', 'reel-renovation-premium': 'Жөндеу' } },
     manifesto: 'Сайт — 24/7 жұмыс істейтін сатушы. Мен оны қымбат көрінетін, бір секундта ашылатын және өтінімдерді тікелей WhatsApp-қа әкелетін етіп жасаймын.',
-    chips: ['WhatsApp-қа өтінім', 'SEO ✓', '50+ жоба'],
+    chips: ['WhatsApp-қа өтінім', 'SEO ✓', '30+ сайт'],
     badge: 'ANUAR STUDIO • ДАЙЫН САЙТТАР • ',
     big: ['САЙТТАР', 'ДҮКЕНДЕР', 'ЧАТ-БОТТАР', 'РИЛСТЕР', 'SEO'],
   },
@@ -386,7 +386,7 @@ const EXTRA = {
     works: { proto: 'Prototype', n: { sport: 'Sports nutrition store', bakery: 'Bakery, online orders', nails: 'Nails, online booking', dent: 'Digital dentistry', beauty: 'Beauty salon' } },
     edit: { n: { 'reel-flowers-premium': 'Flowers', 'reel-renovation-premium': 'Renovation' } },
     manifesto: 'A website is a salesperson that works 24/7. I make it look premium, load in a second and bring leads straight to WhatsApp.',
-    chips: ['Lead to WhatsApp', 'SEO ✓', '50+ projects'],
+    chips: ['Lead to WhatsApp', 'SEO ✓', '30+ sites'],
     badge: 'ANUAR STUDIO • TURNKEY WEBSITES • ',
     big: ['WEBSITES', 'STORES', 'CHATBOTS', 'REELS', 'SEO'],
   },
@@ -395,7 +395,7 @@ const EXTRA = {
 const EXTRA2 = {
   ru: {
     nav: { calc: 'Калькулятор' },
-    hero: { k: 'Караганда · Казахстан · СНГ', h: 'Сайты, которые <em>приводят клиентов</em>', sub: 'Делаю сайты, магазины и чат-боты под ключ — от дизайна до заявок в WhatsApp. Лендинг за 5–7 дней.' },
+    hero: { k: 'Караганда · Казахстан · СНГ', h: 'Сайт для бизнеса<br><em>от 5 дней</em>', sub: 'Делаю сайты, магазины и чат-боты под ключ — от дизайна до заявок в WhatsApp. Лендинг за 5–7 дней.' },
     works: { h: 'Сайты <em>в деле</em>', sub: 'Так они выглядят на телефоне — там, где их смотрят клиенты. Нажмите — откроется кейс: что сделано и ссылка на живой сайт.' },
     fab: 'Написать',
     ba: {
@@ -418,7 +418,7 @@ const EXTRA2 = {
   },
   kz: {
     nav: { calc: 'Калькулятор' },
-    hero: { k: 'Қарағанды · Қазақстан · ТМД', h: '<em>Клиент әкелетін</em> сайттар', sub: 'Сайт, дүкен және чат-боттарды толық дайын етіп жасаймын — дизайннан WhatsApp-қа өтінімге дейін. Лендинг 5–7 күнде.' },
+    hero: { k: 'Қарағанды · Қазақстан · ТМД', h: 'Бизнеске сайт<br><em>5 күннен бастап</em>', sub: 'Сайт, дүкен және чат-боттарды толық дайын етіп жасаймын — дизайннан WhatsApp-қа өтінімге дейін. Лендинг 5–7 күнде.' },
     works: { h: 'Сайттар <em>іс жүзінде</em>', sub: 'Клиенттер көретін жерде — телефонда осылай көрінеді. Кейсті ашу үшін басыңыз.' },
     fab: 'Жазу',
     ba: {
@@ -441,7 +441,7 @@ const EXTRA2 = {
   },
   en: {
     nav: { calc: 'Calculator' },
-    hero: { k: 'Karaganda · Kazakhstan · CIS', h: 'Websites that <em>bring clients</em>', sub: 'Turnkey websites, stores and chatbots — from design to leads in WhatsApp. A landing page in 5–7 days.' },
+    hero: { k: 'Karaganda · Kazakhstan · CIS', h: 'A business website<br><em>from 5 days</em>', sub: 'Turnkey websites, stores and chatbots — from design to leads in WhatsApp. A landing page in 5–7 days.' },
     works: { h: 'Sites <em>in action</em>', sub: 'This is how they look on a phone — where clients actually see them. Tap to open the case and the live site.' },
     fab: 'Message',
     ba: {
@@ -525,7 +525,7 @@ function render(l) {
         <span class="ph-txt"><b>${esc(w.name)}</b><span>${esc(t(`works.n.${w.n}`))}</span></span>
         <em aria-hidden="true">↗</em>
       </span>
-      <span class="ph-tag">${esc(t(w.proto ? 'works.proto' : 'works.tag'))}</span>
+      <span class="ph-tag">${esc(w.live ? (document.documentElement.lang === 'en' ? 'Website' : 'Сайт') : t(w.proto ? 'works.proto' : 'works.tag'))}</span>
     </a>`).join('');
   phonesNav();
 
@@ -699,13 +699,13 @@ const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// ===== счётчик 50+ =====
-const cnt = $('[data-count="50"]');
+// ===== счётчик 30+ =====
+const cnt = $('[data-count="30"]');
 if (cnt && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const start = performance.now() + 900;
+  const start = performance.now() + 400;
   const tick = (now) => {
     const k = Math.min(1, Math.max(0, (now - start) / 1200));
-    cnt.textContent = Math.round(50 * (1 - (1 - k) ** 3));
+    cnt.textContent = Math.round(30 * (1 - (1 - k) ** 3));
     if (k < 1) requestAnimationFrame(tick);
   };
   cnt.textContent = '0';
@@ -811,8 +811,8 @@ else {
     document.body.classList.toggle('intro-on', false);
     setTimeout(() => (intro.hidden = true), 700);
   };
-  addEventListener('load', () => setTimeout(done, 150));
-  setTimeout(done, 1100);
+  addEventListener('load', () => setTimeout(done, 0));
+  setTimeout(done, 500);
 }
 
 // ===== демо чат-бота, квиз-бриф, курсор и лёгкие эффекты =====
