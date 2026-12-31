@@ -1134,12 +1134,21 @@ function drawRows() {
 }
 /* готовые тексты лида: видно заранее, до дня отправки */
 const txBox = l => hasTx(l) ? `<h3 class="sub">Готовый текст${l.sendAt > today() ? " · отправить " + esc(dshow(l.sendAt)) : ""}</h3>${[l.msg1, l.msg2].filter(t => String(t || "").trim()).map((t, i) => `${i ? `<div class="note">Второе, если промолчат</div>` : ""}<div class="tx">${esc(persona(t))}</div>`).join("")}` : "";
+/* клиент со сделкой: что купил, сколько оплатил, что дальше. То же показывает бот (clientCard_) */
+function buyBox(l) {
+  return deals.filter(d => d.leadId === l.id).map(d => { const x = payParts(d), u = https(d.siteUrl);
+    return `<div class="card buy"><h3 class="sub" style="margin-top:0">🛒 Что купил</h3><div style="white-space:pre-line">${esc(d.terms || "Не записано. Впиши в «Условия» сделки.")}</div>
+    ${u ? `<a class="b wide" style="margin-top:10px" href="${u}" target="_blank" rel="noopener">Открыть сайт</a>` : ""}
+    <h3 class="sub">Оплата</h3><div>${d.sum ? `Оплачено <b>${esc(money(d.paid))}</b> из ${esc(money(d.sum))}${x.allDone ? " ✓" : `, осталось <b>${esc(money(x.rest))}</b>`}` : "Сумма не указана"}</div>
+    ${d.next && !x.allDone ? `<div class="note">Дальше: ${esc(d.next)}</div>` : ""}
+    <button class="b ok wide" data-deal="${esc(d.id)}">Открыть сделку</button></div>`; }).join("");
+}
 function leadSheet(l) {
   if (IG(l)) return igSheet(l);
   const dealt = deals.some(d => d.leadId === l.id);
   openSheet(`<div class="big">${leadHead(l)}</div><div class="meta">Звонит: ${esc(l.caller)}</div>${actions(l)}
-  ${["yes", "think"].includes(st(l)) && !dealt ? `<button class="b ok wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>` : dealt ? `<button class="b wide" data-tab="deals" data-close>Открыть сделки</button>` : ""}
-  ${txBox(l)}
+  ${["yes", "think"].includes(st(l)) && !dealt ? `<button class="b ok wide" data-todeal="${esc(l.id)}">Перевести в сделку</button>` : buyBox(l)}
+  ${dealt ? "" : txBox(l)}
   <h3 class="sub">Теги</h3><div class="tagpick">${[...new Set([...TAGS, ...tagsOf(l)])].map(t => `<button class="chip" data-tag="${esc(t)}" aria-pressed="${tagsOf(l).includes(t)}">${esc(t)}</button>`).join("")}</div>
   <div class="grid2" style="margin-top:8px"><input id="tagX" maxlength="30" placeholder="Свой тег" aria-label="Свой тег"><button class="b" id="tagSave">Сохранить теги</button></div>
   <h3 class="sub">Задачи</h3>${tasks.filter(t => t.leadId === l.id).slice(-5).map(taskRow).join("") || `<div class="note">Задач нет.</div>`}<button class="b wide" data-task="${esc(l.id)}">+ Задача</button>
@@ -1164,10 +1173,10 @@ function igSheet(l) {
   const ig = https(l.instagram), link = https(l.link), d = digits(l.phone), dealt = deals.some(x => x.leadId === l.id);
   const info = [["Ответ", l.answer], ["Интерес", l.interest], ["Сайт-пример", l.proto], ["Формат", l.format], ["Первое сообщение", l.touch]].filter(x => x[1]);
   openSheet(`<div class="big"><h2>${esc(l.name)}</h2><div class="meta">${esc(l.niche)} · ${esc(l.city)} · Instagram, ведёт ${esc(l.caller)}</div></div>${hoursLine(l)}
-  ${l.hook ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
+  ${buyBox(l)}${l.hook && !dealt ? `<div class="hook"><b>О чём сказать</b>${esc(l.hook)}</div>` : ""}
   ${info.length ? `<div class="meta">${info.map(([k, v]) => `${esc(k)}: ${esc(v)}`).join(" · ")}</div>` : ""}
   <div class="btns">${ig ? `<a class="b" href="${ig}" target="_blank" rel="noopener">Instagram</a>` : ""}${link ? `<a class="b" href="${link}" target="_blank" rel="noopener">Сайт-пример</a>` : ""}${d ? `<a class="b" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a>` : ""}<button class="b" data-msg="${esc(l.id)}">✉️ Переписка</button></div>
-  ${txBox(l)}
+  ${dealt ? "" : txBox(l)}
   <label class="lb" for="igA">Ответ</label><input id="igA" value="${esc(l.answer)}" placeholder="нет / да / автоответ">
   <label class="lb" for="igS">Следующий шаг</label><input id="igS" value="${esc(l.nextStep)}">
   <label class="lb" for="igD">Дата шага</label><input id="igD" type="date" value="${esc(l.nextDate)}">
