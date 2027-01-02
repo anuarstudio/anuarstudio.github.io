@@ -267,6 +267,7 @@ const STAGE = Object.fromEntries(STAGES);
 const MON = ["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"];
 const DEMO = new URLSearchParams(location.search).has("demo");
 const IG = l => l.source === "instagram";
+const ARCH = l => !!l && l.caller === "Архив"; /* старые бизнесы: видны только в поиске и в админке */
 
 const ls = {get(k){try{return JSON.parse(localStorage.getItem("obz_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("obz_"+k,JSON.stringify(v))}catch(e){}}};
 const $ = s => document.querySelector(s);
@@ -1105,7 +1106,7 @@ function renderFlow() {
 
 /* ---------- Лиды ---------- */
 function renderLeads() {
-  const nIg = leads.filter(IG).length;
+  const nIg = leads.filter(l => IG(l) && !ARCH(l)).length;
   $("#main").innerHTML = `<div class="seg"><button data-src="call" aria-pressed="${src === "call"}">Для звонков</button><button data-src="ig" aria-pressed="${src === "ig"}">Instagram${nIg ? " · " + nIg : ""}</button></div>
   <button class="b addbtn" data-addlead="1">+ Добавить клиента</button><div id="lchips"></div><input id="q" type="search" placeholder="Поиск: название, ниша, номер, город" style="margin-bottom:10px" value="${esc(qtext)}"><div id="rows"></div>`;
   $("#q").oninput = e => { qtext = e.target.value; drawRows(); };
@@ -1117,7 +1118,7 @@ function drawRows() {
     const g = [["due", "Шаг сегодня"], ["answered", "Ответили"], ["all", "Все"]];
     const late = l => l.nextDate && l.nextDate <= today();
     const ans = l => /^да/i.test(String(l.answer || "")) || /^да|передад/i.test(String(l.interest || ""));
-    const list = leads.filter(IG).filter(l => igf === "all" || (igf === "due" ? late(l) : ans(l))).filter(hit)
+    const list = leads.filter(l => IG(l) && (k || !ARCH(l))).filter(l => igf === "all" || (igf === "due" ? late(l) : ans(l))).filter(hit)
       .sort((a, b) => String(a.nextDate || "9").localeCompare(String(b.nextDate || "9")) || a.id.localeCompare(b.id, "ru", {numeric: true}));
     $("#lchips").innerHTML = `<div class="chips">${g.map(([v, t]) => `<button class="chip" data-igf="${v}" aria-pressed="${igf === v}">${t}</button>`).join("")}</div>`;
     $("#rows").innerHTML = list.length ? list.map(l => `<div class="card li" data-open="${esc(l.id)}" role="button" tabindex="0"><div><h3>${esc(l.name)}</h3><div class="meta">${esc(l.niche)} · ${esc(l.city)}</div><div class="meta">${deals.some(d => d.leadId === l.id) ? "✅ Клиент · " + esc(deals.find(d => d.leadId === l.id).next || "сделка есть") : esc(l.nextStep || "")}</div></div>
@@ -1126,7 +1127,7 @@ function drawRows() {
   }
   const groups = [["todo", "Позвонить"], ["later", "Перезвонить"], ["yes", "Договорились"], ["noanswer", "Не взяли"], ["no", "Отказ"], ["all", "Все"]];
   const inG = l => flt === "all" ? true : flt === "todo" ? due(l) : flt === "later" ? CBS.includes(st(l)) : flt === "yes" ? ["yes", "deal"].includes(st(l)) : flt === "no" ? ["no", "wrong"].includes(st(l)) : st(l) === flt;
-  const pool = scope === "me" ? mine() : callLeads();
+  const pool = scope === "me" ? mine() : callLeads().filter(l => k || !ARCH(l));
   const list = pool.filter(inG).filter(hit);
   $("#lchips").innerHTML = `<div class="chips">${groups.map(([v, t]) => `<button class="chip" data-f="${v}" aria-pressed="${flt === v}">${t}</button>`).join("")}</div>
   <div class="chips"><button class="chip" data-scope="me" aria-pressed="${scope === "me"}">Мои</button><button class="chip" data-scope="all" aria-pressed="${scope === "all"}">Вся команда</button><span class="meta" style="align-self:center;margin-left:auto">${list.length}</span></div>`;
@@ -1192,7 +1193,8 @@ const TST = {new: "Новая", taken: "Взял", done: "Готово"};
 const normTask = t => ({...t, id: String(t.id), leadId: String(t.leadId || ""), due: dstr(t.due), createdAt: +t.createdAt || 0});
 const localTask = (l, x) => normTask({id: "loc" + Date.now(), leadId: l.id, name: l.name, phone: l.phone, niche: l.niche, city: l.city, what: x.what, by: me, to: x.to || ADMIN_N(), due: x.due || "", status: "new", createdAt: Date.now()});
 const ADMIN_N = () => (team.find(p => p.role === "admin") || {}).n || "Ануар";
-const openTasks = () => tasks.filter(t => t.status !== "done");
+const liveTasks = () => tasks.filter(t => !ARCH(leads.find(l => l.id === t.leadId)));
+const openTasks = () => liveTasks().filter(t => t.status !== "done");
 const myTasks = () => openTasks().filter(t => t.to === me || t.by === me);
 let tview = null, tscope = "me";
 function taskRow(t) {
@@ -1204,7 +1206,7 @@ function taskRow(t) {
     ${can && t.status !== "done" ? `<div class="acts">${t.status === "new" ? `<button class="b mini" data-tset="${esc(t.id)}" data-st="taken">🙋 Взял</button>` : ""}<button class="b ok mini" data-tset="${esc(t.id)}" data-st="done">✅ Готово</button></div>` : ""}</div>`;
 }
 function renderTasks() {
-  const list = (tscope === "me" ? tasks.filter(t => t.to === me || t.by === me) : tasks).slice().sort((a, b) => (a.status === "done") - (b.status === "done") || String(a.due || "9").localeCompare(String(b.due || "9")) || b.createdAt - a.createdAt);
+  const list = (tscope === "me" ? liveTasks().filter(t => t.to === me || t.by === me) : liveTasks()).slice().sort((a, b) => (a.status === "done") - (b.status === "done") || String(a.due || "9").localeCompare(String(b.due || "9")) || b.createdAt - a.createdAt);
   const open = list.filter(t => t.status !== "done"), closed = list.filter(t => t.status === "done").slice(0, 15);
   return `<div class="chips"><button class="chip" data-tscope="me" aria-pressed="${tscope === "me"}">Мои</button><button class="chip" data-tscope="all" aria-pressed="${tscope === "all"}">Все</button><span class="meta" style="align-self:center;margin-left:auto">открытых ${open.length}</span></div>
   ${open.length ? open.map(taskRow).join("") : `<div class="card empty">Открытых задач нет. Задача появляется, когда звонящий отмечает «Отправить предложение», «Другое» с пометкой для Ануара или жмёт «+ Задача» в карточке клиента.</div>`}
